@@ -253,6 +253,18 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
 .segs{display:flex;gap:8px}
 .segs button{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 6px;font-weight:800;font-size:13.5px;color:var(--muted)}
 .segs button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.namecard{display:flex;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.namecard .nar{min-width:96px;text-align:center}
+.readtick{width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,#2d8a6a 18%,transparent);color:#2d8a6a;display:grid;place-items:center;flex:none}
+.readtick svg{width:14px;height:14px}
+.tag2{display:inline-flex;gap:5px;align-items:center;border-radius:8px;padding:3px 9px;font-size:12.5px;font-weight:800;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.tag2 svg{width:13px;height:13px}
+.practice{background:var(--surface2);border-radius:14px;padding:16px;margin:8px 0 12px;text-align:center}
+.practice .label{display:flex;gap:6px;align-items:center;justify-content:center;color:var(--accent)}
+.practice p{margin:8px 0 0;line-height:1.55;font-weight:600}
+.virtue{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,transparent);font-size:14px;line-height:1.5;margin:0 0 10px}
+.virtue svg{width:18px;height:18px;color:var(--accent);flex:none;margin-top:1px}
+.dnote{font-size:13.5px;color:var(--muted);line-height:1.5;text-align:center;margin:8px 0 0}
 .empty{padding:28px 20px;text-align:center;color:var(--muted);line-height:1.5}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
@@ -261,9 +273,9 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
 <body>
 <div class="app" id="app"></div>
 <nav class="tabbar" id="tabbar"><div class="inner">
-  <button class="tab" data-tab="home"><i data-lucide="sun"></i>Today</button>
-  <button class="tab" data-tab="goals"><i data-lucide="target"></i>Intentions</button>
-  <button class="tab" data-tab="explore"><i data-lucide="compass"></i>Library</button>
+  <button class="tab" data-tab="home"><i data-lucide="layout-dashboard"></i>Dashboard</button>
+  <button class="tab" data-tab="fav"><i data-lucide="heart"></i>Favorites</button>
+  <button class="tab" data-tab="explore"><i data-lucide="library"></i>Library</button>
   <button class="tab" data-tab="account"><i data-lucide="circle-user"></i>Me</button>
 </div></nav>
 <div id="layer"></div>
@@ -453,19 +465,20 @@ function readHeart(text){const T=heartNorm(text);
  CATS.forEach(c=>{if(cats.length<6&&!cats.includes(c.id)&&((KEYWORDS[c.id]||[]).some(k=>T.includes(" "+k))))cats.push(c.id)});
  return {crisis,matched:top.length>0,feel:main,duas:duas.slice(0,6),cats:cats.slice(0,6)}}
 function heartLang(){return S.lang==="hi"?"hi":"en"}
-let GROUPS = [], ALIASES = {}, ORDER = {};
+let GROUPS = [], ALIASES = {}, ORDER = {}, TITLES = {};
+const TT = (cid, d) => (TITLES[cid] && TITLES[cid][d.id]) || d.t;
 let CONTENT_VERSION = 5;
 function useContent(c){
  if(!c||!Array.isArray(c.duas)||!Array.isArray(c.categories)||!c.duas.length) return false;
- DUAS=c.duas.map(d=>({id:d.id,t:d.title,cats:d.categories||[],ref:d.reference||"",ar:d.arabic,tl:d.transliteration||"",en:d.english||""}));
+ DUAS=c.duas.map(d=>({id:d.id,t:d.title,cats:d.categories||[],ref:d.reference||"",ar:d.arabic||"",tl:d.transliteration||"",en:d.english||"",sec:d.section||"",note:d.note||"",count:d.count||"",virtue:d.virtue||"",practice:!!d.practice}));
  HI=Object.fromEntries(c.duas.filter(d=>d.hinglish).map(d=>[d.id,d.hinglish]));
  BG=Object.fromEntries(c.duas.filter(d=>d.story&&(d.story.en||d.story.hi)).map(d=>[d.id,{en:d.story.en||d.story.hi,hi:d.story.hi||d.story.en}]));
- CATS=c.categories.map(x=>({id:x.id,name:x.name,icon:x.icon||"star",color:x.color||"#e3b768",names:x.names||[],sal:x.salawat||""}));
+ CATS=c.categories.map(x=>({id:x.id,name:x.name,icon:x.icon||"star",color:x.color||"#e3b768",names:x.names||[],sal:x.salawat||"",sections:(x.sections||[]).map(z=>({title:z.title||"",items:z.items||[]}))}));
  WORDS=Object.fromEntries(c.duas.map(d=>[d.id,(d.words||[]).map(w=>({ar:w.ar,tl:w.tl||"",root:w.root||"",en:w.en||"",hi:w.hi||w.en||"",nen:(w.note||{}).en||"",nhi:(w.note||{}).hi||""}))]));
  GUIDE=Object.fromEntries(c.categories.map(x=>{const m=o=>({a:o.action,d:o.detail,ref:o.ref||"",url:o.url||""});return [x.id,{q:(x.quran||[]).map(m),h:(x.hadith||[]).map(m)}]}));
  if(c.names) NAMES=c.names; if(c.salawat) SALAWAT=c.salawat; if(c.opening) OPENING=c.opening;
  KEYWORDS=Object.fromEntries(c.categories.map(x=>[x.id,x.keywords||[]]));
- ALIASES=c.aliases||{}; ORDER=Object.fromEntries(c.categories.filter(x=>Array.isArray(x.order)).map(x=>[x.id,x.order])); GROUPS=(c.groups||[]).map(g=>({id:g.id,name:g.name,icon:g.icon||"folder",color:g.color||"#e3b768",children:(g.children||[]).filter(id=>c.categories.some(x=>x.id===id))})).filter(g=>g.children.length);
+ ALIASES=c.aliases||{}; TITLES=Object.fromEntries(c.categories.filter(x=>x.titles).map(x=>[x.id,x.titles])); ORDER=Object.fromEntries(c.categories.filter(x=>Array.isArray(x.order)).map(x=>[x.id,x.order])); GROUPS=(c.groups||[]).map(g=>({id:g.id,name:g.name,icon:g.icon||"folder",color:g.color||"#e3b768",children:(g.children||[]).filter(id=>c.categories.some(x=>x.id===id))})).filter(g=>g.children.length);
  CAT=Object.fromEntries(CATS.map(x=>[x.id,x]));
  CAT._saved={id:"_saved",name:"Saved Duas",icon:"bookmark",color:"#a78bfa"};
  CAT._heart={id:"_heart",name:"For your heart",icon:"heart",color:"#e3b768"};
@@ -497,7 +510,7 @@ async function refreshContent(){
 /* ---------- State ---------- */
 const DEF = {name:"",appearance:"system",showIntentions:true,reminders:false,perDay:3,morning:"08:00",night:"20:00",
   translation:true,translit:true,showBg:true,showOpening:true,showWords:true,learned:[],checks:{},lang:"en",card:"oasis",duaFont:"Manrope",fontSize:1,arFont:"Amiri",trFont:"Manrope",tlFont:"Nunito",
-  goals:["daily"],saved:[],progress:{}};
+  goals:[],saved:[],progress:{},read:{},lastRead:null};
 let S = load(); S.checks=S.checks||{}; S.learned=S.learned||[];
 function load(){try{const r=JSON.parse(localStorage.getItem("tawakkul")||"null");return Object.assign(structuredClone(DEF),r||{})}catch(e){return structuredClone(DEF)}}
 function save(){try{localStorage.setItem("tawakkul",JSON.stringify(S))}catch(e){}}
@@ -580,7 +593,7 @@ category(){const c=CAT[view.cat],ids=duasFor(c.id),isGoal=S.goals.includes(c.id)
  ${(view.sec||"duas")!=="duas"?V.checklist(c.id,view.sec==="quran"?"q":"h"):` <div class="row" style="gap:10px"><button class="primary" data-read-cat="${c.id}">Start reading</button>
  <button class="ghost" data-toggle-goal="${c.id}">${isGoal?"Remove from intentions":"Add to intentions"}</button></div>
  <div class="stack list">${ids.map((id,i)=>{const d=DUA[id];return `<button class="goal" data-read-cat="${c.id}" data-idx="${i}"><div class="info">
- <h3 style="font-size:17px">${esc(d.t)}</h3><div class="muted" style="font-size:14px;line-height:1.5">${esc(d.en.length>110?d.en.slice(0,110)+"…":d.en)}</div>
+ <h3 style="font-size:17px">${esc(TT(c.id,d))}</h3><div class="muted" style="font-size:14px;line-height:1.5">${esc(d.en.length>110?d.en.slice(0,110)+"…":d.en)}</div>
  <div class="src" style="margin-top:8px">${esc(d.ref)}</div></div></button>`}).join("")}</div>`}</div>`},
 checklist(cid,kind){const items=(GUIDE[cid]||{})[kind]||[],L=S.lang==="both"?["en","hi"]:[S.lang==="hi"?"hi":"en"],key=i=>cid+":"+kind+i,done=items.filter((_,i)=>S.checks[key(i)]).length;
  if(!items.length)return `<div class="empty card">No checklist for this topic yet.</div>`;
@@ -640,7 +653,7 @@ reader(){if(view.i<0)return V.opening();const ids=view.ids,i=view.i,d=DUA[ids[i]
  <div><div class="row between muted" style="font-weight:700;margin-bottom:10px"><span>${dc} of ${all} Duas</span><span>${p}%</span></div>
  <div class="bar" style="background:color-mix(in srgb,${c.color} 16%,var(--surface2));color:${c.color}"><i style="width:${p}%"></i></div></div>
  <article class="duacard"><button class="bm ${sv?"on":""}" data-save="${d.id}" aria-label="${sv?"Remove from saved":"Save dua"}">${ic("bookmark")}</button>
- <div class="duatitle" style="font-family:${TX_FONTS[S.duaFont]}">${i+1}. ${esc(d.t)}</div>
+ <div class="duatitle" style="font-family:${TX_FONTS[S.duaFont]}">${i+1}. ${esc(TT(view.cat,d))}</div>
  ${S.showBg&&BG[d.id]?`<div class="story"><div class="label">${ic("book-heart")}The story behind it</div>${(S.lang==="both"?["en","hi"]:[S.lang==="hi"?"hi":"en"]).map(l=>`<p lang="${l==="hi"?"hi-Latn":"en"}" style="font-family:${TX_FONTS[S.trFont]}">${esc(BG[d.id][l])}</p>`).join("")}</div>`:""}
  <p class="ar" lang="ar" style="font-family:${AR_FONTS[S.arFont]};font-size:${Math.round(30*fs)}px">${d.ar}</p>
  ${S.translit?`<div class="label">Transliteration</div><p class="tl" style="font-family:${TX_FONTS[S.tlFont]};font-size:${Math.round(16*fs)}px">${esc(d.tl)}</p>`:""}
@@ -663,7 +676,6 @@ account(){const sw=(k)=>`<button class="switch ${S[k]?"on":""}" data-switch="${k
  <div class="eyebrow" style="margin:6px 0 -4px">Preferences</div>
  <div class="card">
   <button class="item" data-sheet="appearance">${ic("sun-moon")}<div class="t">Appearance</div><span class="v">${{system:"System",dark:"Dark",light:"Light"}[S.appearance]}</span>${ic("chevron-right","class='chev'")}</button>
-  <div class="item">${ic("home")}<div class="t">Show Intentions on Home</div>${sw("showIntentions")}</div>
   <div class="item">${ic("bell")}<div class="t">Daily Reminders<small>Get reminded to make dua within your chosen window.</small></div>${sw("reminders")}</div>
   <div class="${S.reminders?"":"dim"}">
    <div class="sub"><div class="row between muted" style="font-weight:600;margin-bottom:8px"><span>Reminders per day</span><b style="color:var(--accent);font-size:20px">${S.perDay}</b></div>
@@ -696,7 +708,7 @@ account(){const sw=(k)=>`<button class="switch ${S[k]?"on":""}" data-switch="${k
 };
 function catBtn(c){return `<button class="cat" data-cat="${c.id}"><div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}</span>${ic("chevron-right","class='chev'")}</button>`}
 const PAGES = {
- help:["Help & Support",`<h3>Daily goals</h3><p>Each goal is a set of duas to read every day. Tap “I'm Done” after reading a dua to mark it. Progress starts fresh each morning.</p><h3>Adding goals</h3><p>Open Explore, pick a topic, then tap “Add as daily goal”.</p><h3>Saving duas</h3><p>Tap the bookmark on a dua card. Find them later under Account → Saved Duas.</p><h3>Contact us</h3><p>Found a mistake in a dua, have an idea, or something isn't working? Send us a message below. We read every one and reply here in the app.</p>`],
+ help:["Help & Support",`<h3>Dashboard</h3><p>Shows how many duas you've read, the topics you're reading with their percentage, and your Arabic flashcards and words. Tap <b>Ameen</b> after reading a dua to count it.</p><h3>Library</h3><p>Pick a topic. Each topic has three tabs: <b>Allah's Names</b> to call on first, the <b>Duas</b> grouped by situation, and <b>Motivation</b> with ayahs and hadith. You can also search, or use <b>Describe it</b> to write how you feel.</p><h3>Favorites</h3><p>Tap the heart on any dua to keep it in Favorites.</p><h3>Contact us</h3><p>Found a mistake in a dua, have an idea, or something isn't working? Send us a message below. We read every one and reply here in the app.</p>`],
  privacy:["Privacy Policy",`<p>Your account email and your Munajat progress (name, intentions, saved duas, checklist ticks, Arabic words and settings) are stored in your account with Google Firebase, so you can log in on any phone. They are used only to run Munajat and are never sold or shared.</p><p>Using Reset All Data clears your progress. To delete your account completely, contact us.</p>`],
  terms:["Terms of Use",`<p>This app is offered for personal, non-commercial devotional use. Duas are drawn from the Qur'an and well-known hadith collections, with references shown under each one.</p><p>Translations and transliterations are approximate aids. For religious rulings, please consult a qualified scholar.</p>`]
 };
@@ -729,7 +741,7 @@ async function syncReminders(){
 
 /* ---------- Render & events ---------- */
 function render(){applyTheme();
- const tabs=["home","goals","explore","account"];const active=tabs.includes(view.name)?view.name:(view.name==="reader"?null:(stack.find(s=>tabs.includes(s.name))||{}).name);
+ const tabs=["home","fav","explore","account"];const active=tabs.includes(view.name)?view.name:(view.name==="reader"?null:(stack.find(s=>tabs.includes(s.name))||{}).name);
  document.getElementById("tabbar").hidden = view.name==="reader";
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===active));
  app.innerHTML=V[view.name]();icons();
@@ -786,6 +798,142 @@ V.group=function(){const g=GROUPS.find(x=>x.id===view.group);if(!g)return `<div 
  <div class="row">${tile(g)}<div><div class="eyebrow">${g.children.length} topics</div><h1 class="sec">${esc(g.name)}</h1></div></div>
  <div class="grid">${g.children.map(id=>CAT[id]).filter(Boolean).map(c=>`<button class="cat" data-cat="${c.id}"><div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${duasFor(c.id).length} duas</small></span>${ic("chevron-right","class='chev'")}</button>`).join("")}</div></div>`};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-group]");if(b){e.stopPropagation();go("group",{group:b.dataset.group})}},true);
+
+/* ---------- v10: Dashboard, Favorites, Library sections, category tabs ---------- */
+const readSet = () => (S.read = S.read || {});
+const catRead = cid => duasFor(cid).filter(id => readSet()[id]).length;
+const catPct = cid => { const n = duasFor(cid).length; return n ? Math.round(catRead(cid) / n * 100) : 0; };
+const LNG = () => S.lang === "both" ? ["en", "hi"] : [S.lang === "hi" ? "hi" : "en"];
+function catBtn(c) { const n = duasFor(c.id).length, p = catPct(c.id);
+  return `<button class="cat" data-cat="${c.id}"><div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${n} duas${p ? ` · ${p}% read` : ""}</small></span>${ic("chevron-right", "class='chev'")}</button>`; }
+function progRow(c) { const n = duasFor(c.id).length, r = catRead(c.id), p = catPct(c.id);
+  return `<button class="goal" data-cat="${c.id}">${tile(c)}<div class="info"><h3>${esc(c.name)}</h3>
+  <div class="meta"><span>${r} / ${n} duas</span><span style="color:${c.color}">${p}%</span></div>
+  <div class="bar" style="background:color-mix(in srgb,${c.color} 18%,var(--surface2));color:${c.color}"><i style="width:${p}%"></i></div></div></button>`; }
+function allWords() { const seen = new Set(), out = []; Object.entries(WORDS).forEach(([id, ws]) => ws.forEach(w => { const u = w.ar + "|" + w.en; if (!seen.has(u)) { seen.add(u); out.push({ ...w, dua: id }); } })); return out; }
+
+V.hasOpen = () => false;
+
+V.home = function () {
+  const total = DUAS.length, read = Object.keys(readSet()).filter(id => DUA[id]).length, p = total ? Math.round(read / total * 100) : 0;
+  const card = CARDS[S.card] || CARDS.oasis, started = CATS.filter(c => catRead(c.id) > 0).sort((a, b) => catPct(b.id) - catPct(a.id));
+  const last = S.lastRead && CAT[S.lastRead.cat] ? S.lastRead : null, lc = last && CAT[last.cat];
+  const L = V.learned(), starter = !L.length, deck = starter ? allWords().slice(0, 40) : L, hw = view.hw || "cards";
+  if (!view.dorder || view.dorder.length !== deck.length) { view.dorder = deck.map((_, i) => i).sort(() => Math.random() - .5); view.dq = 0; view.dflip = false; }
+  const w = deck.length ? deck[view.dorder[view.dq % deck.length]] : null, langs = LNG();
+  return `<div class="stack" style="gap:24px">
+  <div class="row between"><div class="row greet"><div class="avatar"><span>${esc((S.name || "?")[0].toUpperCase())}</span></div><div><small>As-salamu alaykum,</small><b>${esc(S.name || "Friend")}</b></div></div>
+  <button class="iconbtn" data-act="search" aria-label="Search duas">${ic("search")}</button></div>
+  <section class="hero" style="--hero:${card.g}"><div class="hero-top"><div class="ring" style="--p:${p}"><span>${p}%</span></div>
+  <div><div class="eyebrow">Your progress</div><h2>${read} of ${total} duas read</h2><div class="ref">${started.length ? `${started.length} topic${started.length > 1 ? "s" : ""} in progress` : "Tap Ameen after reading a dua to count it"}</div></div></div>
+  ${lc ? `<button class="cta" data-dash="continue">Continue: ${esc(lc.name)}</button>` : `<button class="cta" data-tabgo="explore">Start reading</button>`}</section>
+  <div><div class="row between" style="margin-bottom:12px"><h2 class="sec">What you're reading</h2><button class="pill" data-tabgo="explore">Library</button></div>
+  <div class="stack">${started.length ? started.map(progRow).join("") : `<div class="empty card">Open any topic in the Library, read a dua and tap <b>Ameen</b>. Your progress shows up here.</div>`}</div></div>
+  <div><h2 class="sec" style="margin-bottom:12px">Arabic</h2>
+  <div class="seg"><button class="${hw === "cards" ? "on" : ""}" data-dash="hw" data-v="cards">${ic("layers")}Flashcards</button><button class="${hw === "words" ? "on" : ""}" data-dash="hw" data-v="words">${ic("languages")}My Arabic Words <span style="opacity:.6;font-weight:600">${L.length}</span></button></div>
+  <div style="margin-top:14px">${hw === "cards" ? (w ? `${starter ? `<p class="muted" style="margin:0 0 10px;font-size:13.5px">Starter deck. Words from duas you read will be added to your own deck.</p>` : ""}
+   <button class="flash" data-dash="flip" aria-label="Show meaning" style="min-height:250px"><div class="war" lang="ar" style="font-family:${AR_FONTS[S.arFont]};font-size:52px">${w.ar}</div>
+   ${view.dflip ? `<div class="wtl" style="font-size:20px">${esc(w.tl)}</div><div class="wen" style="font-size:18px">${esc(langs.map(l => w[l]).join(" · "))}</div>${w.root ? `<div class="wroot">Root <span lang="ar" dir="rtl">${w.root}</span></div>` : ""}` : `<div class="muted" style="font-weight:600">Tap to see the meaning</div>`}</button>
+   <div class="row" style="gap:10px;margin-top:12px"><span class="muted" style="font-weight:700;flex:1">${view.dq % deck.length + 1} / ${deck.length}</span><button class="primary" data-dash="next" style="flex:2">Next word</button></div>` : `<div class="empty card">No words yet.</div>`)
+   : (L.length ? `<div class="card" style="padding:4px 16px">${L.slice().reverse().slice(0, 12).map(x => V.wordRow(x, true)).join("")}</div>${L.length > 12 ? `<button class="ghost" data-go="words" style="width:100%;margin-top:10px">See all ${L.length} words</button>` : ""}`
+   : `<div class="empty card">Read a dua and tap <b>Ameen</b>. Its key Arabic words are collected here.</div>`)}</div></div>
+  </div>`;
+};
+
+V.fav = function () {
+  const ids = S.saved.filter(id => DUA[id]);
+  return `<div class="stack" style="gap:20px"><div><h1 class="big">Favorites</h1><p class="muted" style="margin:6px 0 0">Duas you've saved with the heart.</p></div>
+  ${ids.length ? `<button class="primary" data-read-saved="0">Read all favorites</button><div class="stack list">${ids.map((id, i) => { const d = DUA[id], c = CAT[d.cats[0]];
+    return `<button class="goal" data-read-saved="${i}">${c ? tile(c) : ""}<div class="info"><h3 style="font-size:17px">${esc(d.t)}</h3><div class="muted" style="font-size:14px;line-height:1.5">${esc(c ? c.name : "")}${d.sec ? " · " + esc(d.sec) : ""}</div><div class="src" style="margin-top:6px">${esc(d.ref)}</div></div></button>`; }).join("")}</div>`
+  : `<div class="empty card">Tap the heart on any dua to keep it here.</div><button class="find" data-tabgo="explore">${ic("library")}Open the Library</button>`}</div>`;
+};
+
+V.explore = function () { const mode = view.mode || "browse";
+  return `<div class="stack" style="gap:22px"><h1 class="big">Library</h1>
+  <div class="seg"><button class="${mode === "browse" ? "on" : ""}" data-mode="browse">${ic("layout-grid")}Topics</button><button class="${mode === "find" ? "on" : ""}" data-mode="find">${ic("pen-line")}Describe it</button></div>
+  ${mode === "find" ? V.findBody() : V.browseBody()}</div>`; };
+
+V.browseBody = function () { const q = (view.q || "").trim().toLowerCase();
+  const hits = q ? DUAS.filter(d => (d.t + " " + d.en + " " + d.tl + " " + (d.sec || "")).toLowerCase().includes(q)).slice(0, 40) : [];
+  const cats = q ? CATS.filter(c => c.name.toLowerCase().includes(q)) : CATS;
+  return `<label class="search">${ic("search")}<input id="q" type="search" placeholder="Search a topic, situation or word" value="${esc(view.q || "")}" autocomplete="off">
+  ${q ? `<button class="iconbtn" data-act="clearq" aria-label="Clear" style="width:34px;height:34px;background:var(--accent);color:var(--accent-ink)">${ic("x")}</button>` : ""}</label>
+  ${cats.length ? `<div class="grid" id="catgrid">${cats.map(catBtn).join("")}</div>` : ""}
+  ${q ? (hits.length ? `<div class="label">Duas</div><div class="stack list">${hits.map(d => `<button class="goal" data-read-one="${d.id}"><div class="info"><h3 style="font-size:16px">${esc(d.t)}</h3><div class="muted" style="font-size:13.5px">${esc(CAT[d.cats[0]].name)}${d.sec ? " · " + esc(d.sec) : ""}</div></div></button>`).join("")}</div>`
+     : (!cats.length ? `<div class="empty">Nothing matches “${esc(q)}”.</div>` : "")) : `<button class="find" data-mode="find">${ic("pen-line")}Describe what you're going through</button>`}`; };
+
+V.category = function () {
+  const c = CAT[view.cat], ids = duasFor(c.id), sec = view.sec || "names", g = GUIDE[c.id] || { q: [], h: [] }, langs = LNG(), AR = AR_FONTS[S.arFont], fs = S.fontSize, p = catPct(c.id);
+  const tabs = [["names", "Allah's Names", "sparkle"], ["duas", "Duas", "hand-heart"], ["motivation", "Motivation", "book-open"]];
+  let body = "";
+  if (sec === "names") { const sal = SALAWAT[c.sal];
+    body = `<p class="muted" style="margin:0;line-height:1.55">Begin by calling on Allah by His beautiful names, then send blessings on the Prophet ﷺ, then ask.</p>
+    <div class="stack" style="gap:10px">${(c.names || []).map(k => NAMES[k]).filter(Boolean).map(n => `<div class="namecard"><div class="nar" lang="ar" style="font-family:${AR};font-size:${Math.round(34 * fs)}px">${n.ar}</div><div><div class="ntl" style="font-size:17px">${esc(n.tl)}</div><div class="nen" style="font-size:14.5px">${esc(langs.map(l => n[l] || n.en).join(" · "))}</div></div></div>`).join("")}</div>
+    ${sal ? `<div class="card" style="padding:16px"><div class="label">Send blessings on the Prophet ﷺ</div><p class="ar" lang="ar" style="font-family:${AR};font-size:${Math.round(26 * fs)}px;margin:6px 0 8px">${sal.ar}</p><p class="tl" style="text-align:center;margin:0 0 6px">${esc(sal.tl)}</p><p class="en" style="text-align:center;margin:0">${esc(langs.map(l => sal[l] || sal.en).join(" · "))}</p><div class="src" style="text-align:center;margin-top:8px">${esc(sal.ref)}</div></div>` : ""}
+    <button class="primary" data-sec="duas">Now ask: go to the duas</button>`; }
+  else if (sec === "duas") {
+    const secs = c.sections && c.sections.length ? c.sections : [{ title: "", items: ids }];
+    body = `<div class="row" style="gap:10px"><button class="primary" data-read-cat="${c.id}">Start reading</button></div>
+    ${secs.map(s => `${s.title ? `<div class="label" style="margin:6px 0 -4px">${esc(s.title)}</div>` : ""}<div class="stack list">${s.items.filter(id => DUA[id]).map(id => { const d = DUA[id], i = ids.indexOf(id), r = readSet()[id];
+      return `<button class="goal" data-read-cat="${c.id}" data-idx="${i}"><div class="info"><h3 style="font-size:16.5px;display:flex;gap:8px;align-items:flex-start"><span style="flex:1">${esc(d.t)}</span>${r ? `<span class="readtick">${ic("check")}</span>` : ""}</h3>
+      <div class="muted" style="font-size:14px;line-height:1.5">${esc(d.practice ? (d.tl || d.note || "") : (d.en || d.tl)).slice(0, 120)}${(d.practice ? (d.tl || d.note || "") : (d.en || d.tl)).length > 120 ? "…" : ""}</div>
+      <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${d.practice ? `<span class="tag2">Practice</span>` : ""}${d.count ? `<span class="tag2">${esc(d.count)}</span>` : ""}<span class="src" style="margin:0">${esc(d.ref)}</span></div></div></button>`; }).join("")}</div>`).join("")}`; }
+  else { body = `<p class="muted" style="margin:0;line-height:1.55">Ayahs and hadith to keep you going. Tick the ones you're acting on.</p>
+    <h2 class="sec" style="font-size:19px;margin:4px 0 -6px">From the Qur'an</h2>${V.checklist(c.id, "q")}
+    <h2 class="sec" style="font-size:19px;margin:10px 0 -6px">From the Sunnah</h2>${V.checklist(c.id, "h")}`; }
+  return `<div class="stack" style="gap:20px"><div class="row between"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button></div>
+  <div class="row">${tile(c)}<div style="flex:1"><div class="eyebrow">${ids.length} duas · ${p}% read</div><h1 class="sec">${esc(c.name)}</h1></div></div>
+  <div class="seg">${tabs.map(([k, l, i]) => `<button class="${sec === k ? "on" : ""}" data-sec="${k}">${ic(i)}${l}</button>`).join("")}</div>
+  ${body}</div>`;
+};
+
+V.reader = function () {
+  const ids = view.ids, i = view.i, d = DUA[ids[i]], c = CAT[view.cat] || CAT[d.cats[0]], done = !!readSet()[d.id],
+    all = ids.length, dc = ids.filter(x => readSet()[x]).length, p = Math.round(dc / all * 100), sv = S.saved.includes(d.id), fs = S.fontSize, langs = LNG();
+  return `<div class="stack" style="gap:20px;padding-bottom:40px">
+  <div class="row between"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button>
+  <button class="iconbtn" data-act="readset" aria-label="Reading settings">${ic("settings")}</button></div>
+  <button class="intent" style="--c:${c.color}" data-act="back">${tile(c)}<div style="flex:1"><div class="eyebrow">Reading for</div><div style="font-size:18px;font-weight:800">${esc(c.name)}</div></div>${ic("chevron-right", "style='color:var(--faint)'")}</button>
+  <div><div class="row between muted" style="font-weight:700;margin-bottom:10px"><span>${dc} of ${all} read</span><span>${p}%</span></div>
+  <div class="bar" style="background:color-mix(in srgb,${c.color} 16%,var(--surface2));color:${c.color}"><i style="width:${p}%"></i></div></div>
+  <article class="duacard"><button class="bm ${sv ? "on" : ""}" data-save="${d.id}" aria-label="${sv ? "Remove from favorites" : "Add to favorites"}">${ic("heart")}</button>
+  ${d.sec ? `<div class="eyebrow" style="text-align:center;margin-bottom:4px">${esc(d.sec)}</div>` : ""}
+  <div class="duatitle" style="font-family:${TX_FONTS[S.duaFont]}">${i + 1}. ${esc(d.t)}</div>
+  ${S.showBg && BG[d.id] ? `<div class="story"><div class="label">${ic("book-heart")}The story behind it</div>${langs.map(l => `<p lang="${l === "hi" ? "hi-Latn" : "en"}" style="font-family:${TX_FONTS[S.trFont]}">${esc(BG[d.id][l])}</p>`).join("")}</div>` : ""}
+  ${d.ar ? `<p class="ar" lang="ar" style="font-family:${AR_FONTS[S.arFont]};font-size:${Math.round(30 * fs)}px">${d.ar}</p>
+  ${S.translit && d.tl ? `<div class="label">Transliteration</div><p class="tl" style="font-family:${TX_FONTS[S.tlFont]};font-size:${Math.round(16 * fs)}px">${esc(d.tl)}</p>` : ""}
+  ${S.translation && d.en ? langs.map(l => `<div class="label">Translation · ${LANGS[l]}</div><p class="en" lang="${l === "hi" ? "hi-Latn" : "en"}" style="font-family:${TX_FONTS[S.trFont]};font-size:${Math.round(17 * fs)}px">${esc(l === "hi" ? (HI[d.id] || d.en) : d.en)}</p>`).join("") : ""}`
+  : `<div class="practice"><div class="label">${ic("hand-heart")}What to do</div><p style="font-size:${Math.round(18 * fs)}px">${esc(d.tl || d.t)}</p>${d.en ? `<p class="muted">${esc(d.en)}</p>` : ""}</div>`}
+  ${d.count || d.virtue ? `<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px">${d.count ? `<span class="tag2">${ic("repeat")}${esc(d.count)}</span>` : ""}</div>${d.virtue ? `<div class="virtue">${ic("award")}<span>${esc(d.virtue)}</span></div>` : ""}` : ""}
+  <div class="src">${esc(d.ref)}</div>
+  ${d.note ? `<p class="dnote">${esc(d.note)}</p>` : ""}
+  ${S.showWords && (WORDS[d.id] || []).length ? `<div class="words"><div class="label">${ic("languages")}Key words</div>${WORDS[d.id].map(w => V.wordRow(w)).join("")}</div>` : ""}</article></div>
+  <div class="readerbar"><div class="inner"><button class="round" data-step="-1" ${i === 0 ? "disabled" : ""} aria-label="Previous">${ic("arrow-left")}</button>
+  <button class="done ${done ? "ok" : ""}" data-act="done">${done ? "Read ✓" : "Ameen"}</button>
+  <button class="round" data-step="1" ${i === all - 1 ? "disabled" : ""} aria-label="Next">${ic("arrow-right")}</button></div></div>`;
+};
+
+/* dashboard + reading clicks (capture phase so they run before the main handler) */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-dash],[data-read-one],[data-act='done'],[data-step]"); if (!b || b.closest("#layer")) return;
+  const d = b.dataset;
+  if (d.dash) { e.stopPropagation();
+    if (d.dash === "hw") { view.hw = d.v; return render(); }
+    if (d.dash === "flip") { view.dflip = !view.dflip; return render(); }
+    if (d.dash === "next") { view.dq = (view.dq || 0) + 1; view.dflip = false; return render(); }
+    if (d.dash === "continue" && S.lastRead && CAT[S.lastRead.cat]) { const ids = duasFor(S.lastRead.cat); return openReader(S.lastRead.cat, ids, Math.min(S.lastRead.i || 0, ids.length - 1)); }
+    return; }
+  if (d.readOne) { e.stopPropagation(); const x = DUA[d.readOne]; const ids = duasFor(x.cats[0]); return openReader(x.cats[0], ids, Math.max(0, ids.indexOf(x.id))); }
+  if (d.act === "done" && view.name === "reader") { e.stopPropagation(); const id = view.ids[view.i], was = !!readSet()[id];
+    if (was) delete S.read[id]; else { S.read[id] = Date.now();
+      const ws = WORDS[id] || []; S.learned = S.learned || []; let n = 0; ws.forEach((w, k) => { const key = id + ":" + k; if (!S.learned.includes(key)) { S.learned.push(key); n++; } }); if (n && S.showWords) toast(`+${n} Arabic word${n > 1 ? "s" : ""} learned`); }
+    if (CAT[view.cat] && !view.cat.startsWith("_")) S.lastRead = { cat: view.cat, i: view.i };
+    save();
+    if (!was && view.i < view.ids.length - 1) { view.i++; if (CAT[view.cat] && !view.cat.startsWith("_")) S.lastRead = { cat: view.cat, i: view.i }; save(); window.scrollTo(0, 0); }
+    else if (!was && view.ids.every(x => S.read[x])) toast("Alhamdulillah, all read");
+    return render(); }
+  if (d.step && view.name === "reader" && CAT[view.cat] && !view.cat.startsWith("_")) { S.lastRead = { cat: view.cat, i: Math.max(0, Math.min(view.ids.length - 1, view.i + (+d.step))) }; save(); }
+}, true);
 
 /* ---------- Sheets ---------- */
 const layer=document.getElementById("layer");

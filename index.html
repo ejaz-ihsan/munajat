@@ -273,6 +273,12 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
 .sechead span{font-size:12px;color:var(--muted);font-weight:700}
 .backsub{display:inline-flex;gap:4px;align-items:center;font-weight:700;color:var(--accent);font-size:14px;align-self:flex-start}
 .backsub svg{width:16px;height:16px}
+.nearnote,.reqcard{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
+.nearnote svg,.reqcard>svg{width:22px;height:22px;flex:none;color:var(--accent);margin-top:2px}
+.nearnote b,.reqcard b{display:block;margin-bottom:3px}
+.nearnote span,.reqcard span{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.reqcard.strong{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.reqcard.sent>svg{color:#2d8a6a}
 .empty{padding:28px 20px;text-align:center;color:var(--muted);line-height:1.5}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
@@ -463,15 +469,56 @@ function heartHit(T,p){const whole=p.endsWith("$"),q=heartNorm(whole?p.slice(0,-
   if(neg||!(before.some(w=>HEART_NEG_BEFORE.includes(w))||HEART_NEG_AFTER.includes(after))){hit=1;break}
   at=T.indexOf(needle,at+1)}
  return hit?q.split(" ").length+(q.length>8?.5:0):0}
-function readHeart(text){const T=heartNorm(text);
- const crisis=CRISIS.some(p=>heartHit(T,p));
- const scored=FEELINGS.map(f=>{const seen={},hits=[];f.phrases.forEach(p=>{const k=heartNorm(p.replace(/\$$/,"")).trim()+(p.endsWith("$")?"$":"");if(seen[k])return;seen[k]=1;const h=heartHit(T,p);if(h)hits.push(h)});const mx=hits.length?Math.max(...hits):0,sum=hits.reduce((a,b)=>a+b,0);return {f,s:(mx+.5*(sum-mx))*(f.w||1)}}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
- const top=scored.length?[scored[0].f].concat(scored[1]&&scored[1].s>=scored[0].s*.5?[scored[1].f]:[]):[];
- const main=top.length?top:[FEEL_DEFAULT];
- const duas=[];main.forEach(f=>f.duas.forEach(id=>{if(DUA[id]&&!duas.includes(id))duas.push(id)}));
- const cats=[];main.forEach(f=>f.cats.forEach(id=>{if(CAT[id]&&!cats.includes(id))cats.push(id)}));
- CATS.forEach(c=>{if(cats.length<6&&!cats.includes(c.id)&&((KEYWORDS[c.id]||[]).some(k=>T.includes(" "+k))))cats.push(c.id)});
- return {crisis,matched:top.length>0,feel:main,duas:duas.slice(0,6),cats:cats.slice(0,6)}}
+/* ---------- Describe it: match the user's words against every situation in the Library ---------- */
+const HSTOP = new Set("i im am me my mine we our us you your he she it its they them is are was were be been being have has had do does did a an the and or but if so to of in on at for from with by about as into over under than then too very really just also not no dont cant cannot can could would should will shall may might feel feeling felt want need get got getting make please help what why how when where who which this that these those there here some any all much many more most one thing things day days time today now always never ever still even like hai hain hoon hu hun ho tha thi the mein me mai main mujhe mujh mera meri mere hum hamara humara aap tum tera teri ka ki ke ko se par pe aur ya bhi bahut bohot bht kuch koi kya kyun kaise jab tab yeh ye woh wo is us ek nhi raha rahi rahe hota hoti kar karna karo kiya lag lagta lagti".split(" "));
+const HSYN = { shaadi: "marriage marry spouse", shadi: "marriage marry spouse", nikah: "marriage marry", rishta: "proposal spouse marry", rishte: "proposal spouse marry", biwi: "wife spouse", wife: "wife spouse", husband: "husband spouse", shauhar: "husband spouse", shohar: "husband spouse", miyan: "husband", saas: "mother-in-law", sasural: "in-law", bahu: "daughter-in-law", nanad: "sister-in-law", jhagda: "fights reconciliation", jhagde: "fights reconciliation", ladai: "fights", talaq: "divorce fights",
+  naukri: "job work", nokri: "job work", kaam: "work job", job: "job work", boss: "boss", office: "work boss", interview: "interview job", salary: "salary money", tankhwah: "salary money", berozgar: "job", promotion: "career success",
+  padhai: "study studied studies", padhna: "study", imtihan: "exam exams", imtihaan: "exam exams", exam: "exam exams", paper: "exam paper", result: "results exam", yaad: "remember forgetting", bhool: "forgetting forget", college: "college course", school: "study",
+  paisa: "money wealth", paise: "money wealth", rupay: "money", gareebi: "poverty", garibi: "poverty", qarz: "debt debts", karz: "debt debts", udhaar: "debt", emi: "debt", loan: "debt", business: "wealth partners", dhanda: "wealth",
+  bimar: "sick illness", beemar: "sick illness", bimari: "illness disease", bukhar: "sick", dard: "pain", takleef: "pain suffering", hospital: "sick illness", dawa: "sick", sehat: "health",
+  darr: "fear afraid", dar: "fear", khauf: "fear", ghabrahat: "anxiety worry panic", pareshan: "worry anxiety", pareshaan: "worry anxiety", tension: "stress anxiety worry", stress: "stress anxiety", fikr: "worry", chinta: "worry",
+  udaas: "sadness grief", udas: "sadness grief", dukh: "sadness grief", gham: "grief", rona: "crying sadness", akela: "loneliness alone", akeli: "loneliness alone", tanha: "loneliness", gussa: "anger angry", ghussa: "anger", jalan: "jealousy", hasad: "jealousy envy",
+  neend: "sleep", raat: "night", sapna: "dream", khwab: "dream", nazar: "evil eye", jadu: "magic", jaadu: "magic",
+  bachche: "children child", bachcha: "child children", beta: "child son", beti: "child daughter", aulad: "child children", pregnant: "pregnancy", pregnancy: "pregnancy", delivery: "delivery birth", maa: "parents mother", ammi: "parents mother", abbu: "parents father", walidain: "parents",
+  ghar: "home house", makaan: "home house", safar: "travel", gunah: "sin repent", gunaah: "sin repent", tauba: "repent repentance", maafi: "forgiveness", namaz: "salah prayer", namaaz: "salah prayer", dua: "dua",
+  khushi: "happy joy", khush: "happy joy", shukr: "grateful gratitude", kamyab: "success", kamyabi: "success", success: "success",
+  lost: "losing loss", died: "losing loved death", death: "losing loved", passed: "losing loved", umrah: "travel", hajj: "travel", visa: "travel", bully: "oppressed wronged", bullied: "oppressed wronged", bhai: "brother siblings", behen: "sister siblings", dost: "friends friend", rishtedar: "relatives", zulm: "oppression injustice wronged", dhoka: "betrayed", insaaf: "justice", court: "court dispute", case: "court dispute" };
+const hstem = w => w.length > 5 ? w.replace(/(ings|ing|ness|ment|edly|ed|es|ly|s)$/, "") : w;
+const htok = t => String(t || "").toLowerCase().replace(/[’'`]/g, "").replace(/[^a-z\s-]/g, " ").split(/[\s-]+/).filter(w => w.length > 2 && !HSTOP.has(w));
+let HIDX = null;
+function heartIndex() { if (HIDX && HIDX.n === DUAS.length) return HIDX;
+  const items = DUAS.map(d => { const c = CAT[d.cats[0]] || {}, F = {};
+    const add = (txt, wt) => htok(txt).forEach(w => { const s = hstem(w); F[s] = Math.max(F[s] || 0, wt); });
+    add(d.t, 3); add(d.sec, 2); add(c.name, 1.5); add((KEYWORDS[c.id] || []).join(" "), 1); add(d.en, 1); add(d.note, .5);
+    return { id: d.id, F }; });
+  return HIDX = { n: DUAS.length, items }; }
+function heartEntries(text) {
+  const q = []; htok(text).forEach(w => { q.push(w); if (HSYN[w]) htok(HSYN[w]).forEach(x => q.push(x)); });
+  const Q = [...new Set(q.map(hstem))]; if (!Q.length) return { list: [], best: 0 };
+  const res = heartIndex().items.map(it => { let s = 0; Q.forEach(w => { let m = it.F[w] || 0; if (!m && w.length >= 5) for (const k in it.F) if (k.length >= 5 && (k.startsWith(w) || w.startsWith(k))) { m = Math.max(m, it.F[k] * .8); } s += m; }); return { id: it.id, s }; })
+    .filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+  const seen = new Set(), list = [];
+  for (const r of res) { const d = DUA[r.id], key = (d.ar || d.tl).slice(0, 40); if (seen.has(key)) continue; seen.add(key); list.push(r); if (list.length >= 8) break; }
+  return { list, best: list.length ? list[0].s : 0 }; }
+function readHeart(text) { const T = heartNorm(text);
+  const crisis = CRISIS.some(p => heartHit(T, p));
+  const scored = FEELINGS.map(f => { const seen = {}, hits = []; f.phrases.forEach(p => { const k = heartNorm(p.replace(/\$$/, "")).trim() + (p.endsWith("$") ? "$" : ""); if (seen[k]) return; seen[k] = 1; const h = heartHit(T, p); if (h) hits.push(h); }); const mx = hits.length ? Math.max(...hits) : 0, sum = hits.reduce((a, b) => a + b, 0); return { f, s: (mx + .5 * (sum - mx)) * (f.w || 1) }; }).filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+  const top = scored.length ? [scored[0].f].concat(scored[1] && scored[1].s >= scored[0].s * .5 ? [scored[1].f] : []) : [];
+  const main = top.length ? top : [FEEL_DEFAULT];
+  const E = heartEntries(text), strong = E.list.filter(x => x.s >= Math.max(3, E.best * .55));
+  const situation = E.best >= 4;
+  const duas = [];
+  const push = id => { if (DUA[id] && !duas.includes(id)) duas.push(id); };
+  if (situation) strong.slice(0, 5).forEach(x => push(x.id));
+  const fcats = main.flatMap(f => f.cats);
+  main.forEach(f => f.duas.forEach(id => { const d = DUA[id]; if (!d) return; const key = (d.ar || d.tl).slice(0, 40);
+    const twins = DUAS.filter(x => (x.ar || x.tl).slice(0, 40) === key); const pick = twins.find(x => fcats.includes(x.cats[0])) || d; push(pick.id); }));
+  if (!situation) E.list.slice(0, 3).forEach(x => push(x.id));
+  const cats = []; (situation ? strong : []).forEach(x => { const c = DUA[x.id].cats[0]; if (CAT[c] && !cats.includes(c)) cats.push(c); });
+  main.forEach(f => f.cats.forEach(id => { if (CAT[id] && !cats.includes(id)) cats.push(id); }));
+  CATS.forEach(c => { if (cats.length < 6 && !cats.includes(c.id) && ((KEYWORDS[c.id] || []).some(k => T.includes(" " + k)))) cats.push(c.id); });
+  return { crisis, matched: top.length > 0 || situation, situation, near: !top.length && !situation, feel: main, duas: duas.slice(0, 7), cats: cats.slice(0, 6) }; }
+
 function heartLang(){return S.lang==="hi"?"hi":"en"}
 let GROUPS = [], ALIASES = {}, ORDER = {}, TITLES = {};
 const TT = (cid, d) => (TITLES[cid] && TITLES[cid][d.id]) || d.t;
@@ -578,7 +625,7 @@ findBody(){const r=view.found,LS=S.lang==="both"?["en","hi"]:[S.lang==="hi"?"hi"
  const two=(o,tag="p",st="")=>LS.map((l,k)=>`<${tag} lang="${l==="hi"?"hi-Latn":"en"}" style="${st}${k?"margin-top:8px;color:var(--muted);":""}">${esc(o[l]||o.en)}</${tag}>`).join("");
  let out=`<textarea id="need" placeholder="Write what's on your heart, in your own words. For example: I feel so tired, there are fights at home every day and no one understands me.">${esc(view.need||"")}</textarea>
  <button class="find" data-act="find">${ic("sparkles")}Find duas for me</button>`;
- if(!r)return out+`<p class="muted" style="margin:0;font-size:13px;line-height:1.5;text-align:center">You can write in English, Hinglish or both. What you write stays on this phone.</p>`;
+ if(!r)return out+`<p class="muted" style="margin:0;font-size:13px;line-height:1.5;text-align:center">You can write in English, Hinglish or both. What you write stays on this phone unless you choose to send it to us.</p>`;
  if(r.crisis){const C={en:"It sounds like you are in a lot of pain right now. Your life is precious and an amanah from Allah. Please talk to someone now: call someone you trust, or reach Tele-MANAS, free and open 24 hours.",hi:"Aapne jo likha usse lagta hai aap bohot dard mein ho. Aapki jaan Allah ki amaanat hai aur bohot qeemti hai. Abhi kisi se baat karo: kisi apne ko call karo, ya Tele-MANAS par muft aur 24 ghante baat kar sakte ho."};
   out+=`<div class="heart crisis"><div class="eyebrow" style="color:var(--danger)">You are not alone</div>${two(C,"p")}
   <a class="callbtn" href="tel:14416">${ic("phone")}Tele-MANAS 14416</a>
@@ -588,10 +635,13 @@ findBody(){const r=view.found,LS=S.lang==="both"?["en","hi"]:[S.lang==="hi"?"hi"
   <h2 class="sec" style="margin:0 0 10px;font-size:22px;line-height:1.3">${r.matched?esc(f.label.en)+(f2?` <span style="color:var(--muted);font-weight:500">and ${esc(f2.label.en)}</span>`:""):"Something is weighing on your heart"}</h2>
   ${two(f.comfort,"p","margin:0 0 14px;line-height:1.6;")}
   <div class="verse">${LS.map((l,k)=>`<span lang="${l==="hi"?"hi-Latn":"en"}" style="display:block;${k?"margin-top:6px;opacity:.8":""}">“${esc(f.verse[l]||f.verse.en)}”</span>`).join("")}<small>${esc(f.verse.ref)}</small></div></div>`;
- out+=`<div class="label">Duas for this moment</div><div class="card">${r.duas.map((id,k)=>{const d=DUA[id],t=typeof d.t==="object"?(d.t.en||""):d.t,tx=LS.map(l=>l==="hi"&&HI[id]?HI[id]:d.en).filter((v,i,a)=>a.indexOf(v)===i);
+ if(r.near)out+=`<div class="nearnote">${ic("search-x")}<div><b>We don't have a dua for exactly this yet.</b><span>Here are the closest ones in the Library. You can also ask us to add one for your situation.</span></div></div>`;
+ out+=`<div class="label">${r.near?"Closest duas we have":"Duas for this moment"}</div><div class="card">${r.duas.map((id,k)=>{const d=DUA[id],t=typeof d.t==="object"?(d.t.en||""):d.t,tx=LS.map(l=>l==="hi"&&HI[id]?HI[id]:d.en).filter((v,i,a)=>a.indexOf(v)===i);
   return `<button class="item heartdua" data-act="heartread" data-i="${k}"><div style="flex:1;min-width:0"><b style="display:block">${esc(t)}</b>${tx.map(x=>`<span class="muted" style="font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(x)}</span>`).join("")}</div>${ic("chevron-right","class='chev'")}</button>`}).join("")}</div>
   <button class="find" data-act="heartread" data-i="0">${ic("book-open")}Read all of them</button>`;
  if(r.cats.length)out+=`<div class="label">Related topics</div><div class="grid">${r.cats.map(id=>catBtn(CAT[id])).join("")}</div>`;
+ out+=view.reqSent?`<div class="reqcard sent">${ic("check-circle")}<div><b>Request sent.</b><span>JazakAllahu khayran. We'll add a dua for this, in sha Allah, and you'll get a notification in the app.</span></div></div>`
+  :`<div class="reqcard ${r.situation?"":"strong"}">${ic("message-circle-plus")}<div style="flex:1"><b>${r.situation?"Didn't find what you need?":"Ask us to add a dua for this"}</b><span>Send what you wrote to the Munajat team. We'll look for the right dua from the Qur'an and Sunnah and add it.</span><button class="${r.situation?"ghost":"primary"}" data-reqdua="1" style="margin-top:10px;width:100%">Request a dua for my situation</button></div></div>`;
  return out},
 category(){const c=CAT[view.cat],ids=duasFor(c.id),isGoal=S.goals.includes(c.id);
  return `<div class="stack" style="gap:20px"><div class="row between"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button></div>
@@ -782,7 +832,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   case "search":tab("explore");view.mode="browse";view.focus=true;return render();
   case "clearq":view.q="";return render();
   case "readall":{const g=S.goals.find(g=>pctOf(g)<100)||S.goals[0]||"daily";const ids=duasFor(g);const first=ids.findIndex(x=>!doneList(g).includes(x));const st=first<0?0:first;return openReader(g,ids,st===0&&!doneList(g).length&&V.hasOpen(g)?-1:st)}
-  case "find":{const t=view.need||"";if(!t.trim()){view.found=null;toast("Write a few words first");return render()}view.found=readHeart(t);render();const h=document.querySelector(".heart");if(h)h.scrollIntoView({behavior:"smooth",block:"start"});return}
+  case "find":{const t=view.need||"";if(!t.trim()){view.found=null;toast("Write a few words first");return render()}view.found=readHeart(t);view.reqSent=false;render();const h=document.querySelector(".heart");if(h)h.scrollIntoView({behavior:"smooth",block:"start"});return}
   case "heartread":{const r=view.found;if(!r||!r.duas.length)return;return openReader("_heart",r.duas,+d.i||0)}
   case "readset":return SHEETS.reading();
   case "flip":view.flip=!view.flip;return render();
@@ -934,13 +984,21 @@ V.reader = function () {
 
 /* dashboard + reading clicks (capture phase so they run before the main handler) */
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-dash],[data-read-one],[data-jump],[data-sub],[data-read-ids],[data-act='done'],[data-step]"); if (!b || b.closest("#layer")) return;
+  const b = e.target.closest("[data-dash],[data-read-one],[data-jump],[data-sub],[data-read-ids],[data-reqdua],[data-act='done'],[data-step]"); if (!b || b.closest("#layer")) return;
   const d = b.dataset;
   if (d.dash) { e.stopPropagation();
     if (d.dash === "describe") { tab("home"); const el = document.getElementById("need"); if (el) { el.scrollIntoView({ block: "center" }); el.focus(); } return; }
     if (d.dash === "flip") { view.dflip = !view.dflip; return render(); }
     if (d.dash === "next") { view.dq = (view.dq || 0) + 1; view.dflip = false; return render(); }
     if (d.dash === "continue" && S.lastRead && CAT[S.lastRead.cat]) { const ids = duasFor(S.lastRead.cat); return openReader(S.lastRead.cat, ids, Math.min(S.lastRead.i || 0, ids.length - 1)); }
+    return; }
+  if (b.dataset.reqdua) { e.stopPropagation(); const msg = (view.need || "").trim();
+    if (msg.length < 3) return toast("Write a few words first");
+    if (typeof USER === "undefined" || !USER || typeof db === "undefined") return toast("Please log in to send a request");
+    b.disabled = true; b.textContent = "Sending…";
+    db.collection("tickets").add({ uid: USER.uid, email: lc(USER.email), name: (S.name || lc(USER.email).split("@")[0]).slice(0, 40), type: "request", message: ("[Describe it] " + msg).slice(0, 2000), status: "open", reply: "", seen: true, created: firebase.firestore.FieldValue.serverTimestamp(), app: "web-" + CONTENT_VERSION })
+      .then(() => { view.reqSent = true; render(); toast("Request sent"); })
+      .catch(err => { b.disabled = false; b.textContent = "Request a dua for my situation"; toast(err && err.code === "permission-denied" ? "Couldn't send: permission problem" : "Couldn't send. Check your internet."); });
     return; }
   if (b.dataset.sub !== undefined) { e.stopPropagation(); view.sub = b.dataset.sub === "" ? null : +b.dataset.sub; render(); window.scrollTo(0, 0); return; }
   if (b.dataset.readIds) { e.stopPropagation(); const [cid, list] = b.dataset.readIds.split("|"); const all = duasFor(cid), sel = list.split(",").filter(Boolean); return openReader(cid, sel.length ? sel : all, +(b.dataset.start || 0)); }
@@ -1125,7 +1183,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && US
 
 /* ---------- Support tickets: a bridge between buyers and the admin ---------- */
 const TK = { type: "feedback", filter: "open", last: 0, unseen: [], toasted: false, mine: null };
-const TK_TYPES = { feedback: "Feedback", problem: "Problem", dua: "Dua correction", idea: "Suggest a dua or topic" };
+const TK_TYPES = { feedback: "Feedback", problem: "Problem", dua: "Dua correction", idea: "Suggest a dua or topic", request: "New situation (Describe it)" };
 const TK_ST = { open: "Received", working: "Working on it", added: "Added to the app", resolved: "Answered" };
 const TK_ST_ADMIN = { open: "New", working: "Working on it", added: "Added to app", resolved: "Answered" };
 const tkDate = t => { try { const d = t && t.toDate ? t.toDate() : null; return d ? d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) + ", " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : "Just now"; } catch (_) { return ""; } };
@@ -1185,7 +1243,7 @@ V.tickets = function(){ return `<div class="stack" style="gap:18px"><button clas
  <div class="segs">${[["open", "To do"], ["done", "Done"], ["ideas", "Ideas"], ["all", "All"]].map(([k, v]) => `<button data-tkfilter="${k}" class="${TK.filter === k ? "on" : ""}">${v}</button>`).join("")}</div>
  <button class="ghost" id="tkcopy" style="display:flex;gap:8px;align-items:center;justify-content:center">${ic("clipboard-copy")}Copy open dua &amp; topic ideas</button>
  <div id="tklist" class="stack" style="gap:12px"><p class="muted" style="margin:0">Loading…</p></div></div>`; };
-const tkMatch = (x, f) => { const st = x.status || "open"; return f === "all" || (f === "open" && (st === "open" || st === "working")) || (f === "done" && (st === "added" || st === "resolved")) || (f === "ideas" && (x.type === "idea" || x.type === "dua")); };
+const tkMatch = (x, f) => { const st = x.status || "open"; return f === "all" || (f === "open" && (st === "open" || st === "working")) || (f === "done" && (st === "added" || st === "resolved")) || (f === "ideas" && (x.type === "idea" || x.type === "dua" || x.type === "request")); };
 let TK_ALL = [];
 async function loadTickets(){ const box = document.getElementById("tklist"); if (!box) return;
   try { const q = await db.collection("tickets").orderBy("created", "desc").limit(300).get(); TK_ALL = q.docs;
@@ -1229,7 +1287,7 @@ const _render2 = render; render = function(){ _render2();
   }
   if (view.name === "tickets") { loadTickets(); const c = document.getElementById("tkcopy"); if (c) c.onclick = async () => {
       if (!TK_ALL.length) await loadTickets();
-      const ideas = TK_ALL.map(d => d.data()).filter(x => (x.type === "idea" || x.type === "dua") && (x.status || "open") !== "added" && x.status !== "resolved");
+      const ideas = TK_ALL.map(d => d.data()).filter(x => (x.type === "idea" || x.type === "dua" || x.type === "request") && (x.status || "open") !== "added" && x.status !== "resolved");
       if (!ideas.length) return toast("No open ideas right now");
       const txt = "Munajat buyer requests to review:\n\n" + ideas.map((x, i) => `${i + 1}. [${TK_TYPES[x.type]}] ${x.message}`).join("\n\n");
       try { await navigator.clipboard.writeText(txt); toast(`Copied ${ideas.length} idea${ideas.length > 1 ? "s" : ""}. Paste them to Claude to add content.`); } catch (_) { sheet(`<h2 style="font-size:20px;margin-bottom:10px">Copy these</h2><textarea style="min-height:240px">${esc(txt)}</textarea>`); } }; }

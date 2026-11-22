@@ -1,5 +1,5 @@
 {
- "version": 10,
+ "version": 11,
  "updated": "2026-11-22",
  "notes": "Built from Duas_Students_Jobs_Marriage_Content_Excel.xlsx",
  "daily": [],
@@ -607,7 +607,7 @@
      ]
     },
     {
-     "title": "Parents",
+     "title": "Parenting",
      "items": [
       "marriage-17",
       "marriage-18",
@@ -5544,7 +5544,7 @@
    "categories": [
     "marriage"
    ],
-   "section": "Parents",
+   "section": "Parenting",
    "reference": "Quran 3:38; Quran 37:100",
    "arabic": "رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ",
    "transliteration": "Rabbi hab li min ladunka dhurriyyatan tayyibah, innaka sami'ud-du'a. / Rabbi hab li minas-salihin.",
@@ -5608,7 +5608,7 @@
    "categories": [
     "marriage"
    ],
-   "section": "Parents",
+   "section": "Parenting",
    "reference": "Sahih Bukhari 3371",
    "arabic": "أُعِيذُكُمَا بِكَلِمَاتِ اللَّهِ التَّامَّةِ ۝ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ ۝ وَمِنْ كُلِّ عَيْنٍ لَامَّةٍ",
    "transliteration": "U'idhukuma bi kalimatillahit-tammah, min kulli shaytanin wa hammah, wa min kulli 'aynin lammah.",
@@ -5672,7 +5672,7 @@
    "categories": [
     "marriage"
    ],
-   "section": "Parents",
+   "section": "Parenting",
    "reference": "Quran 14:40",
    "arabic": "رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
    "transliteration": "Rabbij'alni muqimas-salati wa min dhurriyyati, Rabbana wa taqabbal du'a.",
@@ -5684,7 +5684,7 @@
    "categories": [
     "marriage"
    ],
-   "section": "Parents",
+   "section": "Parenting",
    "reference": "Quran 46:15",
    "arabic": "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ وَأَصْلِحْ لِي فِي ذُرِّيَّتِي ۖ إِنِّي تُبْتُ إِلَيْكَ وَإِنِّي مِنَ الْمُسْلِمِينَ",
    "transliteration": "Rabbi awzi'ni an ashkura ni'matakal-lati an'amta 'alayya wa 'ala walidayya, wa an a'mala salihan tardahu, wa aslih li fi dhurriyyati, inni tubtu ilayka wa inni minal-muslimin.",
@@ -5748,7 +5748,7 @@
    "categories": [
     "marriage"
    ],
-   "section": "Parents",
+   "section": "Parenting",
    "reference": "Quran 2:128",
    "arabic": "رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِن ذُرِّيَّتِنَا أُمَّةً مُّسْلِمَةً لَّكَ",
    "transliteration": "Rabbana waj'alna muslimayni laka wa min dhurriyyatina ummatan muslimatan lak.",
@@ -5761,7 +5761,7 @@
    "categories": [
     "marriage"
    ],
-   "section": "Parents",
+   "section": "Parenting",
    "reference": "Sahih Bukhari 143",
    "arabic": "اللَّهُمَّ فَقِّهْهُ فِي الدِّينِ",
    "transliteration": "Allahumma faqqih-hu fid-din.",
@@ -5774,7 +5774,7 @@
    "categories": [
     "marriage"
    ],
-   "section": "Parents",
+   "section": "Parenting",
    "reference": "Sahih Bukhari 6334; Sahih Muslim 2480; Quran 2:201",
    "arabic": "اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ، وَبَارِكْ لَهُ فِيمَا أَعْطَيْتَهُ",
    "transliteration": "Allahumma akthir malahu wa waladahu, wa barik lahu fima a'taytahu. / Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.",
@@ -5787,7 +5787,7 @@
    "categories": [
     "marriage"
    ],
-   "section": "Parents",
+   "section": "Parenting",
    "reference": "Sahih Bukhari 5743",
    "arabic": "أَذْهِبِ الْبَأْسَ رَبَّ النَّاسِ، وَاشْفِ أَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا",
    "transliteration": "Adh-hibil-ba's, Rabban-nas, washfi antash-Shafi, la shifa'a illa shifa'uk, shifa'an la yughadiru saqama.",
@@ -5800,7 +5800,7 @@
    "categories": [
     "marriage"
    ],
-   "section": "Parents",
+   "section": "Parenting",
    "reference": "Quran 25:74",
    "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
    "transliteration": "Rabbana hab lana min azwajina wa dhurriyyatina qurrata a'yunin waj'alna lil-muttaqina imama.",
@@ -5864,7 +5864,7 @@
    "categories": [
     "marriage"
    ],
-   "section": "Parents",
+   "section": "Parenting",
    "reference": "Adapted from Quran 19:31; hadith: at-Tabarani, Sahih al-Jami' 176",
    "arabic": "اللَّهُمَّ اجْعَلْهُ مُبَارَكًا أَيْنَمَا كَانَ",
    "transliteration": "Allahummaj'alhu mubarakan ayna ma kan.",
@@ -5877,7 +5877,7 @@
    "categories": [
     "marriage"
    ],
-   "section": "Parents",
+   "section": "Parenting",
    "reference": "Quran 17:24; adapted from al-Adab al-Mufrad 653",
    "arabic": "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا / اللَّهُمَّ أَطِلْ عُمُرَهُمَا، وَأَحْسِنْ عَمَلَهُمَا، وَاغْفِرْ لَهُمَا",
    "transliteration": "Rabbir-hamhuma kama rabbayani saghira. / Allahumma atil 'umrahuma, wa ahsin 'amalahuma, waghfir lahuma.",

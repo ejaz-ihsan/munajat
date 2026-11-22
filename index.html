@@ -265,6 +265,14 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
 .virtue{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,transparent);font-size:14px;line-height:1.5;margin:0 0 10px}
 .virtue svg{width:18px;height:18px;color:var(--accent);flex:none;margin-top:1px}
 .dnote{font-size:13.5px;color:var(--muted);line-height:1.5;text-align:center;margin:8px 0 0}
+.cat .subs{display:block;font-size:11.5px;font-weight:600;color:var(--faint);margin-top:4px;line-height:1.35}
+.subchips{display:flex;flex-wrap:wrap;gap:8px}
+.subchip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px;font-weight:700;font-size:13.5px;color:var(--fg)}
+.subchip span{font-size:11.5px;color:var(--accent);font-weight:800}
+.sechead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:10px 0 -4px;padding-top:10px;font-weight:800;font-size:15px;color:var(--accent);scroll-margin-top:14px;border-top:1px solid var(--line)}
+.sechead span{font-size:12px;color:var(--muted);font-weight:700}
+.backsub{display:inline-flex;gap:4px;align-items:center;font-weight:700;color:var(--accent);font-size:14px;align-self:flex-start}
+.backsub svg{width:16px;height:16px}
 .empty{padding:28px 20px;text-align:center;color:var(--muted);line-height:1.5}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 </style>
@@ -671,7 +679,6 @@ account(){const sw=(k)=>`<button class="switch ${S[k]?"on":""}" data-switch="${k
  const t12=v=>{let [h,m]=v.split(":").map(Number);const a=h>=12?"PM":"AM";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${a}`};
  return `<div class="stack" style="gap:22px"><div><h1 class="big">Me</h1><p class="muted" style="font-size:16px;margin:6px 0 0">Your settings and saved duas.</p></div>
  <button class="card item" data-sheet="profile"><div class="avatar"><span>${esc((S.name||"?")[0].toUpperCase())}</span></div><div class="t" style="font-size:19px;font-weight:800">${esc(S.name||"Your name")}<small>Tap to edit your name</small></div>${ic("chevron-right","class='chev'")}</button>
- <button class="card item" data-go="words">${ic("languages")}<div class="t" style="font-weight:800">My Arabic Words<small>Words and roots from duas you've read</small></div><span class="v">${V.learned().length}</span>${ic("chevron-right","class='chev'")}</button>
  <button class="card item" data-go="saved">${ic("bookmark")}<div class="t" style="font-weight:800">Saved Duas</div><span class="v">${S.saved.length}</span>${ic("chevron-right","class='chev'")}</button>
  <div class="eyebrow" style="margin:6px 0 -4px">Preferences</div>
  <div class="card">
@@ -708,7 +715,7 @@ account(){const sw=(k)=>`<button class="switch ${S[k]?"on":""}" data-switch="${k
 };
 function catBtn(c){return `<button class="cat" data-cat="${c.id}"><div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}</span>${ic("chevron-right","class='chev'")}</button>`}
 const PAGES = {
- help:["Help & Support",`<h3>Dashboard</h3><p>Shows how many duas you've read, the topics you're reading with their percentage, and your Arabic flashcards and words. Tap <b>Ameen</b> after reading a dua to count it.</p><h3>Library</h3><p>Pick a topic. Each topic has three tabs: <b>Allah's Names</b> to call on first, the <b>Duas</b> grouped by situation, and <b>Motivation</b> with ayahs and hadith. You can also search, or use <b>Describe it</b> to write how you feel.</p><h3>Favorites</h3><p>Tap the heart on any dua to keep it in Favorites.</p><h3>Contact us</h3><p>Found a mistake in a dua, have an idea, or something isn't working? Send us a message below. We read every one and reply here in the app.</p>`],
+ help:["Help & Support",`<h3>Dashboard</h3><p>Shows how many duas you've read, the topics you're reading with their percentage, and your Arabic flashcards and words. Tap <b>Ameen</b> after reading a dua to count it.</p><h3>Library</h3><p>Pick a topic. Each topic has three tabs: <b>Allah's Names</b> to call on first, the <b>Duas</b> grouped by situation, and <b>Motivation</b> with ayahs and hadith. You can also search for any situation.</p><h3>Describe it</h3><p>On the Dashboard, write how you feel in your own words, in English or Hinglish, and Munajat finds the duas for it.</p><h3>Favorites</h3><p>Tap the heart on any dua to keep it in Favorites.</p><h3>Contact us</h3><p>Found a mistake in a dua, have an idea, or something isn't working? Send us a message below. We read every one and reply here in the app.</p>`],
  privacy:["Privacy Policy",`<p>Your account email and your Munajat progress (name, intentions, saved duas, checklist ticks, Arabic words and settings) are stored in your account with Google Firebase, so you can log in on any phone. They are used only to run Munajat and are never sold or shared.</p><p>Using Reset All Data clears your progress. To delete your account completely, contact us.</p>`],
  terms:["Terms of Use",`<p>This app is offered for personal, non-commercial devotional use. Duas are drawn from the Qur'an and well-known hadith collections, with references shown under each one.</p><p>Translations and transliterations are approximate aids. For religious rulings, please consult a qualified scholar.</p>`]
 };
@@ -804,8 +811,9 @@ const readSet = () => (S.read = S.read || {});
 const catRead = cid => duasFor(cid).filter(id => readSet()[id]).length;
 const catPct = cid => { const n = duasFor(cid).length; return n ? Math.round(catRead(cid) / n * 100) : 0; };
 const LNG = () => S.lang === "both" ? ["en", "hi"] : [S.lang === "hi" ? "hi" : "en"];
-function catBtn(c) { const n = duasFor(c.id).length, p = catPct(c.id);
-  return `<button class="cat" data-cat="${c.id}"><div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${n} duas${p ? ` · ${p}% read` : ""}</small></span>${ic("chevron-right", "class='chev'")}</button>`; }
+const subNames = c => [...new Set((c.sections || []).map(s => s.title.split(" · ").pop()).filter(Boolean))];
+function catBtn(c) { const n = duasFor(c.id).length, p = catPct(c.id), subs = subNames(c);
+  return `<button class="cat" data-cat="${c.id}"><div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${n} duas${p ? ` · ${p}% read` : ""}</small>${subs.length ? `<small class="subs">${subs.slice(0, 4).map(esc).join(" · ")}${subs.length > 4 ? ` +${subs.length - 4} more` : ""}</small>` : ""}</span>${ic("chevron-right", "class='chev'")}</button>`; }
 function progRow(c) { const n = duasFor(c.id).length, r = catRead(c.id), p = catPct(c.id);
   return `<button class="goal" data-cat="${c.id}">${tile(c)}<div class="info"><h3>${esc(c.name)}</h3>
   <div class="meta"><span>${r} / ${n} duas</span><span style="color:${c.color}">${p}%</span></div>
@@ -827,16 +835,17 @@ V.home = function () {
   <section class="hero" style="--hero:${card.g}"><div class="hero-top"><div class="ring" style="--p:${p}"><span>${p}%</span></div>
   <div><div class="eyebrow">Your progress</div><h2>${read} of ${total} duas read</h2><div class="ref">${started.length ? `${started.length} topic${started.length > 1 ? "s" : ""} in progress` : "Tap Ameen after reading a dua to count it"}</div></div></div>
   ${lc ? `<button class="cta" data-dash="continue">Continue: ${esc(lc.name)}</button>` : `<button class="cta" data-tabgo="explore">Start reading</button>`}</section>
+  <div class="stack" style="gap:14px" id="describe"><div><h2 class="sec">Describe it</h2><p class="muted" style="margin:4px 0 0;font-size:14.5px">Tell Allah what's on your heart. We'll find the duas for it.</p></div>${V.findBody()}</div>
   <div><div class="row between" style="margin-bottom:12px"><h2 class="sec">What you're reading</h2><button class="pill" data-tabgo="explore">Library</button></div>
   <div class="stack">${started.length ? started.map(progRow).join("") : `<div class="empty card">Open any topic in the Library, read a dua and tap <b>Ameen</b>. Your progress shows up here.</div>`}</div></div>
-  <div><h2 class="sec" style="margin-bottom:12px">Arabic</h2>
-  <div class="seg"><button class="${hw === "cards" ? "on" : ""}" data-dash="hw" data-v="cards">${ic("layers")}Flashcards</button><button class="${hw === "words" ? "on" : ""}" data-dash="hw" data-v="words">${ic("languages")}My Arabic Words <span style="opacity:.6;font-weight:600">${L.length}</span></button></div>
-  <div style="margin-top:14px">${hw === "cards" ? (w ? `${starter ? `<p class="muted" style="margin:0 0 10px;font-size:13.5px">Starter deck. Words from duas you read will be added to your own deck.</p>` : ""}
-   <button class="flash" data-dash="flip" aria-label="Show meaning" style="min-height:250px"><div class="war" lang="ar" style="font-family:${AR_FONTS[S.arFont]};font-size:52px">${w.ar}</div>
+  <div><div class="row between" style="margin-bottom:12px"><h2 class="sec">My Arabic Words</h2>${L.length ? `<button class="pill" data-go="words">See all ${L.length}</button>` : ""}</div>
+  ${L.length ? `<div class="stats" style="margin-bottom:12px"><div class="stat"><b>${L.length}</b><span>words learned</span></div><div class="stat"><b>${new Set(L.map(x => x.root).filter(Boolean)).size}</b><span>roots discovered</span></div></div><div class="card" style="padding:4px 16px">${L.slice().reverse().slice(0, 6).map(x => V.wordRow(x, true)).join("")}</div>`
+   : `<div class="empty card">Read a dua and tap <b>Ameen</b>. Its key Arabic words are collected here.</div>`}</div>
+  <div><h2 class="sec" style="margin-bottom:12px">Arabic Flashcards</h2>
+  ${w ? `${starter ? `<p class="muted" style="margin:0 0 10px;font-size:13.5px">Starter deck. Words from duas you read will be added to your own deck.</p>` : ""}
+   <button class="flash" data-dash="flip" aria-label="Show meaning" style="min-height:240px"><div class="war" lang="ar" style="font-family:${AR_FONTS[S.arFont]};font-size:52px">${w.ar}</div>
    ${view.dflip ? `<div class="wtl" style="font-size:20px">${esc(w.tl)}</div><div class="wen" style="font-size:18px">${esc(langs.map(l => w[l]).join(" · "))}</div>${w.root ? `<div class="wroot">Root <span lang="ar" dir="rtl">${w.root}</span></div>` : ""}` : `<div class="muted" style="font-weight:600">Tap to see the meaning</div>`}</button>
-   <div class="row" style="gap:10px;margin-top:12px"><span class="muted" style="font-weight:700;flex:1">${view.dq % deck.length + 1} / ${deck.length}</span><button class="primary" data-dash="next" style="flex:2">Next word</button></div>` : `<div class="empty card">No words yet.</div>`)
-   : (L.length ? `<div class="card" style="padding:4px 16px">${L.slice().reverse().slice(0, 12).map(x => V.wordRow(x, true)).join("")}</div>${L.length > 12 ? `<button class="ghost" data-go="words" style="width:100%;margin-top:10px">See all ${L.length} words</button>` : ""}`
-   : `<div class="empty card">Read a dua and tap <b>Ameen</b>. Its key Arabic words are collected here.</div>`)}</div></div>
+   <div class="row" style="gap:10px;margin-top:12px"><span class="muted" style="font-weight:700;flex:1">${view.dq % deck.length + 1} / ${deck.length}</span><button class="primary" data-dash="next" style="flex:2">Next word</button></div>` : `<div class="empty card">No words yet.</div>`}</div>
   </div>`;
 };
 
@@ -850,8 +859,7 @@ V.fav = function () {
 
 V.explore = function () { const mode = view.mode || "browse";
   return `<div class="stack" style="gap:22px"><h1 class="big">Library</h1>
-  <div class="seg"><button class="${mode === "browse" ? "on" : ""}" data-mode="browse">${ic("layout-grid")}Topics</button><button class="${mode === "find" ? "on" : ""}" data-mode="find">${ic("pen-line")}Describe it</button></div>
-  ${mode === "find" ? V.findBody() : V.browseBody()}</div>`; };
+  ${V.browseBody()}</div>`; };
 
 V.browseBody = function () { const q = (view.q || "").trim().toLowerCase();
   const hits = q ? DUAS.filter(d => (d.t + " " + d.en + " " + d.tl + " " + (d.sec || "")).toLowerCase().includes(q)).slice(0, 40) : [];
@@ -860,7 +868,7 @@ V.browseBody = function () { const q = (view.q || "").trim().toLowerCase();
   ${q ? `<button class="iconbtn" data-act="clearq" aria-label="Clear" style="width:34px;height:34px;background:var(--accent);color:var(--accent-ink)">${ic("x")}</button>` : ""}</label>
   ${cats.length ? `<div class="grid" id="catgrid">${cats.map(catBtn).join("")}</div>` : ""}
   ${q ? (hits.length ? `<div class="label">Duas</div><div class="stack list">${hits.map(d => `<button class="goal" data-read-one="${d.id}"><div class="info"><h3 style="font-size:16px">${esc(d.t)}</h3><div class="muted" style="font-size:13.5px">${esc(CAT[d.cats[0]].name)}${d.sec ? " · " + esc(d.sec) : ""}</div></div></button>`).join("")}</div>`
-     : (!cats.length ? `<div class="empty">Nothing matches “${esc(q)}”.</div>` : "")) : `<button class="find" data-mode="find">${ic("pen-line")}Describe what you're going through</button>`}`; };
+     : (!cats.length ? `<div class="empty">Nothing matches “${esc(q)}”.</div>` : "")) : `<button class="find" data-dash="describe">${ic("pen-line")}Describe what you're going through</button>`}`; };
 
 V.category = function () {
   const c = CAT[view.cat], ids = duasFor(c.id), sec = view.sec || "names", g = GUIDE[c.id] || { q: [], h: [] }, langs = LNG(), AR = AR_FONTS[S.arFont], fs = S.fontSize, p = catPct(c.id);
@@ -873,11 +881,22 @@ V.category = function () {
     <button class="primary" data-sec="duas">Now ask: go to the duas</button>`; }
   else if (sec === "duas") {
     const secs = c.sections && c.sections.length ? c.sections : [{ title: "", items: ids }];
-    body = `<div class="row" style="gap:10px"><button class="primary" data-read-cat="${c.id}">Start reading</button></div>
-    ${secs.map(s => `${s.title ? `<div class="label" style="margin:6px 0 -4px">${esc(s.title)}</div>` : ""}<div class="stack list">${s.items.filter(id => DUA[id]).map(id => { const d = DUA[id], i = ids.indexOf(id), r = readSet()[id];
-      return `<button class="goal" data-read-cat="${c.id}" data-idx="${i}"><div class="info"><h3 style="font-size:16.5px;display:flex;gap:8px;align-items:flex-start"><span style="flex:1">${esc(d.t)}</span>${r ? `<span class="readtick">${ic("check")}</span>` : ""}</h3>
+    const named = secs.filter(s => s.title), sub = view.sub;
+    if (named.length && (sub === undefined || sub === null)) {
+      body = `<p class="muted" style="margin:0;line-height:1.55">Choose what fits your situation.</p>
+      <div class="stack">${secs.map((s, k) => { const its = s.items.filter(id => DUA[id]), r = its.filter(id => readSet()[id]).length, pp = its.length ? Math.round(r / its.length * 100) : 0, parts = s.title.split(" · ");
+        return `<button class="goal" data-sub="${k}"><div class="info"><div class="eyebrow" style="margin-bottom:2px">${parts.length > 1 ? esc(parts[0]) : "Subcategory"}</div><h3>${esc(parts.pop() || c.name)}</h3>
+        <div class="meta"><span>${its.length} duas</span><span style="color:${c.color}">${pp}%</span></div>
+        <div class="bar" style="background:color-mix(in srgb,${c.color} 18%,var(--surface2));color:${c.color}"><i style="width:${pp}%"></i></div></div>${ic("chevron-right", "class='chev'")}</button>`; }).join("")}</div>
+      <button class="ghost" data-read-cat="${c.id}">Read all ${ids.length} duas</button>`;
+    } else {
+    const show = named.length ? [secs[sub]] : secs, sids = show.flatMap(s => s.items.filter(id => DUA[id]));
+    body = `${named.length ? `<button class="backsub" data-sub="">${ic("chevron-left")}All subcategories</button><h2 class="sec" style="font-size:22px;margin:-6px 0 0">${esc(secs[sub].title.split(" · ").pop())}</h2>` : ""}
+    <div class="row" style="gap:10px"><button class="primary" data-read-ids="${c.id}|${sids.join(",")}">Start reading</button></div>
+    ${show.map((s, k) => `<div class="stack list">${s.items.filter(id => DUA[id]).map(id => { const d = DUA[id], j = sids.indexOf(id), r = readSet()[id];
+      return `<button class="goal" data-read-ids="${c.id}|${sids.join(",")}" data-start="${j}"><div class="info"><h3 style="font-size:16.5px;display:flex;gap:8px;align-items:flex-start"><span style="flex:1">${esc(d.t)}</span>${r ? `<span class="readtick">${ic("check")}</span>` : ""}</h3>
       <div class="muted" style="font-size:14px;line-height:1.5">${esc(d.practice ? (d.tl || d.note || "") : (d.en || d.tl)).slice(0, 120)}${(d.practice ? (d.tl || d.note || "") : (d.en || d.tl)).length > 120 ? "…" : ""}</div>
-      <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${d.practice ? `<span class="tag2">Practice</span>` : ""}${d.count ? `<span class="tag2">${esc(d.count)}</span>` : ""}<span class="src" style="margin:0">${esc(d.ref)}</span></div></div></button>`; }).join("")}</div>`).join("")}`; }
+      <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${d.practice ? `<span class="tag2">Practice</span>` : ""}${d.count ? `<span class="tag2">${esc(d.count)}</span>` : ""}<span class="src" style="margin:0">${esc(d.ref)}</span></div></div></button>`; }).join("")}</div>`).join("")}`; } }
   else { body = `<p class="muted" style="margin:0;line-height:1.55">Ayahs and hadith to keep you going. Tick the ones you're acting on.</p>
     <h2 class="sec" style="font-size:19px;margin:4px 0 -6px">From the Qur'an</h2>${V.checklist(c.id, "q")}
     <h2 class="sec" style="font-size:19px;margin:10px 0 -6px">From the Sunnah</h2>${V.checklist(c.id, "h")}`; }
@@ -915,14 +934,17 @@ V.reader = function () {
 
 /* dashboard + reading clicks (capture phase so they run before the main handler) */
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-dash],[data-read-one],[data-act='done'],[data-step]"); if (!b || b.closest("#layer")) return;
+  const b = e.target.closest("[data-dash],[data-read-one],[data-jump],[data-sub],[data-read-ids],[data-act='done'],[data-step]"); if (!b || b.closest("#layer")) return;
   const d = b.dataset;
   if (d.dash) { e.stopPropagation();
-    if (d.dash === "hw") { view.hw = d.v; return render(); }
+    if (d.dash === "describe") { tab("home"); const el = document.getElementById("need"); if (el) { el.scrollIntoView({ block: "center" }); el.focus(); } return; }
     if (d.dash === "flip") { view.dflip = !view.dflip; return render(); }
     if (d.dash === "next") { view.dq = (view.dq || 0) + 1; view.dflip = false; return render(); }
     if (d.dash === "continue" && S.lastRead && CAT[S.lastRead.cat]) { const ids = duasFor(S.lastRead.cat); return openReader(S.lastRead.cat, ids, Math.min(S.lastRead.i || 0, ids.length - 1)); }
     return; }
+  if (b.dataset.sub !== undefined) { e.stopPropagation(); view.sub = b.dataset.sub === "" ? null : +b.dataset.sub; render(); window.scrollTo(0, 0); return; }
+  if (b.dataset.readIds) { e.stopPropagation(); const [cid, list] = b.dataset.readIds.split("|"); const all = duasFor(cid), sel = list.split(",").filter(Boolean); return openReader(cid, sel.length ? sel : all, +(b.dataset.start || 0)); }
+  if (b.dataset.jump) { e.stopPropagation(); const t = document.getElementById(b.dataset.jump); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
   if (d.readOne) { e.stopPropagation(); const x = DUA[d.readOne]; const ids = duasFor(x.cats[0]); return openReader(x.cats[0], ids, Math.max(0, ids.indexOf(x.id))); }
   if (d.act === "done" && view.name === "reader") { e.stopPropagation(); const id = view.ids[view.i], was = !!readSet()[id];
     if (was) delete S.read[id]; else { S.read[id] = Date.now();

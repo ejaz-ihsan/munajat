@@ -961,7 +961,6 @@ V.fav = function () {
 
 V.explore = function () { const mode = view.mode || "browse";
   return `<div class="stack" style="gap:22px"><h1 class="big">Library</h1>
-  ${view.q ? "" : `<button class="card item namesban" data-sl="names">${ic("gem")}<div class="t">99 Names<small>Asma-ul-Husna and the names of the Prophet ﷺ</small></div>${ic("chevron-right", "class='chev'")}</button>`}
   ${V.browseBody()}</div>`; };
 
 V.browseBody = function () { const q = (view.q || "").trim().toLowerCase();

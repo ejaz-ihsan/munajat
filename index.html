@@ -282,7 +282,16 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
 .empty{padding:28px 20px;text-align:center;color:var(--muted);line-height:1.5}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 /* Salah */
-.sltiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ngrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ncard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 12px 14px;text-align:center;display:flex;flex-direction:column;gap:3px}
+.ncard .nnum{position:absolute;top:8px;left:10px;font-size:11px;font-weight:800;color:var(--faint)}
+.ncard .nar{font-family:'Amiri',serif;font-size:30px;line-height:1.6;color:var(--accent);direction:rtl}
+.ncard b{font-size:14.5px}.ncard .nen{font-size:12.5px;color:var(--muted);line-height:1.35}
+.ncard .nhi{font-size:12px;color:var(--teal);font-weight:600;line-height:1.35}
+.ncard .nref{font-size:10.5px;color:var(--faint);font-weight:700;margin-top:4px;letter-spacing:.02em}
+.namesban svg:first-child{color:var(--accent)!important}
+
+.sltiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .sltile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 6px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .sltile svg{width:26px;height:26px;color:var(--teal);margin-bottom:4px}
 .sltile b{font-size:15px}.sltile small{font-size:12px;color:var(--muted);font-weight:600}
@@ -741,7 +750,7 @@ practice(){const L=V.learned();if(!L.length)return V.words();if(!view.order||vie
  <div class="row between"><h1 class="sec">Flashcards</h1><span class="muted" style="font-weight:700">${view.q%L.length+1} / ${L.length}</span></div>
  <button class="flash" data-act="flip" aria-label="Show meaning"><div class="war" lang="ar" style="font-family:${AR_FONTS[S.arFont]};font-size:56px">${w.ar}</div>
  ${view.flip?`<div class="wtl" style="font-size:20px">${esc(w.tl)}</div><div class="wen" style="font-size:18px">${esc(langs.map(l=>w[l]).join(" · "))}</div>${w.root?`<div class="wroot">Root <span lang="ar" dir="rtl">${w.root}</span></div>`:""}`:`<div class="muted" style="font-weight:600">Tap to see the meaning</div>`}</button>
- <button class="primary" data-act="nextcard">Next word</button></div>`},
+ <div class="row" style="gap:10px"><button class="ghost" data-act="prevcard" style="flex:1;width:auto">‹ Previous</button><button class="primary" data-act="nextcard" style="flex:1;width:auto">Next ›</button></div></div>`},
 reader(){if(view.i<0)return V.opening();const ids=view.ids,i=view.i,d=DUA[ids[i]],c=CAT[view.cat],done=doneList(view.cat).includes(d.id),
  all=ids.length,dc=doneList(view.cat).filter(x=>ids.includes(x)).length,p=Math.round(dc/all*100),sv=S.saved.includes(d.id),fs=S.fontSize;
  return `<div class="stack" style="gap:20px;padding-bottom:40px">
@@ -878,6 +887,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   case "readset":return SHEETS.reading();
   case "flip":view.flip=!view.flip;return render();
   case "nextcard":view.q=(view.q||0)+1;view.flip=false;return render();
+  case "prevcard":{const n=(view.order||[]).length||1;view.q=((view.q||0)-1+n)%n;view.flip=false;return render();}
   case "begin":view.i=0;render();return window.scrollTo(0,0);
   case "done":{const id=view.ids[view.i],was=doneList(view.cat).includes(id);setDone(view.cat,id,!was);
    if(!was){const ws=WORDS[id]||[];S.learned=S.learned||[];let n=0;ws.forEach((w,k)=>{const key=id+":"+k;if(!S.learned.includes(key)){S.learned.push(key);n++}});save();if(n&&S.showWords)toast(`+${n} Arabic word${n>1?"s":""} learned`)}
@@ -937,7 +947,7 @@ V.home = function () {
   ${w ? `${starter ? `<p class="muted" style="margin:0 0 10px;font-size:13.5px">Starter deck. Words from duas you read will be added to your own deck.</p>` : ""}
    <button class="flash" data-dash="flip" aria-label="Show meaning" style="min-height:240px"><div class="war" lang="ar" style="font-family:${AR_FONTS[S.arFont]};font-size:52px">${w.ar}</div>
    ${view.dflip ? `<div class="wtl" style="font-size:20px">${esc(w.tl)}</div><div class="wen" style="font-size:18px">${esc(langs.map(l => w[l]).join(" · "))}</div>${w.root ? `<div class="wroot">Root <span lang="ar" dir="rtl">${w.root}</span></div>` : ""}` : `<div class="muted" style="font-weight:600">Tap to see the meaning</div>`}</button>
-   <div class="row" style="gap:10px;margin-top:12px"><span class="muted" style="font-weight:700;flex:1">${view.dq % deck.length + 1} / ${deck.length}</span><button class="primary" data-dash="next" style="flex:2">Next word</button></div>` : `<div class="empty card">No words yet.</div>`}</div>
+   <div class="row" style="gap:10px;margin-top:12px"><button class="ghost" data-dash="prev" style="flex:1;width:auto" aria-label="Previous word">‹ Previous</button><span class="muted" style="font-weight:700;flex:none;min-width:60px;text-align:center">${view.dq % deck.length + 1} / ${deck.length}</span><button class="primary" data-dash="next" style="flex:1;width:auto">Next ›</button></div>` : `<div class="empty card">No words yet.</div>`}</div>
   </div>`;
 };
 
@@ -951,6 +961,7 @@ V.fav = function () {
 
 V.explore = function () { const mode = view.mode || "browse";
   return `<div class="stack" style="gap:22px"><h1 class="big">Library</h1>
+  ${view.q ? "" : `<button class="card item namesban" data-sl="names">${ic("gem")}<div class="t">99 Names<small>Asma-ul-Husna and the names of the Prophet ﷺ</small></div>${ic("chevron-right", "class='chev'")}</button>`}
   ${V.browseBody()}</div>`; };
 
 V.browseBody = function () { const q = (view.q || "").trim().toLowerCase();
@@ -1032,6 +1043,7 @@ document.addEventListener("click", e => {
     if (d.dash === "describe") { tab("home"); const el = document.getElementById("need"); if (el) { el.scrollIntoView({ block: "center" }); el.focus(); } return; }
     if (d.dash === "flip") { view.dflip = !view.dflip; return render(); }
     if (d.dash === "next") { view.dq = (view.dq || 0) + 1; view.dflip = false; return render(); }
+    if (d.dash === "prev") { const n = (view.dorder || []).length || 1; view.dq = ((view.dq || 0) - 1 + n) % n; view.dflip = false; return render(); }
     if (d.dash === "continue" && S.lastRead && CAT[S.lastRead.cat]) { const ids = duasFor(S.lastRead.cat); return openReader(S.lastRead.cat, ids, Math.min(S.lastRead.i || 0, ids.length - 1)); }
     return; }
   if (b.dataset.reqdua) { e.stopPropagation(); const msg = (view.need || "").trim();
@@ -1240,7 +1252,8 @@ salah() {
   const tiles = `<div class="sltiles">
    <button class="sltile" data-sl="qibla">${ic("compass")}<b>Qibla</b><small>Direction</small></button>
    <button class="sltile" data-sl="masjids">${ic("landmark")}<b>Masjids</b><small>Near you</small></button>
-   <button class="sltile" data-sl="quran">${ic("book-open")}<b>Qur'an</b><small>Read</small></button></div>`;
+   <button class="sltile" data-sl="quran">${ic("book-open")}<b>Qur'an</b><small>Read</small></button>
+   <button class="sltile" data-sl="names">${ic("gem")}<b>99 Names</b><small>Allah & Muhammad ﷺ</small></button></div>`;
   const qc = S.qLast && QS[S.qLast.s - 1] ? `<button class="card item" data-sl-surah="${S.qLast.s}" data-ayah="${S.qLast.a || 1}">${ic("bookmark")}<div class="t">Continue the Qur'an<small>${esc(QS[S.qLast.s - 1][1])} · Ayah ${S.qLast.a || 1}</small></div>${ic("chevron-right", "class='chev'")}</button>` : "";
   const head = `<div><h1 class="big">Salah</h1><p class="muted" style="font-size:16px;margin:6px 0 0">${esc(hijri())}</p></div>`;
   if (!S.loc) return `<div class="stack" style="gap:22px">${head}
@@ -1382,6 +1395,7 @@ document.addEventListener("click", e => {
   if (d.sl) { stop();
     if (d.sl === "locate") return locate();
     if (d.sl === "quran") return go("quran");
+    if (d.sl === "names") return go("names");
     if (d.sl === "compass") return qiblaStart();
     if (d.sl === "msreload") return loadMasjids(true);
     if (!S.loc) return locate();
@@ -1393,17 +1407,36 @@ document.addEventListener("click", e => {
     if (!S.qLast || S.qLast.s !== s) { S.qLast = {s, a:a || 1}; save(); }
     render(); setTimeout(() => { const el = a > 1 && document.getElementById("a" + a); el ? el.scrollIntoView({block:"start"}) : window.scrollTo(0, 0); }, a > 1 ? 120 : 0); return; }
   if (d.qmark) { stop(); S.qLast = {s:view.s, a:+d.qmark}; save(); document.querySelectorAll(".qmark.on").forEach(x => x.classList.remove("on")); b.classList.add("on"); return toast(`Bookmarked ${QS[view.s - 1][1]} ${view.s}:${d.qmark}`); }
+  if (d.nt) { stop(); view.nt = d.nt; view.nq = ""; render(); return window.scrollTo(0, 0); }
   if (d.qtr) { stop(); S.qTr = d.qtr; save(); return render(); }
   if (d.msr) { stop(); S.msR = +d.msr; save(); return loadMasjids(); }
 }, true);
 function salahAfter() {
   if (view.name !== "qibla") qiblaStop();
+  const ns = document.getElementById("nsearch");
+  if (ns) ns.addEventListener("input", e => { view.nq = e.target.value; const pos = e.target.selectionStart; render(); const n = document.getElementById("nsearch"); n.focus(); n.setSelectionRange(pos, pos); });
   const qs = document.getElementById("qsurah");
   if (qs) qs.addEventListener("input", e => { view.qs = e.target.value; const pos = e.target.selectionStart; render(); const n = document.getElementById("qsurah"); n.focus(); n.setSelectionRange(pos, pos); });
 }
 setInterval(() => { if (document.hidden || !S.loc) return; const n = prNext(); if (!n) return;
   if (view.name === "salah" && n.at - new Date() < 0) return render();
   document.querySelectorAll("[data-cd]").forEach(el => el.textContent = inTime(n.at)); }, 20000);
+
+const NAMES99={allah:[["الرَّحْمَٰنُ","Ar-Rahman","The Most Merciful","Bahut meherbaan"],["الرَّحِيمُ","Ar-Rahim","The Especially Merciful","Nihayat raham waala"],["الْمَلِكُ","Al-Malik","The King","Asli baadshah"],["الْقُدُّوسُ","Al-Quddus","The Most Pure","Har aib se paak"],["السَّلَامُ","As-Salam","The Source of Peace","Salaamati dene waala"],["الْمُؤْمِنُ","Al-Mu'min","The Giver of Security","Aman dene waala"],["الْمُهَيْمِنُ","Al-Muhaymin","The Guardian","Nigehbaan"],["الْعَزِيزُ","Al-'Aziz","The Almighty","Zabardast, sab par ghalib"],["الْجَبَّارُ","Al-Jabbar","The Compeller, the Restorer","Toote ko jodne waala, zor waala"],["الْمُتَكَبِّرُ","Al-Mutakabbir","The Supreme in Greatness","Badaai waala"],["الْخَالِقُ","Al-Khaliq","The Creator","Paida karne waala"],["الْبَارِئُ","Al-Bari'","The Maker","Theek theek banaane waala"],["الْمُصَوِّرُ","Al-Musawwir","The Fashioner of Forms","Soorat banaane waala"],["الْغَفَّارُ","Al-Ghaffar","The Ever-Forgiving","Baar baar maaf karne waala"],["الْقَهَّارُ","Al-Qahhar","The Subduer","Sab par qaabu rakhne waala"],["الْوَهَّابُ","Al-Wahhab","The Bestower","Bina maange dene waala"],["الرَّزَّاقُ","Ar-Razzaq","The Provider","Rozi dene waala"],["الْفَتَّاحُ","Al-Fattah","The Opener","Darwaaze kholne waala"],["الْعَلِيمُ","Al-'Alim","The All-Knowing","Sab kuch jaanne waala"],["الْقَابِضُ","Al-Qabid","The Withholder","Rok lene waala"],["الْبَاسِطُ","Al-Basit","The Extender","Kushaadgi dene waala"],["الْخَافِضُ","Al-Khafid","The Abaser","Neecha karne waala"],["الرَّافِعُ","Ar-Rafi'","The Exalter","Buland karne waala"],["الْمُعِزُّ","Al-Mu'izz","The Giver of Honour","Izzat dene waala"],["الْمُذِلُّ","Al-Mudhill","The Giver of Disgrace","Zillat dene waala"],["السَّمِيعُ","As-Sami'","The All-Hearing","Sab sunne waala"],["الْبَصِيرُ","Al-Basir","The All-Seeing","Sab dekhne waala"],["الْحَكَمُ","Al-Hakam","The Judge","Faisla karne waala"],["الْعَدْلُ","Al-'Adl","The Utterly Just","Poora insaaf karne waala"],["اللَّطِيفُ","Al-Latif","The Subtle, the Kind","Baareek-been, narmi waala"],["الْخَبِيرُ","Al-Khabir","The All-Aware","Har baat ki khabar rakhne waala"],["الْحَلِيمُ","Al-Halim","The Forbearing","Bardaasht waala"],["الْعَظِيمُ","Al-'Azim","The Magnificent","Azmat waala"],["الْغَفُورُ","Al-Ghafur","The All-Forgiving","Bakhshne waala"],["الشَّكُورُ","Ash-Shakur","The Most Appreciative","Qadr-daan"],["الْعَلِيُّ","Al-'Aliyy","The Most High","Sabse buland"],["الْكَبِيرُ","Al-Kabir","The Most Great","Sabse bada"],["الْحَفِيظُ","Al-Hafiz","The Preserver","Hifaazat karne waala"],["الْمُقِيتُ","Al-Muqit","The Nourisher","Har ek tak rozi pahunchaane waala"],["الْحَسِيبُ","Al-Hasib","The Reckoner, the Sufficient","Hisaab lene waala, kaafi"],["الْجَلِيلُ","Al-Jalil","The Majestic","Jalaal waala"],["الْكَرِيمُ","Al-Karim","The Most Generous","Karam waala"],["الرَّقِيبُ","Ar-Raqib","The Watchful","Nigraani karne waala"],["الْمُجِيبُ","Al-Mujib","The Responder","Dua qubool karne waala"],["الْوَاسِعُ","Al-Wasi'","The All-Encompassing","Wus'at waala"],["الْحَكِيمُ","Al-Hakim","The All-Wise","Hikmat waala"],["الْوَدُودُ","Al-Wadud","The Most Loving","Mohabbat karne waala"],["الْمَجِيدُ","Al-Majid","The All-Glorious","Buzurgi waala"],["الْبَاعِثُ","Al-Ba'ith","The Resurrector","Dobaara uthaane waala"],["الشَّهِيدُ","Ash-Shahid","The Witness","Har cheez ka gawah"],["الْحَقُّ","Al-Haqq","The Truth","Sach, haq"],["الْوَكِيلُ","Al-Wakil","The Trustee","Kaarsaaz, jis par bharosa kiya jaaye"],["الْقَوِيُّ","Al-Qawiyy","The All-Strong","Bahut taaqatwar"],["الْمَتِينُ","Al-Matin","The Firm","Nihayat mazboot"],["الْوَلِيُّ","Al-Waliyy","The Protecting Friend","Dost aur madadgaar"],["الْحَمِيدُ","Al-Hamid","The Praiseworthy","Taareef ke laayaq"],["الْمُحْصِي","Al-Muhsi","The Counter of All","Har cheez ginne waala"],["الْمُبْدِئُ","Al-Mubdi'","The Originator","Pehli baar paida karne waala"],["الْمُعِيدُ","Al-Mu'id","The Restorer","Dobaara paida karne waala"],["الْمُحْيِي","Al-Muhyi","The Giver of Life","Zindagi dene waala"],["الْمُمِيتُ","Al-Mumit","The Bringer of Death","Maut dene waala"],["الْحَيُّ","Al-Hayy","The Ever-Living","Hamesha zinda"],["الْقَيُّومُ","Al-Qayyum","The Self-Sustaining","Sabko sambhaalne waala"],["الْوَاجِدُ","Al-Wajid","The Finder","Jo chahe paa lene waala"],["الْمَاجِدُ","Al-Majid","The Noble","Buzurg aur shaan waala"],["الْوَاحِدُ","Al-Wahid","The One","Ek"],["الْأَحَدُ","Al-Ahad","The Unique","Yakta, bemisaal"],["الصَّمَدُ","As-Samad","The Eternal Refuge","Be-niyaaz, sab uske mohtaaj"],["الْقَادِرُ","Al-Qadir","The All-Able","Qudrat waala"],["الْمُقْتَدِرُ","Al-Muqtadir","The All-Powerful","Poori qudrat waala"],["الْمُقَدِّمُ","Al-Muqaddim","The Expediter","Aage karne waala"],["الْمُؤَخِّرُ","Al-Mu'akhkhir","The Delayer","Peeche karne waala"],["الْأَوَّلُ","Al-Awwal","The First","Sabse pehle"],["الْآخِرُ","Al-Akhir","The Last","Sabse aakhir"],["الظَّاهِرُ","Az-Zahir","The Manifest","Zaahir"],["الْبَاطِنُ","Al-Batin","The Hidden","Poshida"],["الْوَالِي","Al-Wali","The Governor","Har cheez ka intezaam karne waala"],["الْمُتَعَالِي","Al-Muta'ali","The Most Exalted","Bahut buland"],["الْبَرُّ","Al-Barr","The Source of Goodness","Bahut ehsaan karne waala"],["التَّوَّابُ","At-Tawwab","The Accepter of Repentance","Tauba qubool karne waala"],["الْمُنْتَقِمُ","Al-Muntaqim","The Avenger","Zaalimon se badla lene waala"],["الْعَفُوُّ","Al-'Afuww","The Pardoner","Gunaah mitaa dene waala"],["الرَّءُوفُ","Ar-Ra'uf","The Most Kind","Nihayat shafqat waala"],["مَالِكُ الْمُلْكِ","Malik al-Mulk","Owner of All Sovereignty","Saari baadshahat ka maalik"],["ذُو الْجَلَالِ وَالْإِكْرَامِ","Dhul-Jalali wal-Ikram","Lord of Majesty and Honour","Jalaal aur izzat waala"],["الْمُقْسِطُ","Al-Muqsit","The Equitable","Insaaf karne waala"],["الْجَامِعُ","Al-Jami'","The Gatherer","Sabko jama karne waala"],["الْغَنِيُّ","Al-Ghaniyy","The Self-Sufficient","Be-parwaah, ghani"],["الْمُغْنِي","Al-Mughni","The Enricher","Ghani karne waala"],["الْمَانِعُ","Al-Mani'","The Preventer","Rokne waala"],["الضَّارُّ","Ad-Darr","The Distresser","Nuqsaan par bhi qaadir"],["النَّافِعُ","An-Nafi'","The Benefactor","Nafa dene waala"],["النُّورُ","An-Nur","The Light","Noor"],["الْهَادِي","Al-Hadi","The Guide","Hidayat dene waala"],["الْبَدِيعُ","Al-Badi'","The Incomparable Originator","Bemisaal paida karne waala"],["الْبَاقِي","Al-Baqi","The Everlasting","Hamesha baaqi rehne waala"],["الْوَارِثُ","Al-Warith","The Inheritor","Sabka aakhri waaris"],["الرَّشِيدُ","Ar-Rashid","The Guide to the Right Path","Seedhi raah dikhaane waala"],["الصَّبُورُ","As-Sabur","The Most Patient","Bahut sabr waala"]],prophet:[["مُحَمَّدٌ","Muhammad","The Praised One","Jiski bahut taareef ki gayi","Qur'an 48:29 · Bukhari 3532"],["أَحْمَدُ","Ahmad","The Most Praising, Most Praised","Sabse zyada taareef karne waala","Qur'an 61:6 · Bukhari 3532"],["الْمَاحِي","Al-Mahi","The Eraser, through whom Allah erases disbelief","Jiske zariye Allah kufr mitaata hai","Bukhari 3532 · Muslim 2354"],["الْحَاشِرُ","Al-Hashir","The Gatherer, after whom people are gathered","Jiske baad log jama kiye jaayenge","Bukhari 3532 · Muslim 2354"],["الْعَاقِبُ","Al-'Aqib","The Last, with no prophet after him","Aakhri, jiske baad koi nabi nahi","Muslim 2354"],["الْمُقَفِّي","Al-Muqaffi","The one who came after the prophets","Sab nabiyon ke baad aane waale","Muslim 2355"],["نَبِيُّ التَّوْبَةِ","Nabiyy at-Tawbah","The Prophet of Repentance","Tauba ke nabi","Muslim 2355"],["نَبِيُّ الرَّحْمَةِ","Nabiyy ar-Rahmah","The Prophet of Mercy","Rahmat ke nabi","Muslim 2355"],["رَسُولُ اللَّهِ","Rasulullah","The Messenger of Allah","Allah ke Rasool","Qur'an 48:29"],["النَّبِيُّ","An-Nabiyy","The Prophet","Nabi","Qur'an 8:64"],["خَاتَمُ النَّبِيِّينَ","Khatam an-Nabiyyin","The Seal of the Prophets","Nabiyon ki mohar, aakhri nabi","Qur'an 33:40"],["النَّبِيُّ الْأُمِّيُّ","An-Nabiyy al-Ummiyy","The Unlettered Prophet","Ummi nabi","Qur'an 7:157"],["رَحْمَةٌ لِلْعَالَمِينَ","Rahmatun lil-'Alamin","A Mercy to all the worlds","Saare jahaanon ke liye rahmat","Qur'an 21:107"],["الشَّاهِدُ","Ash-Shahid","The Witness","Gawaah","Qur'an 33:45"],["الْمُبَشِّرُ","Al-Mubashshir","The Bringer of Good News","Khushkhabri dene waale","Qur'an 33:45"],["النَّذِيرُ","An-Nadhir","The Warner","Daraane waale","Qur'an 33:45"],["الْبَشِيرُ","Al-Bashir","The Giver of Glad Tidings","Bashaarat dene waale","Qur'an 34:28"],["النَّذِيرُ الْمُبِينُ","An-Nadhir al-Mubin","The Clear Warner","Saaf saaf daraane waale","Qur'an 15:89"],["الدَّاعِي إِلَى اللَّهِ","Ad-Da'i ila Allah","The Caller to Allah","Allah ki taraf bulaane waale","Qur'an 33:46"],["السِّرَاجُ الْمُنِيرُ","As-Siraj al-Munir","The Illuminating Lamp","Roshan chiraagh","Qur'an 33:46"],["الرَّءُوفُ","Ar-Ra'uf","The Kind (to the believers)","Momineen par shafqat waale","Qur'an 9:128"],["الرَّحِيمُ","Ar-Rahim","The Merciful (to the believers)","Momineen par meherbaan","Qur'an 9:128"],["عَبْدُ اللَّهِ","'Abdullah","The Servant of Allah","Allah ke bande","Qur'an 72:19"],["عَبْدُهُ","'Abduhu","His Servant","Uske bande","Qur'an 17:1"],["الْمُزَّمِّلُ","Al-Muzzammil","The Enwrapped One","Kambal odhne waale","Qur'an 73:1"],["الْمُدَّثِّرُ","Al-Muddaththir","The Cloaked One","Chaadar odhne waale","Qur'an 74:1"],["الْمُذَكِّرُ","Al-Mudhakkir","The Reminder","Naseehat karne waale","Qur'an 88:21"],["الْهَادِي","Al-Hadi","The Guide to the Straight Path","Seedhe raaste ki rehnumaai karne waale","Qur'an 42:52"],["الرَّسُولُ الْكَرِيمُ","Ar-Rasul al-Karim","The Noble Messenger","Izzat waale Rasool","Qur'an 69:40"],["صَاحِبُ الْخُلُقِ الْعَظِيمِ","Sahib al-Khuluq al-'Azim","Of Tremendous Character","Azeem akhlaaq waale","Qur'an 68:4"],["صَاحِبُ الْكَوْثَرِ","Sahib al-Kawthar","Owner of al-Kawthar","Hauz-e-Kausar waale","Qur'an 108:1"],["صَاحِبُ الْمَقَامِ الْمَحْمُودِ","Sahib al-Maqam al-Mahmud","Owner of the Praised Station","Maqaam-e-Mahmood waale","Qur'an 17:79"],["سَيِّدُ وَلَدِ آدَمَ","Sayyid Walad Adam","Leader of the Children of Adam","Aulaad-e-Adam ke sardaar","Muslim 2278"],["الشَّافِعُ","Ash-Shafi'","The Intercessor","Shafa'at karne waale","Muslim 2278"],["الْمُشَفَّعُ","Al-Mushaffa'","The One whose intercession is accepted","Jinki shafa'at qubool hogi","Muslim 2278"],["الْمُصْطَفَى","Al-Mustafa","The Chosen One","Chune hue","Muslim 2276"],["خَلِيلُ اللَّهِ","Khalilullah","The Close Friend of Allah","Allah ke khaas dost","Muslim 532"],["إِمَامُ الْأَنْبِيَاءِ","Imam al-Anbiya'","Leader of the Prophets (led them in prayer)","Nabiyon ke imaam","Muslim 172"],["أَبُو الْقَاسِمِ","Abul-Qasim","Father of al-Qasim (his kunya)","Qasim ke waalid","Bukhari 3537"],["الْأَمِينُ","Al-Amin","The Trustworthy (his title before prophethood)","Amaanat-daar","Seerah (Ibn Hisham)"]]};
+
+V.names = function () {
+  const t = view.nt || "allah", L = NAMES99[t], q = (view.nq || "").toLowerCase().trim(), hi = S.lang !== "en";
+  const rows = L.map((x, i) => ({x, n:i + 1})).filter(({x, n}) => !q || String(n) === q || (x[1] + " " + x[2] + " " + x[3]).toLowerCase().includes(q) || x[0].includes(q));
+  const intro = t === "allah"
+    ? `“Allah has ninety-nine names; whoever learns and lives by them enters Paradise.” <b>Bukhari 2736 · Muslim 2677</b><br>Call on Him by them in your dua (Qur'an 7:180).`
+    : `Names and titles of the Prophet ﷺ found in the Qur'an and authentic hadith, each with its source. Send salawat whenever you read his name.`;
+  return `<div class="stack" style="gap:18px"><div class="row between"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button></div>
+   <div><h1 class="sec">Beautiful Names</h1><p class="muted" style="margin:6px 0 0">Allah ﷻ and His Messenger ﷺ</p></div>
+   <div class="segs"><button class="pill ${t === "allah" ? "on" : ""}" data-nt="allah">Allah · 99</button><button class="pill ${t === "prophet" ? "on" : ""}" data-nt="prophet">Muhammad <bdi>ﷺ</bdi> · ${NAMES99.prophet.length}</button></div>
+   <div class="card" style="padding:14px 16px;font-size:14px;line-height:1.55">${intro}</div>
+   <input class="field" id="nsearch" placeholder="Search a name or meaning" value="${esc(view.nq || "")}" autocomplete="off">
+   <div class="ngrid">${rows.map(({x, n}) => `<div class="ncard"><span class="nnum">${n}</span><div class="nar">${x[0]}</div><b>${esc(x[1])}</b><div class="nen">${esc(x[2])}</div>${hi ? `<div class="nhi">${esc(x[3])}</div>` : ""}${x[4] ? `<div class="nref">${esc(x[4])}</div>` : ""}</div>`).join("") || `<div class="empty">No name found</div>`}</div></div>`;
+};
 
 function start(){ document.getElementById("tabbar").hidden = false; stack = []; view = { name: "home" };
   if (!started) { started = true; loadCachedContent(); cleanState(); syncReminders(); }

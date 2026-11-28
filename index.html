@@ -311,6 +311,46 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
 .stepnext{display:flex;gap:8px;align-items:center;justify-content:center}.stepnext svg{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){.clay,.fstep.fon .fcir,.farr{animation:none}}
 
+
+/* 3D everywhere: clay icons in lists + bulged blocks */
+.item > svg:first-child{--c:var(--teal)}
+.card > .item:nth-child(6n+1) > svg:first-child,.card.item:nth-of-type(6n+1) > svg:first-child{--c:#0d9488}
+.card > .item:nth-child(6n+2) > svg:first-child,.card.item:nth-of-type(6n+2) > svg:first-child{--c:#6366f1}
+.card > .item:nth-child(6n+3) > svg:first-child,.card.item:nth-of-type(6n+3) > svg:first-child{--c:#e11d48}
+.card > .item:nth-child(6n+4) > svg:first-child,.card.item:nth-of-type(6n+4) > svg:first-child{--c:#d97706}
+.card > .item:nth-child(6n+5) > svg:first-child,.card.item:nth-of-type(6n+5) > svg:first-child{--c:#0284c7}
+.card > .item:nth-child(6n+6) > svg:first-child,.card.item:nth-of-type(6n+6) > svg:first-child{--c:#7c3aed}
+.item.danger > svg:first-child{--c:var(--danger)!important}
+#app .item > svg:first-child{width:40px;height:40px;padding:9px;border-radius:13px;color:var(--c);stroke-width:2.4;overflow:visible;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--c) 14%,var(--clay-base)),color-mix(in srgb,var(--c) 30%,var(--clay-base)));
+ box-shadow:4px 5px 10px color-mix(in srgb,var(--c) 26%,rgba(0,0,0,.12)),-3px -3px 8px var(--clay-hi),inset 1px 1px 3px var(--clay-in),inset -2px -3px 5px color-mix(in srgb,var(--c) 20%,transparent);
+ animation:claytilt 4.5s ease-in-out infinite}
+.card > .item:nth-child(odd) > svg:first-child{animation-delay:-1.6s}
+#app[data-view="home"] .card,#app[data-view="fav"] .card,#app[data-view="salah"] .card,#app[data-view="account"] .card,#app[data-view="fav"] .goal,#app[data-view="home"] .goal,.sltile,.prblock{
+ background:linear-gradient(160deg,var(--surface),color-mix(in srgb,var(--surface) 93%,#000));
+ box-shadow:0 8px 18px rgba(0,0,0,.07),0 2px 0 color-mix(in srgb,var(--line) 80%,transparent),inset 0 1px 0 var(--clay-in),inset 0 -3px 6px rgba(0,0,0,.035)}
+.sltile{padding:14px 4px 12px;gap:8px}.sltile .clay{animation-duration:4.5s}
+.prblocks{display:flex;flex-direction:column;gap:10px}
+.prblock{display:flex;align-items:center;gap:14px;padding:10px 16px 10px 12px;border-radius:18px;border:1px solid var(--line)}
+.prblock .t{flex:1;font-weight:700;font-size:16.5px}.prblock .t small{display:block;font-size:12.5px;color:var(--c);font-weight:800;margin-top:2px}
+.prblock .v{font-weight:800;font-size:16px;color:var(--muted)}
+.prblock.on{border-color:color-mix(in srgb,var(--c) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,var(--surface)),color-mix(in srgb,var(--c) 22%,var(--surface)));box-shadow:0 10px 22px color-mix(in srgb,var(--c) 28%,transparent),inset 0 1px 0 var(--clay-in)}
+.prblock.on .v{color:var(--c)}
+.prblock.past{opacity:.6}
+.prblock .clay{width:42px;height:42px;border-radius:14px}.prblock .clay svg{width:21px;height:21px}
+@media (prefers-reduced-motion:reduce){#app .item > svg:first-child{animation:none}}
+
+
+/* 3D tab bar icons */
+.tab[data-tab="home"]{--c:#6366f1}.tab[data-tab="fav"]{--c:#e11d48}.tab[data-tab="explore"]{--c:#0d9488}.tab[data-tab="salah"]{--c:#d97706}.tab[data-tab="account"]{--c:#0284c7}
+.tabbar .tab svg{width:34px;height:34px;padding:6px;border-radius:11px;color:var(--c);stroke-width:2.4;overflow:visible;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--c) 12%,var(--clay-base)),color-mix(in srgb,var(--c) 26%,var(--clay-base)));
+ box-shadow:3px 4px 8px color-mix(in srgb,var(--c) 24%,rgba(0,0,0,.1)),-2px -2px 6px var(--clay-hi),inset 1px 1px 2px var(--clay-in),inset -2px -2px 4px color-mix(in srgb,var(--c) 18%,transparent);
+ filter:saturate(.55);opacity:.85;transition:transform .2s,filter .2s,opacity .2s}
+.tabbar .tab.on svg{filter:none;opacity:1;transform:translateY(-2px) scale(1.08);animation:claytilt 4s ease-in-out infinite}
+.tabbar .tab.on{color:var(--c);background:transparent}
+.tabbar .tab{gap:3px;padding:6px 2px}
+
 /* Salah */
 .ngrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .ncard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 12px 14px;text-align:center;display:flex;flex-direction:column;gap:3px}
@@ -898,7 +938,7 @@ function render(){applyTheme();
  const tabs=["home","fav","explore","salah","account"];const active=tabs.includes(view.name)?view.name:(view.name==="reader"?null:(stack.find(s=>tabs.includes(s.name))||{}).name);
  document.getElementById("tabbar").hidden = view.name==="reader";
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===active));
- app.innerHTML=V[view.name]();icons();
+ app.dataset.view=view.name;app.innerHTML=V[view.name]();icons();
  const q=document.getElementById("q");if(q){q.addEventListener("input",e=>{view.q=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById("q");n.focus();n.setSelectionRange(pos,pos)});if(view.focus){q.focus();view.focus=false}}
  const need=document.getElementById("need");if(need)need.addEventListener("input",e=>view.need=e.target.value);
  const pd=document.getElementById("perDay");if(pd){pd.addEventListener("input",e=>{S.perDay=+e.target.value;save();render()});pd.addEventListener("change",syncReminders)}
@@ -1254,6 +1294,7 @@ const QS=[["الفاتحة","Al-Faatiha","The Opening","k",7],["البقرة","A
 const PR_METHODS = {Karachi:"Karachi (Univ. of Islamic Sciences)",MuslimWorldLeague:"Muslim World League",UmmAlQura:"Umm al-Qura, Makkah",Egyptian:"Egyptian General Authority",Dubai:"Dubai",Qatar:"Qatar",Kuwait:"Kuwait",Singapore:"Singapore / Malaysia",Turkey:"Turkey (Diyanet)",NorthAmerica:"ISNA (North America)",MoonsightingCommittee:"Moonsighting Committee",Tehran:"Tehran"};
 const PR_LIST = [["fajr","Fajr","moon-star"],["sunrise","Sunrise","sunrise"],["dhuhr","Dhuhr","sun"],["asr","Asr","sun-medium"],["maghrib","Maghrib","sunset"],["isha","Isha","moon"]];
 const KAABA = {lat:21.422487, lng:39.826206};
+const PR_COL = {fajr:"#6366f1", sunrise:"#f59e0b", dhuhr:"#eab308", asr:"#f97316", maghrib:"#e11d48", isha:"#1e40af"};
 (function prInit(){ if (S.prM) return; const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone) || "";
   S.prM = /Kolkata|Calcutta|Karachi|Dhaka|Colombo|Kathmandu|Kabul/.test(tz) ? "Karachi" : /Riyadh|Aden/.test(tz) ? "UmmAlQura" : /Dubai|Muscat/.test(tz) ? "Dubai" : /Qatar|Bahrain/.test(tz) ? "Qatar" : /Kuwait/.test(tz) ? "Kuwait" : /Cairo/.test(tz) ? "Egyptian" : /Istanbul/.test(tz) ? "Turkey" : /Singapore|Kuala_Lumpur|Jakarta/.test(tz) ? "Singapore" : /^America\//.test(tz) ? "NorthAmerica" : "MuslimWorldLeague";
   S.prH = /Kolkata|Calcutta|Karachi|Dhaka|Kabul|Istanbul|Tashkent/.test(tz) ? "hanafi" : "shafi"; })();
@@ -1302,10 +1343,10 @@ const backBtn = () => `<div class="row between"><button class="iconbtn" data-act
 Object.assign(V, {
 salah() {
   const tiles = `<div class="sltiles">
-   <button class="sltile" data-sl="qibla">${ic("compass")}<b>Qibla</b><small>Direction</small></button>
-   <button class="sltile" data-sl="masjids">${ic("landmark")}<b>Masjids</b><small>Near you</small></button>
-   <button class="sltile" data-sl="quran">${ic("book-open")}<b>Qur'an</b><small>Read</small></button>
-   <button class="sltile" data-sl="names">${ic("gem")}<b>99 Names</b><small>Allah & Muhammad ﷺ</small></button></div>`;
+   <button class="sltile" data-sl="qibla"><span class="clay sm" style="--c:#0ea5e9;--k:1">${ic("compass")}</span><b>Qibla</b></button>
+   <button class="sltile" data-sl="masjids"><span class="clay sm" style="--c:#16a34a;--k:2">${ic("landmark")}</span><b>Masjids</b></button>
+   <button class="sltile" data-sl="quran"><span class="clay sm" style="--c:#b45309;--k:3">${ic("book-open")}</span><b>Qur'an</b></button>
+   <button class="sltile" data-sl="names"><span class="clay sm" style="--c:#7c3aed;--k:4">${ic("gem")}</span><b>99 Names</b></button></div>`;
   const qc = S.qLast && QS[S.qLast.s - 1] ? `<button class="card item" data-sl-surah="${S.qLast.s}" data-ayah="${S.qLast.a || 1}">${ic("bookmark")}<div class="t">Continue the Qur'an<small>${esc(QS[S.qLast.s - 1][1])} · Ayah ${S.qLast.a || 1}</small></div>${ic("chevron-right", "class='chev'")}</button>` : "";
   const head = `<div><h1 class="big">Salah</h1><p class="muted" style="font-size:16px;margin:6px 0 0">${esc(hijri())}</p></div>`;
   if (!S.loc) return `<div class="stack" style="gap:22px">${head}${tiles}
@@ -1318,8 +1359,8 @@ salah() {
    <button class="card item" data-sl="locate">${ic("map-pin")}<div class="t">${esc(S.loc.name || "Your location")}<small>${view.locating ? "Updating…" : "Tap to update your location"}</small></div>${ic("refresh-cw", "class='chev'")}</button>
    <section class="hero prhero" style="--hero:${(CARDS[S.card] || CARDS.oasis).g}"><div class="eyebrow">Next prayer${n.tomorrow ? " · tomorrow" : ""}</div>
    <div class="prbig">${prName(n.k)} <span>${fmtT(n.at)}</span></div><div class="ref" data-cd="1">${inTime(n.at)}</div></section>
-   <div class="card">${PR_LIST.map(([k, nm, icn]) => { const on = !n.tomorrow && n.k === k, past = t[k] < now && !on;
-     return `<div class="item prrow ${on ? "on" : ""} ${past ? "past" : ""}">${ic(icn)}<div class="t">${nm}</div><span class="v">${fmtT(t[k])}</span></div>`; }).join("")}</div>
+   <div class="prblocks">${PR_LIST.map(([k, nm, icn], j) => { const on = !n.tomorrow && n.k === k, past = t[k] < now && !on;
+     return `<div class="prblock ${on ? "on" : ""} ${past ? "past" : ""}" style="--c:${PR_COL[k]}"><span class="clay sm" style="--c:${PR_COL[k]};--k:${j}">${ic(icn)}</span><div class="t">${nm}${on ? `<small>Next · <span data-cd="1">${inTime(n.at)}</span></small>` : ""}</div><span class="v">${fmtT(t[k])}</span></div>`; }).join("")}</div>
    <button class="card item" data-sheet="prayset">${ic("settings-2")}<div class="t">Calculation method<small>${esc(PR_METHODS[S.prM] || S.prM)} · Asr ${S.prH === "hanafi" ? "Hanafi" : "Shafi'i"}</small></div>${ic("chevron-right", "class='chev'")}</button>
    ${qc}
    <p class="muted" style="font-size:12.5px;line-height:1.5;margin:0">Times are calculated on your phone and can differ by a few minutes from your local masjid. Follow your masjid's timetable for jama'ah.</p></div>`;

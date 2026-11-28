@@ -341,13 +341,13 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
 @media (prefers-reduced-motion:reduce){#app .item > svg:first-child{animation:none}}
 
 
-/* 3D tab bar icons */
+/* 3D tab bar icons (no filter on the svg: Safari clips filtered svgs to a square) */
 .tab[data-tab="home"]{--c:#6366f1}.tab[data-tab="fav"]{--c:#e11d48}.tab[data-tab="explore"]{--c:#0d9488}.tab[data-tab="salah"]{--c:#d97706}.tab[data-tab="account"]{--c:#0284c7}
-.tabbar .tab svg{width:34px;height:34px;padding:6px;border-radius:11px;color:var(--c);stroke-width:2.4;overflow:visible;
+.tabbar .tab svg{width:34px;height:34px;padding:6px;border-radius:11px;color:var(--c);stroke-width:2.4;
  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 12%,var(--clay-base)),color-mix(in srgb,var(--c) 26%,var(--clay-base)));
- box-shadow:3px 4px 8px color-mix(in srgb,var(--c) 24%,rgba(0,0,0,.1)),-2px -2px 6px var(--clay-hi),inset 1px 1px 2px var(--clay-in),inset -2px -2px 4px color-mix(in srgb,var(--c) 18%,transparent);
- filter:saturate(.55);opacity:.85;transition:transform .2s,filter .2s,opacity .2s}
-.tabbar .tab.on svg{filter:none;opacity:1;transform:translateY(-2px) scale(1.08);animation:claytilt 4s ease-in-out infinite}
+ box-shadow:2px 3px 6px color-mix(in srgb,var(--c) 22%,rgba(0,0,0,.08)),-2px -2px 5px var(--clay-hi),inset 1px 1px 2px var(--clay-in),inset -2px -2px 4px color-mix(in srgb,var(--c) 18%,transparent);
+ opacity:.7;transition:transform .2s,opacity .2s}
+.tabbar .tab.on svg{opacity:1;transform:translateY(-2px) scale(1.08)}
 .tabbar .tab.on{color:var(--c);background:transparent}
 .tabbar .tab{gap:3px;padding:6px 2px}
 

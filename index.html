@@ -281,6 +281,36 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
 .reqcard.sent>svg{color:#2d8a6a}
 .empty{padding:28px 20px;text-align:center;color:var(--muted);line-height:1.5}
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* 3D clay icons + step flow */
+:root{--clay-base:#fff;--clay-hi:rgba(255,255,255,.9);--clay-in:rgba(255,255,255,.8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--clay-base:#1d2b27;--clay-hi:rgba(255,255,255,.05);--clay-in:rgba(255,255,255,.12)}}
+:root[data-theme="dark"]{--clay-base:#1d2b27;--clay-hi:rgba(255,255,255,.05);--clay-in:rgba(255,255,255,.12)}
+.clay{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;flex:none;color:var(--c);
+ background:linear-gradient(145deg,color-mix(in srgb,var(--c) 14%,var(--clay-base)),color-mix(in srgb,var(--c) 30%,var(--clay-base)));
+ box-shadow:7px 9px 16px color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.14)),-5px -5px 12px var(--clay-hi),inset 2px 2px 4px var(--clay-in),inset -3px -4px 6px color-mix(in srgb,var(--c) 22%,transparent);
+ animation:claytilt 4s ease-in-out infinite;animation-delay:calc(var(--k,0) * -.37s)}
+.clay svg{width:27px;height:27px;stroke-width:2.5;filter:drop-shadow(2px 3px 2px color-mix(in srgb,var(--c) 40%,transparent))}
+.clay.sm{width:48px;height:48px;border-radius:16px}.clay.sm svg{width:23px;height:23px}
+@keyframes claytilt{0%,100%{transform:perspective(300px) rotateY(-12deg) rotateX(6deg)}50%{transform:perspective(300px) rotateY(12deg) rotateX(-4deg) translateY(-3px)}}
+.cat .clay{margin:2px 0 4px}
+.flow{display:flex;align-items:flex-start;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 8px 12px}
+.fstep{display:flex;flex-direction:column;align-items:center;gap:8px;width:68px;text-align:center;color:var(--fg)}
+.fstep .fcir{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;position:relative;color:var(--c);
+ background:linear-gradient(145deg,color-mix(in srgb,var(--c) 14%,var(--clay-base)),color-mix(in srgb,var(--c) 32%,var(--clay-base)));
+ box-shadow:5px 7px 12px color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.14)),-4px -4px 10px var(--clay-hi),inset 2px 2px 4px var(--clay-in),inset -3px -4px 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.fstep .fcir svg{width:25px;height:25px;stroke-width:2.4}
+.fstep.foff .fcir{filter:saturate(.3);opacity:.6}
+.fstep.fon .fcir{outline:3px solid color-mix(in srgb,var(--c) 40%,transparent);outline-offset:3px;animation:fpulse 1.8s ease-in-out infinite}
+.fstep .fn{position:absolute;top:-4px;right:-5px;width:20px;height:20px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:11px;font-weight:800;display:grid;place-items:center}
+.fstep.fdone .fn{background:#2fb36b;color:#fff}
+.fstep b{font-size:11.5px;line-height:1.2;font-weight:800}.fstep.foff b{color:var(--muted)}
+.farr{color:var(--faint);margin-top:17px;flex:none;animation:fnudge 1.6s ease-in-out infinite}.farr svg{width:16px;height:16px}
+@keyframes fpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes fnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+.stepnext{display:flex;gap:8px;align-items:center;justify-content:center}.stepnext svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.clay,.fstep.fon .fcir,.farr{animation:none}}
+
 /* Salah */
 .ngrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .ncard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 12px 14px;text-align:center;display:flex;flex-direction:column;gap:3px}
@@ -327,7 +357,7 @@ a.pill{text-decoration:none;flex:none}
 .vt button{flex:1;padding:9px;border-radius:9px;font-weight:800;font-size:14px;color:var(--muted);display:flex;gap:6px;justify-content:center;align-items:center}
 .vt button.on{background:var(--surface);color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .vt svg{width:16px;height:16px}
-.sw{position:relative;height:max(340px,calc(100vh - 470px));height:max(340px,calc(100dvh - 470px))}
+.qsw{position:relative;height:max(340px,calc(100vh - 470px));height:max(340px,calc(100dvh - 470px))}
 .scard{position:absolute;inset:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.08);touch-action:pan-y;will-change:transform}
 .scard .stop{display:flex;justify-content:space-between;align-items:center;flex:none}
 .scard .sbody{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:6px 2px;-webkit-overflow-scrolling:touch}
@@ -653,7 +683,8 @@ function go(name,params={},push=true){ if(push) stack.push(view); view={name,...
 function back(){ view = stack.pop()||{name:"home"}; render(); }
 function tab(name){ stack=[]; view={name}; render(); window.scrollTo(0,0) }
 
-function tile(c,size){return `<div class="tile" style="background:color-mix(in srgb,${c.color} 18%,var(--surface))"><div class="dot" style="color:${c.color}">${ic(c.icon)}</div></div>`}
+function clay(c,cls=""){const k=Math.max(0,CATS.findIndex(x=>x.id===c.id));return `<div class="clay ${cls}" style="--c:${c.color};--k:${k}">${ic(c.icon)}</div>`}
+function tile(c,size){return clay(c,"sm")}
 function goalCard(gid,removable){const c=CAT[gid],all=duasFor(gid),d=doneList(gid).filter(x=>all.includes(x)).length,p=pctOf(gid);
   return `<div style="position:relative"><button class="goal" data-open-goal="${gid}">${tile(c)}<div class="info"><h3>${esc(c.name)}</h3>
   <div class="meta"><span>${d} / ${all.length} Duas</span><span style="color:${c.color}">${p}%</span></div>
@@ -880,7 +911,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
  if(d.tabgo) return tab(d.tabgo);
  if(d.mode){view.mode=d.mode;view.found=null;return render()}
  if(d.cat) return go("category",{cat:d.cat});
- if(d.sec){view.sec=d.sec;return render()}
+ if(d.sec){view.sec=d.sec;render();return window.scrollTo(0,0)}
  if(d.check){S.checks=S.checks||{};S.checks[d.check]?delete S.checks[d.check]:S.checks[d.check]=1;save();return render()}
  if(d.resetChecks){Object.keys(S.checks||{}).forEach(k=>{if(k.startsWith(d.resetChecks))delete S.checks[k]});save();return render()}
  if(d.openGoal) return go("category",{cat:d.openGoal});
@@ -921,7 +952,7 @@ function groupBtn(g){return `<button class="cat" data-group="${g.id}"><div class
 V.group=function(){const g=GROUPS.find(x=>x.id===view.group);if(!g)return `<div class="empty">This topic isn't available.</div>`;
  return `<div class="stack" style="gap:20px"><div class="row between"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button></div>
  <div class="row">${tile(g)}<div><div class="eyebrow">${g.children.length} topics</div><h1 class="sec">${esc(g.name)}</h1></div></div>
- <div class="grid">${g.children.map(id=>CAT[id]).filter(Boolean).map(c=>`<button class="cat" data-cat="${c.id}"><div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${duasFor(c.id).length} duas</small></span>${ic("chevron-right","class='chev'")}</button>`).join("")}</div></div>`};
+ <div class="grid">${g.children.map(id=>CAT[id]).filter(Boolean).map(c=>`<button class="cat" data-cat="${c.id}">${clay(c)}<span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${duasFor(c.id).length} duas</small></span>${ic("chevron-right","class='chev'")}</button>`).join("")}</div></div>`};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-group]");if(b){e.stopPropagation();go("group",{group:b.dataset.group})}},true);
 
 /* ---------- v10: Dashboard, Favorites, Library sections, category tabs ---------- */
@@ -931,7 +962,7 @@ const catPct = cid => { const n = duasFor(cid).length; return n ? Math.round(cat
 const LNG = () => S.lang === "both" ? ["en", "hi"] : [S.lang === "hi" ? "hi" : "en"];
 const subNames = c => [...new Set((c.sections || []).map(s => s.title.split(" · ").pop()).filter(Boolean))];
 function catBtn(c) { const n = duasFor(c.id).length, p = catPct(c.id), subs = subNames(c);
-  return `<button class="cat" data-cat="${c.id}"><div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${n} duas${p ? ` · ${p}% read` : ""}</small>${subs.length ? `<small class="subs">${subs.slice(0, 4).map(esc).join(" · ")}${subs.length > 4 ? ` +${subs.length - 4} more` : ""}</small>` : ""}</span>${ic("chevron-right", "class='chev'")}</button>`; }
+  return `<button class="cat" data-cat="${c.id}">${clay(c)}<span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${n} duas${p ? ` · ${p}% read` : ""}</small>${subs.length ? `<small class="subs">${subs.slice(0, 4).map(esc).join(" · ")}${subs.length > 4 ? ` +${subs.length - 4} more` : ""}</small>` : ""}</span>${ic("chevron-right", "class='chev'")}</button>`; }
 function progRow(c) { const n = duasFor(c.id).length, r = catRead(c.id), p = catPct(c.id);
   return `<button class="goal" data-cat="${c.id}">${tile(c)}<div class="info"><h3>${esc(c.name)}</h3>
   <div class="meta"><span>${r} / ${n} duas</span><span style="color:${c.color}">${p}%</span></div>
@@ -991,13 +1022,18 @@ V.browseBody = function () { const q = (view.q || "").trim().toLowerCase();
 
 V.category = function () {
   const c = CAT[view.cat], ids = duasFor(c.id), sec = view.sec || "names", g = GUIDE[c.id] || { q: [], h: [] }, langs = LNG(), AR = AR_FONTS[S.arFont], fs = S.fontSize, p = catPct(c.id);
-  const tabs = [["names", "Allah's Names", "sparkle"], ["duas", "Duas", "hand-heart"], ["motivation", "Motivation", "book-open"]];
+  const tabs = [["names", "Allah's Names", "sparkles", "#c9952e"], ["darood", "Darood", "flower-2", "#1f9d7a"], ["duas", "Duas", "hand-heart", "#6366f1"], ["motivation", "Motivation", "book-open-check", "#e0613d"]];
+  const si = Math.max(0, tabs.findIndex(t => t[0] === sec));
+  const nextBtn = k => k < tabs.length - 1 ? `<button class="primary stepnext" data-sec="${tabs[k + 1][0]}">Next: ${tabs[k + 1][1]} ${ic("arrow-right")}</button>` : "";
   let body = "";
-  if (sec === "names") { const sal = SALAWAT[c.sal];
-    body = `<p class="muted" style="margin:0;line-height:1.55">Begin by calling on Allah by His beautiful names, then send blessings on the Prophet ﷺ, then ask.</p>
+  if (sec === "names") {
+    body = `<p class="muted" style="margin:0;line-height:1.55">Begin by calling on Allah by His beautiful names that fit this need.</p>
     <div class="stack" style="gap:10px">${(c.names || []).map(k => NAMES[k]).filter(Boolean).map(n => `<div class="namecard"><div class="nar" lang="ar" style="font-family:${AR};font-size:${Math.round(34 * fs)}px">${n.ar}</div><div><div class="ntl" style="font-size:17px">${esc(n.tl)}</div><div class="nen" style="font-size:14.5px">${esc(langs.map(l => n[l] || n.en).join(" · "))}</div></div></div>`).join("")}</div>
+    ${nextBtn(0)}`; }
+  else if (sec === "darood") { const sal = SALAWAT[c.sal] || SALAWAT.short || Object.values(SALAWAT)[0];
+    body = `<p class="muted" style="margin:0;line-height:1.55">Before you ask, send blessings on the Prophet ﷺ. He taught: praise Allah, then send salawat, then ask (Tirmidhi 3477). Whoever sends one salawat on him, Allah sends ten blessings on that person (Muslim 408).</p>
     ${sal ? `<div class="card" style="padding:16px"><div class="label">Send blessings on the Prophet ﷺ</div><p class="ar" lang="ar" style="font-family:${AR};font-size:${Math.round(26 * fs)}px;margin:6px 0 8px">${sal.ar}</p><p class="tl" style="text-align:center;margin:0 0 6px">${esc(sal.tl)}</p><p class="en" style="text-align:center;margin:0">${esc(langs.map(l => sal[l] || sal.en).join(" · "))}</p><div class="src" style="text-align:center;margin-top:8px">${esc(sal.ref)}</div></div>` : ""}
-    <button class="primary" data-sec="duas">Now ask: go to the duas</button>`; }
+    ${nextBtn(1)}`; }
   else if (sec === "duas") {
     const secs = c.sections && c.sections.length ? c.sections : [{ title: "", items: ids }];
     const named = secs.filter(s => s.title), sub = view.sub;
@@ -1007,7 +1043,7 @@ V.category = function () {
         return `<button class="goal" data-sub="${k}"><div class="info"><div class="eyebrow" style="margin-bottom:2px">${parts.length > 1 ? esc(parts[0]) : "Subcategory"}</div><h3>${esc(parts.pop() || c.name)}</h3>
         <div class="meta"><span>${its.length} duas</span><span style="color:${c.color}">${pp}%</span></div>
         <div class="bar" style="background:color-mix(in srgb,${c.color} 18%,var(--surface2));color:${c.color}"><i style="width:${pp}%"></i></div></div>${ic("chevron-right", "class='chev'")}</button>`; }).join("")}</div>
-      <button class="ghost" data-read-cat="${c.id}">Read all ${ids.length} duas</button>`;
+      <button class="ghost" data-read-cat="${c.id}">Read all ${ids.length} duas</button>${nextBtn(2)}`;
     } else {
     const show = named.length ? [secs[sub]] : secs, sids = show.flatMap(s => s.items.filter(id => DUA[id]));
     body = `${named.length ? `<button class="backsub" data-sub="">${ic("chevron-left")}All subcategories</button><h2 class="sec" style="font-size:22px;margin:-6px 0 0">${esc(secs[sub].title.split(" · ").pop())}</h2>` : ""}
@@ -1015,13 +1051,13 @@ V.category = function () {
     ${show.map((s, k) => `<div class="stack list">${s.items.filter(id => DUA[id]).map(id => { const d = DUA[id], j = sids.indexOf(id), r = readSet()[id];
       return `<button class="goal" data-read-ids="${c.id}|${sids.join(",")}" data-start="${j}"><div class="info"><h3 style="font-size:16.5px;display:flex;gap:8px;align-items:flex-start"><span style="flex:1">${esc(d.t)}</span>${r ? `<span class="readtick">${ic("check")}</span>` : ""}</h3>
       <div class="muted" style="font-size:14px;line-height:1.5">${esc(d.practice ? (d.tl || d.note || "") : (d.en || d.tl)).slice(0, 120)}${(d.practice ? (d.tl || d.note || "") : (d.en || d.tl)).length > 120 ? "…" : ""}</div>
-      <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${d.practice ? `<span class="tag2">Practice</span>` : ""}${d.count ? `<span class="tag2">${esc(d.count)}</span>` : ""}<span class="src" style="margin:0">${esc(d.ref)}</span></div></div></button>`; }).join("")}</div>`).join("")}`; } }
+      <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${d.practice ? `<span class="tag2">Practice</span>` : ""}${d.count ? `<span class="tag2">${esc(d.count)}</span>` : ""}<span class="src" style="margin:0">${esc(d.ref)}</span></div></div></button>`; }).join("")}</div>`).join("")}${nextBtn(2)}`; } }
   else { body = `<p class="muted" style="margin:0;line-height:1.55">Ayahs and hadith to keep you going. Tick the ones you're acting on.</p>
     <h2 class="sec" style="font-size:19px;margin:4px 0 -6px">From the Qur'an</h2>${V.checklist(c.id, "q")}
     <h2 class="sec" style="font-size:19px;margin:10px 0 -6px">From the Sunnah</h2>${V.checklist(c.id, "h")}`; }
   return `<div class="stack" style="gap:20px"><div class="row between"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button></div>
-  <div class="row">${tile(c)}<div style="flex:1"><div class="eyebrow">${ids.length} duas · ${p}% read</div><h1 class="sec">${esc(c.name)}</h1></div></div>
-  <div class="seg">${tabs.map(([k, l, i]) => `<button class="${sec === k ? "on" : ""}" data-sec="${k}">${ic(i)}${l}</button>`).join("")}</div>
+  <div class="row">${clay(c)}<div style="flex:1"><div class="eyebrow">${ids.length} duas · ${p}% read</div><h1 class="sec">${esc(c.name)}</h1></div></div>
+  <div class="flow">${tabs.map(([k, l, i, col], j) => `${j ? `<span class="farr">${ic("chevron-right")}</span>` : ""}<button class="fstep ${j < si ? "fdone" : j === si ? "fon" : "foff"}" data-sec="${k}" style="--c:${col}" aria-label="Step ${j + 1}: ${l}"><span class="fcir">${ic(i)}<span class="fn">${j < si ? "✓" : j + 1}</span></span><b>${l}</b></button>`).join("")}</div>
   ${body}</div>`;
 };
 
@@ -1350,7 +1386,7 @@ surah() {
     const t = T && T.s[n - 1][i], L = text.length, afs = Math.round((L > 400 ? 24 : L > 220 ? 27 : L > 110 ? 30 : 34) * fs);
     const last = i === N - 1;
     return `<div class="stack" style="gap:14px">${top}
-     <div class="sw" id="qsw"><div class="scard" id="qcard">
+     <div class="qsw" id="qsw"><div class="scard" id="qcard">
       <div class="stop"><span class="anum">${n}:${i + 1}</span><button class="iconbtn" data-qshare="${i + 1}" aria-label="Share ayah" style="width:38px;height:38px">${ic("share-2")}</button></div>
       <div class="sbody">${showBis && i === 0 ? `<div class="bis" style="font-family:${arF};font-size:24px">${BIS}</div>` : ""}
        <div class="sar2" style="font-family:${arF};font-size:${afs}px">${text} <span class="aend">﴿${(i + 1).toLocaleString("ar-EG")}﴾</span></div>

@@ -323,6 +323,23 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
 .pill.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 a.pill{text-decoration:none;flex:none}
 .segs.qtr{flex-wrap:wrap}
+.vt{display:flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px}
+.vt button{flex:1;padding:9px;border-radius:9px;font-weight:800;font-size:14px;color:var(--muted);display:flex;gap:6px;justify-content:center;align-items:center}
+.vt button.on{background:var(--surface);color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.vt svg{width:16px;height:16px}
+.sw{position:relative;height:max(340px,calc(100vh - 470px));height:max(340px,calc(100dvh - 470px))}
+.scard{position:absolute;inset:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.08);touch-action:pan-y;will-change:transform}
+.scard .stop{display:flex;justify-content:space-between;align-items:center;flex:none}
+.scard .sbody{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding:6px 2px;-webkit-overflow-scrolling:touch}
+.scard .sbody>:first-child{margin-top:auto}.scard .sbody>:last-child{margin-bottom:auto}
+.sar2{direction:rtl;text-align:center;line-height:2.05;color:var(--fg)}
+.str2{line-height:1.6;text-align:center;color:var(--fg);opacity:.92}
+.prog{height:4px;background:var(--surface2);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.navs{display:flex;gap:10px;align-items:center}
+.navs .round{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.navs .round.go{background:var(--accent);color:var(--accent-ink);border:0}
+.navs .round:disabled{opacity:.35}
+.navs .hint{font-size:12.5px;color:var(--faint);font-weight:700}
 a.ghost{text-decoration:none;color:var(--fg)}
 </style>
 
@@ -1320,11 +1337,30 @@ surah() {
   const need = !QURAN.ar || (tr !== "off" && !QURAN.tr[tr]);
   if (need && !view.qerr && !view.qloading) { view.qloading = true; qLoad(tr).then(() => { view.qloading = false; render(); }).catch(() => { view.qloading = false; view.qerr = true; render(); }); }
   const top = `${backBtn()}<div class="row between"><div><div class="eyebrow">Surah ${n} · ${c[3] === "k" ? "Makki" : "Madani"} · ${c[4]} ayahs</div><h1 class="sec">${esc(c[1])}</h1><div class="muted" style="font-weight:600">${esc(c[2])}</div></div><div class="sar" style="font-size:34px">${c[0]}</div></div>
+   <div class="vt"><button class="${S.qMode === "swipe" ? "" : "on"}" data-qmode="list">${ic("list")}List</button><button class="${S.qMode === "swipe" ? "on" : ""}" data-qmode="swipe">${ic("gallery-horizontal")}Swipe</button></div>
    <div class="segs qtr">${[["en", "English"], ["hi", "हिन्दी"], ["ur", "اردو"], ["off", "Arabic only"]].map(([k, l]) => `<button class="pill ${tr === k ? "on" : ""}" data-qtr="${k}">${l}</button>`).join("")}</div>`;
   if (need) return `<div class="stack" style="gap:18px">${top}<div class="empty card">${view.qerr ? `Couldn't load the Qur'an. Check your internet and try again. Once a surah has opened, it works offline.<div style="margin-top:14px"><button class="ghost" data-qretry="1">Try again</button></div>` : "Loading the Qur'an…"}</div></div>`;
   const A = QURAN.ar.s[n - 1], T = tr === "off" ? null : QURAN.tr[tr], BIS = QURAN.ar.s[0][0];
   const arF = S.arFont === "Amiri" || !AR_FONTS[S.arFont] ? "'Amiri Quran','Amiri',serif" : AR_FONTS[S.arFont], trF = TX_FONTS[S.trFont] || TX_FONTS.Manrope, fs = S.fontSize || 1;
   const showBis = n !== 1 && n !== 9;
+  if (S.qMode === "swipe") {
+    const N = A.length, i = Math.max(0, Math.min(N - 1, (view.qi ?? ((view.a || 1) - 1))));
+    view.qi = i; if (!S.qLast || S.qLast.s !== n || S.qLast.a !== i + 1) { S.qLast = {s:n, a:i + 1}; save(); }
+    let text = A[i]; if (showBis && i === 0 && text.startsWith(BIS)) text = text.slice(BIS.length).trim();
+    const t = T && T.s[n - 1][i], L = text.length, afs = Math.round((L > 400 ? 24 : L > 220 ? 27 : L > 110 ? 30 : 34) * fs);
+    const last = i === N - 1;
+    return `<div class="stack" style="gap:14px">${top}
+     <div class="sw" id="qsw"><div class="scard" id="qcard">
+      <div class="stop"><span class="anum">${n}:${i + 1}</span><button class="iconbtn" data-qshare="${i + 1}" aria-label="Share ayah" style="width:38px;height:38px">${ic("share-2")}</button></div>
+      <div class="sbody">${showBis && i === 0 ? `<div class="bis" style="font-family:${arF};font-size:24px">${BIS}</div>` : ""}
+       <div class="sar2" style="font-family:${arF};font-size:${afs}px">${text} <span class="aend">﴿${(i + 1).toLocaleString("ar-EG")}﴾</span></div>
+       ${t ? `<div class="str2" dir="${T.dir}" style="font-family:${T.dir === "rtl" ? "'Noto Naskh Arabic',serif" : trF};font-size:${Math.round(16.5 * fs)}px">${esc(t[0].replace(/^\(\d+\)\s*/, ""))}</div>${t[1] ? `<details class="anote"><summary>Notes</summary><div dir="${T.dir}">${esc(t[1])}</div></details>` : ""}` : ""}</div></div></div>
+     <div class="prog"><i style="width:${((i + 1) / N * 100).toFixed(1)}%"></i></div>
+     <div class="navs"><button class="round" data-qstep="-1" aria-label="Previous ayah" ${i === 0 ? "disabled" : ""}>${ic("chevron-left")}</button>
+      <div style="flex:1;text-align:center;font-weight:800">Ayah ${i + 1} of ${N}<div class="hint">${last ? (n < 114 ? "End of surah" : "End of the Qur'an") : "Swipe left for next ayah"}</div></div>
+      ${last ? (n < 114 ? `<button class="round go" data-sl-surah="${n + 1}" aria-label="Next surah">${ic("chevrons-right")}</button>` : `<span class="round" style="opacity:0"></span>`) : `<button class="round go" data-qstep="1" aria-label="Next ayah">${ic("chevron-right")}</button>`}</div>
+     <p class="muted" style="font-size:11.5px;line-height:1.5;margin:0">Arabic text: Tanzil Project (<a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a>), CC BY 3.0, used verbatim.${T ? ` Translation: ${esc(T.title)}, v${esc(T.version)}, from <a href="${T.url}" target="_blank" rel="noopener">QuranEnc.com</a>.` : ""}</p></div>`;
+  }
   const ay = A.map((a, i) => { let text = a; if (showBis && i === 0 && text.startsWith(BIS)) text = text.slice(BIS.length).trim();
     const t = T && T.s[n - 1][i], mark = S.qLast && S.qLast.s === n && S.qLast.a === i + 1;
     return `<div class="ayah" id="a${i + 1}"><div class="row between"><span class="anum">${n}:${i + 1}</span><button class="iconbtn qmark ${mark ? "on" : ""}" data-qmark="${i + 1}" aria-label="Bookmark ayah">${ic("bookmark")}</button></div>
@@ -1402,17 +1438,44 @@ document.addEventListener("click", e => {
     if (d.sl === "masjids") { go("masjids", {ms:null}); return loadMasjids(); }
   }
   if (d.slSurah) { stop(); const s = +d.slSurah, a = +(d.ayah || 0);
-    if (view.name === "surah") { view.s = s; view.a = a; view.qerr = false; } else go("surah", {s, a});
+    if (view.name === "surah") { view.s = s; view.a = a; view.qerr = false; view.qi = a ? a - 1 : 0; } else go("surah", {s, a, qi:a ? a - 1 : 0});
     if (!S.qLast || S.qLast.s !== s) { S.qLast = {s, a:a || 1}; save(); }
     render(); setTimeout(() => { const el = a > 1 && document.getElementById("a" + a); el ? el.scrollIntoView({block:"start"}) : window.scrollTo(0, 0); }, a > 1 ? 120 : 0); return; }
   if (d.qmark) { stop(); S.qLast = {s:view.s, a:+d.qmark}; save(); document.querySelectorAll(".qmark.on").forEach(x => x.classList.remove("on")); b.classList.add("on"); return toast(`Bookmarked ${QS[view.s - 1][1]} ${view.s}:${d.qmark}`); }
   if (d.nt) { stop(); view.nt = d.nt; view.nq = ""; render(); return window.scrollTo(0, 0); }
+  if (d.qmode) { stop(); S.qMode = d.qmode; save(); if (d.qmode === "swipe") view.qi = S.qLast && S.qLast.s === view.s ? S.qLast.a - 1 : 0; render(); return window.scrollTo(0, 0); }
+  if (d.qstep) { stop(); return qSwipeTo(+d.qstep); }
+  if (d.qshare) { stop(); return qShare(+d.qshare); }
   if (d.qretry) { stop(); view.qerr = false; return render(); }
   if (d.qtr) { stop(); view.qerr = false; S.qTr = d.qtr; save(); return render(); }
   if (d.msr) { stop(); S.msR = +d.msr; save(); return loadMasjids(); }
 }, true);
+function qSwipeTo(dir) {
+  const card = document.getElementById("qcard"), N = QURAN.ar && QURAN.ar.s[view.s - 1].length, ni = (view.qi || 0) + dir;
+  if (!N || ni < 0 || ni >= N) { if (card) { card.style.transition = "transform .2s"; card.style.transform = ""; } return; }
+  const go2 = () => { view.qi = ni; render(); const c = document.getElementById("qcard"); if (c) { c.style.transition = "none"; c.style.opacity = "0"; c.style.transform = `translateX(${dir * 40}px)`; requestAnimationFrame(() => { c.style.transition = "transform .22s ease, opacity .22s ease"; c.style.opacity = "1"; c.style.transform = ""; }); } };
+  if (card) { card.style.transition = "transform .2s ease, opacity .2s ease"; card.style.transform = `translateX(${-dir * 110}%) rotate(${-dir * 6}deg)`; card.style.opacity = ".3"; setTimeout(go2, 170); } else go2();
+}
+function qShare(a) {
+  const n = view.s, c = QS[n - 1], tr = S.qTr || "en", T = tr !== "off" && QURAN.tr[tr], ar = QURAN.ar.s[n - 1][a - 1];
+  const txt = `${ar}\n\n${T ? T.s[n - 1][a - 1][0].replace(/^\(\d+\)\s*/, "").replace(/\[\d+\]/g, "") + "\n\n" : ""}— Surah ${c[1]} ${n}:${a}\nShared from Munajat`;
+  if (navigator.share) navigator.share({text:txt}).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => toast("Ayah copied"));
+}
+function qSwipeBind() {
+  const el = document.getElementById("qcard"); if (!el) return;
+  let x0 = null, y0 = 0, dx = 0, lock = null;
+  el.addEventListener("touchstart", e => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; dx = 0; lock = null; el.style.transition = "none"; }, {passive:true});
+  el.addEventListener("touchmove", e => { if (x0 == null) return; const t = e.touches[0]; dx = t.clientX - x0; const dy = t.clientY - y0;
+    if (lock == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) lock = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    if (lock === "x") { e.preventDefault(); el.style.transform = `translateX(${dx}px) rotate(${dx / 30}deg)`; } }, {passive:false});
+  el.addEventListener("touchend", () => { if (x0 == null) return; x0 = null;
+    if (lock === "x" && Math.abs(dx) > 70) qSwipeTo(dx < 0 ? 1 : -1); else { el.style.transition = "transform .2s"; el.style.transform = ""; } });
+}
+document.addEventListener("keydown", e => { if (view.name === "surah" && S.qMode === "swipe" && !e.target.closest("input,textarea")) { if (e.key === "ArrowRight") qSwipeTo(1); if (e.key === "ArrowLeft") qSwipeTo(-1); } });
 function salahAfter() {
   if (view.name !== "qibla") qiblaStop();
+  qSwipeBind();
   const ns = document.getElementById("nsearch");
   if (ns) ns.addEventListener("input", e => { view.nq = e.target.value; const pos = e.target.selectionStart; render(); const n = document.getElementById("nsearch"); n.focus(); n.setSelectionRange(pos, pos); });
   const qs = document.getElementById("qsurah");

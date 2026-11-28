@@ -1,6 +1,6 @@
 {
- "version": 11,
- "updated": "2026-11-22",
+ "version": 12,
+ "updated": "2026-11-28",
  "notes": "Built from Duas_Students_Jobs_Marriage_Content_Excel.xlsx",
  "daily": [],
  "verses": [
@@ -3164,6 +3164,133 @@
      },
      "ref": "Sahih Muslim 657",
      "url": "https://sunnah.com/muslim:657"
+    }
+   ]
+  },
+  {
+   "id": "kalimas",
+   "name": "Six Kalimas",
+   "icon": "scroll-text",
+   "color": "#0e9f8e",
+   "names": [
+    "haqq",
+    "quddus",
+    "ghaffar",
+    "tawwab"
+   ],
+   "salawat": "short",
+   "keywords": [
+    "kalma",
+    "kalima",
+    "kalimah",
+    "kalimas",
+    "kalme",
+    "shahada",
+    "shahadat",
+    "iman",
+    "imaan",
+    "tawheed",
+    "tauheed",
+    "six kalimas",
+    "6 kalma",
+    "radd e kufr",
+    "istighfar"
+   ],
+   "sections": [
+    {
+     "title": "The Six Kalimas",
+     "items": [
+      "kalimas-1",
+      "kalimas-2",
+      "kalimas-3",
+      "kalimas-4",
+      "kalimas-5",
+      "kalimas-6"
+     ]
+    }
+   ],
+   "order": [
+    "kalimas-1",
+    "kalimas-2",
+    "kalimas-3",
+    "kalimas-4",
+    "kalimas-5",
+    "kalimas-6"
+   ],
+   "quran": [
+    {
+     "action": {
+      "en": "Know La ilaha illallah",
+      "hi": "La ilaha illallah ko jaano"
+     },
+     "detail": {
+      "en": "So know that there is no god but Allah, and ask forgiveness for your sin.",
+      "hi": "Toh jaan lo ki Allah ke siwa koi ma'bood nahi, aur apne gunaah ki maafi maango."
+     },
+     "ref": "Surah Muhammad 47:19",
+     "url": "https://quran.com/47/19"
+    },
+    {
+     "action": {
+      "en": "Hold the firm good word",
+      "hi": "Achhe kalime ko mazbooti se thaamo"
+     },
+     "detail": {
+      "en": "A good word is like a good tree: its root is firm and its branches reach the sky.",
+      "hi": "Achha kalima achhe ped ki tarah hai: jad mazboot aur shaakhein aasman tak."
+     },
+     "ref": "Surah Ibrahim 14:24",
+     "url": "https://quran.com/14/24"
+    },
+    {
+     "action": {
+      "en": "Say: He is Allah, One",
+      "hi": "Kaho: woh Allah ek hai"
+     },
+     "detail": {
+      "en": "Say: He is Allah, the One. Allah, the Eternal Refuge.",
+      "hi": "Kaho: woh Allah ek hai. Allah be-niyaaz hai."
+     },
+     "ref": "Surah Al-Ikhlas 112",
+     "url": "https://quran.com/112"
+    }
+   ],
+   "hadith": [
+    {
+     "action": {
+      "en": "Make La ilaha illallah your best dhikr",
+      "hi": "La ilaha illallah ko sabse behtar zikr banao"
+     },
+     "detail": {
+      "en": "The best dhikr is La ilaha illallah.",
+      "hi": "Sabse behtareen zikr La ilaha illallah hai."
+     },
+     "ref": "Jami' at-Tirmidhi 3383",
+     "url": "https://sunnah.com/tirmidhi:3383"
+    },
+    {
+     "action": {
+      "en": "Say the Shahadah after wudu",
+      "hi": "Wudu ke baad Shahadat padho"
+     },
+     "detail": {
+      "en": "The eight gates of Paradise are opened for whoever says it after a good wudu.",
+      "hi": "Achhe wudu ke baad isse padhne waale ke liye Jannat ke aathon darwaaze khol diye jaate hain."
+     },
+     "ref": "Sahih Muslim 234",
+     "url": "https://sunnah.com/muslim:234"
+    },
+    {
+     "action": {
+      "en": "Renew your iman",
+      "hi": "Apna imaan taaza karte raho"
+     },
+     "detail": {
+      "en": "Whoever's last words are La ilaha illallah will enter Paradise.",
+      "hi": "Jiske aakhri alfaaz La ilaha illallah hon, woh Jannat mein jaayega."
+     },
+     "ref": "Sunan Abi Dawud 3116",
+     "url": "https://sunnah.com/abudawud:3116"
     }
    ]
   },
@@ -16580,6 +16707,379 @@
    "transliteration": "",
    "english": "An angel says: 'And for you the same.'",
    "practice": true
+  },
+  {
+   "id": "kalimas-1",
+   "categories": [
+    "kalimas"
+   ],
+   "section": "The Six Kalimas",
+   "title": "Kalima Tayyib (Purity)",
+   "reference": "Qur'an 47:19 & 48:29",
+   "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ",
+   "transliteration": "La ilaha illallahu Muhammadur-Rasulullah.",
+   "english": "There is no god but Allah; Muhammad is the Messenger of Allah.",
+   "hinglish": "Allah ke siwa koi ibaadat ke laayaq nahi, Muhammad ﷺ Allah ke Rasool hain.",
+   "story": {
+    "en": "The two halves come straight from the Qur'an: \"Know that there is no god but Allah\" (47:19) and \"Muhammad is the Messenger of Allah\" (48:29). The Prophet ﷺ called La ilaha illallah the best dhikr (Tirmidhi 3383).",
+    "hi": "Dono hisse seedhe Qur'an se hain: \"Jaan lo ki Allah ke siwa koi ma'bood nahi\" (47:19) aur \"Muhammad Allah ke Rasool hain\" (48:29). Nabi ﷺ ne La ilaha illallah ko sabse behtareen zikr kaha (Tirmidhi 3383)."
+   },
+   "note": "1st Kalima",
+   "virtue": "The best dhikr (Tirmidhi 3383)",
+   "words": [
+    {
+     "ar": "إِلَٰهَ",
+     "tl": "ilah",
+     "root": "ا ل ه",
+     "en": "god, one worthy of worship",
+     "hi": "ma'bood",
+     "note": {
+      "en": "Allah's own Name comes from this root.",
+      "hi": "Allah ka naam bhi isi root se hai."
+     }
+    },
+    {
+     "ar": "رَسُولُ",
+     "tl": "rasul",
+     "root": "ر س ل",
+     "en": "messenger",
+     "hi": "paighambar",
+     "note": {
+      "en": "Risalah (message) shares this root.",
+      "hi": "Risalat (paighaam) bhi isi root se."
+     }
+    }
+   ],
+   "count": "Learn by heart"
+  },
+  {
+   "id": "kalimas-2",
+   "categories": [
+    "kalimas"
+   ],
+   "section": "The Six Kalimas",
+   "title": "Kalima Shahadat (Testimony)",
+   "reference": "Sahih Muslim 234",
+   "arabic": "أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+   "transliteration": "Ash-hadu an la ilaha illallahu wahdahu la sharika lahu, wa ash-hadu anna Muhammadan 'abduhu wa rasuluh.",
+   "english": "I bear witness that there is no god but Allah, alone, without partner; and I bear witness that Muhammad is His servant and Messenger.",
+   "hinglish": "Main gawahi deta hoon ki Allah ke siwa koi ma'bood nahi, woh akela hai, uska koi shareek nahi; aur main gawahi deta hoon ki Muhammad ﷺ uske bande aur Rasool hain.",
+   "story": {
+    "en": "The Prophet ﷺ said: whoever makes wudu well and then says these words, the eight gates of Jannah are opened for him to enter by whichever he wishes (Muslim 234).",
+    "hi": "Nabi ﷺ ne farmaya: jo achhi tarah wudu kare aur phir yeh alfaaz kahe, uske liye Jannat ke aathon darwaaze khol diye jaate hain, jis se chahe daakhil ho (Muslim 234)."
+   },
+   "note": "2nd Kalima",
+   "virtue": "Said after wudu: the eight gates of Jannah open (Muslim 234)",
+   "practice": true,
+   "words": [
+    {
+     "ar": "أَشْهَدُ",
+     "tl": "ash-hadu",
+     "root": "ش ه د",
+     "en": "I bear witness",
+     "hi": "main gawahi deta hoon",
+     "note": {
+      "en": "Shaheed (martyr, witness) shares this root.",
+      "hi": "Shaheed bhi isi root se."
+     }
+    },
+    {
+     "ar": "وَحْدَهُ",
+     "tl": "wahdahu",
+     "root": "و ح د",
+     "en": "alone, the One",
+     "hi": "akela",
+     "note": {
+      "en": "Tawheed comes from this root.",
+      "hi": "Tauheed isi root se."
+     }
+    },
+    {
+     "ar": "شَرِيكَ",
+     "tl": "sharik",
+     "root": "ش ر ك",
+     "en": "partner",
+     "hi": "shareek",
+     "note": {
+      "en": "Shirk comes from this root.",
+      "hi": "Shirk isi root se."
+     }
+    },
+    {
+     "ar": "عَبْدُهُ",
+     "tl": "'abduhu",
+     "root": "ع ب د",
+     "en": "His servant",
+     "hi": "uske bande",
+     "note": {
+      "en": "'Ibadah (worship) shares this root.",
+      "hi": "Ibaadat isi root se."
+     }
+    }
+   ],
+   "count": "Learn by heart"
+  },
+  {
+   "id": "kalimas-3",
+   "categories": [
+    "kalimas"
+   ],
+   "section": "The Six Kalimas",
+   "title": "Kalima Tamjeed (Glorification)",
+   "reference": "Sahih Muslim 2695; Sahih al-Bukhari 6384",
+   "arabic": "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
+   "transliteration": "Subhanallahi wal-hamdu lillahi wa la ilaha illallahu wallahu akbar, wa la hawla wa la quwwata illa billahil-'aliyyil-'azim.",
+   "english": "Glory be to Allah, all praise is for Allah, there is no god but Allah, and Allah is the Greatest. There is no power and no strength except with Allah, the Most High, the Most Great.",
+   "hinglish": "Allah paak hai, saari taareef Allah ke liye hai, Allah ke siwa koi ma'bood nahi, aur Allah sabse bada hai. Gunaah se bachne ki taaqat aur neki karne ki quwwat sirf Allah se hai, jo buland aur azmat waala hai.",
+   "story": {
+    "en": "The Prophet ﷺ said that saying SubhanAllah, Alhamdulillah, La ilaha illallah, Allahu Akbar is dearer to him than everything the sun rises over (Muslim 2695). He called La hawla wa la quwwata illa billah a treasure from the treasures of Jannah (Bukhari 6384).",
+    "hi": "Nabi ﷺ ne farmaya ki SubhanAllah, Alhamdulillah, La ilaha illallah, Allahu Akbar kehna unhe har us cheez se zyada pyaara hai jis par sooraj nikalta hai (Muslim 2695). La hawla wa la quwwata illa billah ko Jannat ke khazaanon mein se ek khazaana kaha (Bukhari 6384)."
+   },
+   "note": "3rd Kalima",
+   "virtue": "Dearer than all the sun rises over (Muslim 2695)",
+   "words": [
+    {
+     "ar": "سُبْحَانَ",
+     "tl": "subhana",
+     "root": "س ب ح",
+     "en": "glory be to",
+     "hi": "paak hai",
+     "note": {
+      "en": "Tasbih comes from this root.",
+      "hi": "Tasbeeh isi root se."
+     }
+    },
+    {
+     "ar": "أَكْبَرُ",
+     "tl": "akbar",
+     "root": "ك ب ر",
+     "en": "greatest",
+     "hi": "sabse bada",
+     "note": {
+      "en": "Kabir (great) shares this root.",
+      "hi": "Kabeer isi root se."
+     }
+    },
+    {
+     "ar": "حَوْلَ",
+     "tl": "hawl",
+     "root": "ح و ل",
+     "en": "power to change, turn away",
+     "hi": "badalne ki taaqat",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "قُوَّةَ",
+     "tl": "quwwah",
+     "root": "ق و ي",
+     "en": "strength",
+     "hi": "quwwat",
+     "note": {
+      "en": "Al-Qawiyy, the All-Strong, is from this root.",
+      "hi": "Al-Qawiyy isi root se."
+     }
+    }
+   ],
+   "count": "Learn by heart"
+  },
+  {
+   "id": "kalimas-4",
+   "categories": [
+    "kalimas"
+   ],
+   "section": "The Six Kalimas",
+   "title": "Kalima Tawheed (Oneness)",
+   "reference": "Sahih al-Bukhari 6403; Jami' at-Tirmidhi 3428",
+   "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ أَبَدًا أَبَدًا ذُو الْجَلَالِ وَالْإِكْرَامِ بِيَدِهِ الْخَيْرُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+   "transliteration": "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, yuhyi wa yumitu wa huwa hayyun la yamutu abadan abada, dhul-jalali wal-ikram, biyadihil-khayr, wa huwa 'ala kulli shay'in qadir.",
+   "english": "There is no god but Allah, alone, without partner. His is the dominion and His is the praise. He gives life and causes death, and He is Ever-Living and never dies, ever. Possessor of majesty and honour. In His hand is all good, and He has power over all things.",
+   "hinglish": "Allah ke siwa koi ma'bood nahi, woh akela hai, uska koi shareek nahi. Usi ki baadshahat hai aur usi ki taareef. Wahi zindagi deta hai aur maut deta hai, aur woh hamesha zinda hai, kabhi nahi marega. Woh jalaal aur izzat waala hai, usi ke haath mein har bhalaai hai, aur woh har cheez par qaadir hai.",
+   "story": {
+    "en": "The core words (La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadir) said 100 times a day equal freeing ten slaves, with 100 good deeds written and 100 sins erased (Bukhari 6403). The longer wording with \"yuhyi wa yumit\" and \"biyadihil-khayr\" comes in the dua for entering the market (Tirmidhi 3428).",
+    "hi": "Asli alfaaz (La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadir) din mein 100 baar kehna das ghulaam azaad karne ke barabar hai, 100 nekiyan likhi jaati hain aur 100 gunaah mitaaye jaate hain (Bukhari 6403). \"Yuhyi wa yumit\" aur \"biyadihil-khayr\" waala lamba hissa baazaar ki dua mein aata hai (Tirmidhi 3428)."
+   },
+   "note": "4th Kalima",
+   "virtue": "100 times a day: like freeing ten slaves (Bukhari 6403)",
+   "words": [
+    {
+     "ar": "الْمُلْكُ",
+     "tl": "al-mulk",
+     "root": "م ل ك",
+     "en": "the dominion",
+     "hi": "baadshahat",
+     "note": {
+      "en": "Malik (king) shares this root.",
+      "hi": "Maalik isi root se."
+     }
+    },
+    {
+     "ar": "يُحْيِي",
+     "tl": "yuhyi",
+     "root": "ح ي ي",
+     "en": "He gives life",
+     "hi": "zindagi deta hai",
+     "note": {
+      "en": "Al-Hayy, the Ever-Living, is from this root.",
+      "hi": "Al-Hayy isi root se."
+     }
+    },
+    {
+     "ar": "يُمِيتُ",
+     "tl": "yumitu",
+     "root": "م و ت",
+     "en": "He causes death",
+     "hi": "maut deta hai",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "قَدِيرٌ",
+     "tl": "qadir",
+     "root": "ق د ر",
+     "en": "all-powerful",
+     "hi": "qaadir",
+     "note": {
+      "en": "Qadr (decree) shares this root.",
+      "hi": "Taqdeer isi root se."
+     }
+    }
+   ],
+   "count": "Learn by heart"
+  },
+  {
+   "id": "kalimas-5",
+   "categories": [
+    "kalimas"
+   ],
+   "section": "The Six Kalimas",
+   "title": "Kalima Istighfar (Forgiveness)",
+   "reference": "Compiled from Qur'an and hadith wording",
+   "arabic": "أَسْتَغْفِرُ اللَّهَ رَبِّي مِنْ كُلِّ ذَنْبٍ أَذْنَبْتُهُ عَمَدًا أَوْ خَطَأً سِرًّا أَوْ عَلَانِيَةً وَأَتُوبُ إِلَيْهِ مِنَ الذَّنْبِ الَّذِي أَعْلَمُ وَمِنَ الذَّنْبِ الَّذِي لَا أَعْلَمُ إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ وَسَتَّارُ الْعُيُوبِ وَغَفَّارُ الذُّنُوبِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ",
+   "transliteration": "Astaghfirullaha rabbi min kulli dhambin adhnabtuhu 'amadan aw khata'an, sirran aw 'alaniyatan, wa atubu ilayhi minadh-dhambil-ladhi a'lamu wa minadh-dhambil-ladhi la a'lamu, innaka anta 'allamul-ghuyubi wa sattarul-'uyubi wa ghaffarudh-dhunubi, wa la hawla wa la quwwata illa billahil-'aliyyil-'azim.",
+   "english": "I seek forgiveness from Allah, my Lord, for every sin I committed, knowingly or by mistake, secretly or openly; and I turn to Him in repentance from the sin I know and the sin I do not know. Indeed You are the Knower of the unseen, the Concealer of faults and the Forgiver of sins. There is no power and no strength except with Allah, the Most High, the Most Great.",
+   "hinglish": "Main Allah se, apne Rab se, har us gunaah ki maafi maangta hoon jo maine jaan-boojh kar ya galti se, chhup kar ya khule mein kiya; aur usi ki taraf tauba karta hoon us gunaah se jo main jaanta hoon aur us se bhi jo nahi jaanta. Beshak Tu ghaib ka jaanne waala, aibon ko chhupaane waala aur gunaahon ko maaf karne waala hai. Gunaah se bachne ki taaqat aur neki ki quwwat sirf Allah se hai.",
+   "story": {
+    "en": "Scholars of the subcontinent put this kalima together from the language of the Qur'an and hadith to teach children to seek forgiveness for every kind of sin; it is not one hadith word for word. Allah says: \"Seek forgiveness of your Lord; indeed He is ever Forgiving\" (Nuh 71:10). For the strongest istighfar from the Sunnah, also learn Sayyid al-Istighfar (Bukhari 6306).",
+    "hi": "Barr-e-sagheer ke ulama ne yeh kalima Qur'an aur hadith ki zubaan se jod kar banaaya taaki bachche har tarah ke gunaah ki maafi maangna seekhein; yeh lafz-ba-lafz ek hadith nahi hai. Allah farmata hai: \"Apne Rab se maafi maango, beshak woh bahut maaf karne waala hai\" (Nuh 71:10). Sunnat ki sabse behtareen istighfar, Sayyid-ul-Istighfar (Bukhari 6306), bhi zaroor seekhiye."
+   },
+   "note": "5th Kalima",
+   "words": [
+    {
+     "ar": "أَسْتَغْفِرُ",
+     "tl": "astaghfiru",
+     "root": "غ ف ر",
+     "en": "I seek forgiveness",
+     "hi": "main maafi maangta hoon",
+     "note": {
+      "en": "Al-Ghaffar, the Ever-Forgiving, is from this root.",
+      "hi": "Al-Ghaffar isi root se."
+     }
+    },
+    {
+     "ar": "ذَنْبٍ",
+     "tl": "dhanb",
+     "root": "ذ ن ب",
+     "en": "sin",
+     "hi": "gunaah",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "أَتُوبُ",
+     "tl": "atubu",
+     "root": "ت و ب",
+     "en": "I repent, turn back",
+     "hi": "tauba karta hoon",
+     "note": {
+      "en": "At-Tawwab, the Accepter of repentance, is from this root.",
+      "hi": "At-Tawwab isi root se."
+     }
+    },
+    {
+     "ar": "الْغُيُوبِ",
+     "tl": "al-ghuyub",
+     "root": "غ ي ب",
+     "en": "the unseen",
+     "hi": "ghaib",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "count": "Learn by heart"
+  },
+  {
+   "id": "kalimas-6",
+   "categories": [
+    "kalimas"
+   ],
+   "section": "The Six Kalimas",
+   "title": "Kalima Radd-e-Kufr (Rejecting Disbelief)",
+   "reference": "First line: al-Adab al-Mufrad 716; rest compiled",
+   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ أَنْ أُشْرِكَ بِكَ شَيْئًا وَأَنَا أَعْلَمُ بِهِ وَأَسْتَغْفِرُكَ لِمَا لَا أَعْلَمُ بِهِ تُبْتُ عَنْهُ وَتَبَرَّأْتُ مِنَ الْكُفْرِ وَالشِّرْكِ وَالْكِذْبِ وَالْغِيبَةِ وَالْبِدْعَةِ وَالنَّمِيمَةِ وَالْفَوَاحِشِ وَالْبُهْتَانِ وَالْمَعَاصِي كُلِّهَا وَأَسْلَمْتُ وَأَقُولُ لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ",
+   "transliteration": "Allahumma inni a'udhu bika min an ushrika bika shay'an wa ana a'lamu bih, wa astaghfiruka lima la a'lamu bih, tubtu 'anhu wa tabarra'tu minal-kufri wash-shirki wal-kidhbi wal-ghibati wal-bid'ati wan-namimati wal-fawahishi wal-buhtani wal-ma'asi kulliha, wa aslamtu wa aqulu la ilaha illallahu Muhammadur-Rasulullah.",
+   "english": "O Allah, I seek refuge in You from associating anything with You knowingly, and I seek Your forgiveness for what I do not know. I repent from it and free myself of disbelief, shirk, lying, backbiting, innovation, tale-carrying, indecency, slander and all sins. I submit, and I say: there is no god but Allah; Muhammad is the Messenger of Allah.",
+   "hinglish": "Aye Allah, main Teri panaah maangta hoon is se ki jaan-boojh kar kisi cheez ko Tera shareek banaaoon, aur us ki maafi maangta hoon jo main nahi jaanta. Main us se tauba karta hoon, aur kufr, shirk, jhooth, ghibat, bid'at, chugli, behayaai, bohtaan aur har gunaah se bezaar hota hoon. Main Islam laaya aur kehta hoon: Allah ke siwa koi ma'bood nahi, Muhammad ﷺ Allah ke Rasool hain.",
+   "story": {
+    "en": "The Prophet ﷺ told Abu Bakr (RA) that hidden shirk is quieter than the footsteps of an ant, and taught him to say: \"O Allah, I seek refuge in You from associating anything with You while I know, and I seek Your forgiveness for what I do not know\" (al-Adab al-Mufrad 716). Scholars added the list of sins after it to teach children what to stay away from.",
+    "hi": "Nabi ﷺ ne Abu Bakr (RA) ko bataaya ki chhupa hua shirk cheenti ke qadmon se bhi zyada khaamosh hota hai, aur unhe sikhaaya: \"Aye Allah, main Teri panaah maangta hoon is se ki jaante hue kisi ko Tera shareek banaaoon, aur us ki maafi maangta hoon jo main nahi jaanta\" (al-Adab al-Mufrad 716). Baad ke gunaahon ki list ulama ne bachchon ko sikhaane ke liye jodi."
+   },
+   "note": "6th Kalima",
+   "words": [
+    {
+     "ar": "أُشْرِكَ",
+     "tl": "ushrika",
+     "root": "ش ر ك",
+     "en": "to associate partners",
+     "hi": "shareek banaana",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "تَبَرَّأْتُ",
+     "tl": "tabarra'tu",
+     "root": "ب ر ء",
+     "en": "I free myself of",
+     "hi": "bezaar hua",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "الْغِيبَةِ",
+     "tl": "al-ghibah",
+     "root": "غ ي ب",
+     "en": "backbiting",
+     "hi": "ghibat",
+     "note": {
+      "en": "Same root as ghayb (unseen): speaking about someone who is absent.",
+      "hi": "Ghaib wala hi root: jo maujood nahi uski baat."
+     }
+    },
+    {
+     "ar": "أَسْلَمْتُ",
+     "tl": "aslamtu",
+     "root": "س ل م",
+     "en": "I submitted",
+     "hi": "main Islam laaya",
+     "note": {
+      "en": "Islam and salam come from this root.",
+      "hi": "Islam aur salaam isi root se."
+     }
+    }
+   ],
+   "count": "Learn by heart"
   }
  ],
  "names": {

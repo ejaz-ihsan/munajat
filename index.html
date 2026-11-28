@@ -49,8 +49,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .between{justify-content:space-between}
 .muted{color:var(--muted)}
 h1,h2{font-family:var(--display);margin:0;text-wrap:balance;font-weight:600;letter-spacing:-.01em}
-.big{font-size:34px}
-.sec{font-size:26px}
+.big{font-size:28px}
+.sec{font-size:21px}
 .stack{display:flex;flex-direction:column;gap:14px}
 .pill{border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--accent)}
 .iconbtn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--accent);border:1px solid var(--line)}
@@ -60,7 +60,7 @@ h1,h2{font-family:var(--display);margin:0;text-wrap:balance;font-weight:600;lett
   font:600 24px var(--display);color:var(--accent);border:1px solid var(--line);transform:rotate(45deg)}
 .avatar > *{transform:rotate(-45deg)}
 .greet small{display:block;font-size:14px;font-weight:600;color:var(--muted);letter-spacing:.02em}
-.greet b{font-size:26px;font-weight:600;font-family:var(--display)}
+.greet b{font-size:21px;font-weight:600;font-family:var(--display)}
 
 .hero{border-radius:18px;padding:22px;color:#fff;background:var(--hero);position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:28px solid rgba(255,255,255,.06)}
@@ -68,7 +68,7 @@ h1,h2{font-family:var(--display);margin:0;text-wrap:balance;font-weight:600;lett
 .ring{--p:0;width:92px;height:92px;border-radius:50%;flex:none;display:grid;place-items:center;
   background:conic-gradient(#f3d08f calc(var(--p)*1%),rgba(255,255,255,.16) 0)}
 .ring span{width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;font-weight:800;font-size:20px}
-.hero h2{font-size:20px;line-height:1.35;color:#fff}
+.hero h2{font-size:18px;line-height:1.35;color:#fff}
 .hero .ref{opacity:.75;font-weight:600;margin-top:8px;font-size:13px}
 .eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
 .hero .eyebrow{color:rgba(255,255,255,.7)}
@@ -346,8 +346,9 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
 .tabbar .tab svg{width:34px;height:34px;padding:6px;border-radius:11px;color:var(--c);stroke-width:2.4;
  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 12%,var(--clay-base)),color-mix(in srgb,var(--c) 26%,var(--clay-base)));
  box-shadow:2px 3px 6px color-mix(in srgb,var(--c) 22%,rgba(0,0,0,.08)),-2px -2px 5px var(--clay-hi),inset 1px 1px 2px var(--clay-in),inset -2px -2px 4px color-mix(in srgb,var(--c) 18%,transparent);
- opacity:.7;transition:transform .2s,opacity .2s}
-.tabbar .tab.on svg{opacity:1;transform:translateY(-2px) scale(1.08)}
+ transition:transform .2s}
+.tabbar .tab:not(.on) svg{color:color-mix(in srgb,var(--c) 65%,var(--muted))}
+.tabbar .tab.on svg{transform:translateY(-2px) scale(1.08)}
 .tabbar .tab.on{color:var(--c);background:transparent}
 .tabbar .tab{gap:3px;padding:6px 2px}
 
@@ -1086,15 +1087,15 @@ V.category = function () {
       <button class="ghost" data-read-cat="${c.id}">Read all ${ids.length} duas</button>${nextBtn(2)}`;
     } else {
     const show = named.length ? [secs[sub]] : secs, sids = show.flatMap(s => s.items.filter(id => DUA[id]));
-    body = `${named.length ? `<button class="backsub" data-sub="">${ic("chevron-left")}All subcategories</button><h2 class="sec" style="font-size:22px;margin:-6px 0 0">${esc(secs[sub].title.split(" · ").pop())}</h2>` : ""}
+    body = `${named.length ? `<button class="backsub" data-sub="">${ic("chevron-left")}All subcategories</button><h2 class="sec" style="font-size:19px;margin:-6px 0 0">${esc(secs[sub].title.split(" · ").pop())}</h2>` : ""}
     <div class="row" style="gap:10px"><button class="primary" data-read-ids="${c.id}|${sids.join(",")}">Start reading</button></div>
     ${show.map((s, k) => `<div class="stack list">${s.items.filter(id => DUA[id]).map(id => { const d = DUA[id], j = sids.indexOf(id), r = readSet()[id];
       return `<button class="goal" data-read-ids="${c.id}|${sids.join(",")}" data-start="${j}"><div class="info"><h3 style="font-size:16.5px;display:flex;gap:8px;align-items:flex-start"><span style="flex:1">${esc(d.t)}</span>${r ? `<span class="readtick">${ic("check")}</span>` : ""}</h3>
       <div class="muted" style="font-size:14px;line-height:1.5">${esc(d.practice ? (d.tl || d.note || "") : (d.en || d.tl)).slice(0, 120)}${(d.practice ? (d.tl || d.note || "") : (d.en || d.tl)).length > 120 ? "…" : ""}</div>
       <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${d.practice ? `<span class="tag2">Practice</span>` : ""}${d.count ? `<span class="tag2">${esc(d.count)}</span>` : ""}<span class="src" style="margin:0">${esc(d.ref)}</span></div></div></button>`; }).join("")}</div>`).join("")}${nextBtn(2)}`; } }
   else { body = `<p class="muted" style="margin:0;line-height:1.55">Ayahs and hadith to keep you going. Tick the ones you're acting on.</p>
-    <h2 class="sec" style="font-size:19px;margin:4px 0 -6px">From the Qur'an</h2>${V.checklist(c.id, "q")}
-    <h2 class="sec" style="font-size:19px;margin:10px 0 -6px">From the Sunnah</h2>${V.checklist(c.id, "h")}`; }
+    <h2 class="sec" style="font-size:17px;margin:4px 0 -6px">From the Qur'an</h2>${V.checklist(c.id, "q")}
+    <h2 class="sec" style="font-size:17px;margin:10px 0 -6px">From the Sunnah</h2>${V.checklist(c.id, "h")}`; }
   return `<div class="stack" style="gap:20px"><div class="row between"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button></div>
   <div class="row">${clay(c)}<div style="flex:1"><div class="eyebrow">${ids.length} duas · ${p}% read</div><h1 class="sec">${esc(c.name)}</h1></div></div>
   <div class="flow">${tabs.map(([k, l, i, col], j) => `${j ? `<span class="farr">${ic("chevron-right")}</span>` : ""}<button class="fstep ${j < si ? "fdone" : j === si ? "fon" : "foff"}" data-sec="${k}" style="--c:${col}" aria-label="Step ${j + 1}: ${l}"><span class="fcir">${ic(i)}<span class="fn">${j < si ? "✓" : j + 1}</span></span><b>${l}</b></button>`).join("")}</div>
@@ -1592,7 +1593,7 @@ V.buyers = function(){ return `<div class="stack" style="gap:20px"><button class
  <textarea id="bemails" placeholder="aisha@gmail.com&#10;ahmed@yahoo.com" style="min-height:120px"></textarea>
  <button class="primary" id="badd">Add to buyer list</button>
  <p id="bmsg" class="muted" style="margin:0;min-height:20px;font-weight:600"></p>
- <div class="row between"><h2 class="sec" style="font-size:22px">On the list</h2><span class="muted" id="bcount" style="font-weight:700"></span></div>
+ <div class="row between"><h2 class="sec" style="font-size:19px">On the list</h2><span class="muted" id="bcount" style="font-weight:700"></span></div>
  <input class="field" id="bsearch" type="search" placeholder="Search emails" aria-label="Search emails">
  <div class="card" id="blist" style="padding:4px 0"><p class="muted" style="padding:16px;margin:0">Loading…</p></div></div>`; };
 async function loadBuyers(){ const box = document.getElementById("blist"); if (!box) return;

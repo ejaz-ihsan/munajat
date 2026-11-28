@@ -1,5 +1,5 @@
 {
- "version": 12,
+ "version": 13,
  "updated": "2026-11-28",
  "notes": "Built from Duas_Students_Jobs_Marriage_Content_Excel.xlsx",
  "daily": [],
@@ -3291,6 +3291,204 @@
      },
      "ref": "Sunan Abi Dawud 3116",
      "url": "https://sunnah.com/abudawud:3116"
+    }
+   ]
+  },
+  {
+   "id": "hajj",
+   "name": "Hajj & Umrah",
+   "icon": "tent",
+   "color": "#b45309",
+   "names": [
+    "karim",
+    "ghafur",
+    "mujib",
+    "tawwab"
+   ],
+   "salawat": "short",
+   "keywords": [
+    "hajj",
+    "haj",
+    "umrah",
+    "umra",
+    "makkah",
+    "mecca",
+    "kaaba",
+    "kaba",
+    "tawaf",
+    "ihram",
+    "sai",
+    "saee",
+    "safa",
+    "marwa",
+    "arafah",
+    "arafat",
+    "mina",
+    "muzdalifah",
+    "zamzam",
+    "jamarat",
+    "talbiyah",
+    "labbaik",
+    "qurbani",
+    "pilgrimage"
+   ],
+   "sections": [
+    {
+     "title": "Umrah step by step",
+     "items": [
+      "hajj-1",
+      "hajj-2",
+      "hajj-3",
+      "hajj-4",
+      "hajj-5",
+      "hajj-6",
+      "hajj-7",
+      "hajj-8",
+      "hajj-9",
+      "hajj-10",
+      "hajj-11"
+     ]
+    },
+    {
+     "title": "Hajj day by day",
+     "items": [
+      "hajj-12",
+      "hajj-13",
+      "hajj-14",
+      "hajj-15",
+      "hajj-16",
+      "hajj-17",
+      "hajj-18"
+     ]
+    },
+    {
+     "title": "The journey",
+     "items": [
+      "hajj-19",
+      "hajj-20"
+     ]
+    }
+   ],
+   "order": [
+    "hajj-1",
+    "hajj-2",
+    "hajj-3",
+    "hajj-4",
+    "hajj-5",
+    "hajj-6",
+    "hajj-7",
+    "hajj-8",
+    "hajj-9",
+    "hajj-10",
+    "hajj-11",
+    "hajj-12",
+    "hajj-13",
+    "hajj-14",
+    "hajj-15",
+    "hajj-16",
+    "hajj-17",
+    "hajj-18",
+    "hajj-19",
+    "hajj-20"
+   ],
+   "quran": [
+    {
+     "action": {
+      "en": "Answer the call of Hajj",
+      "hi": "Hajj ki pukaar ka jawaab do"
+     },
+     "detail": {
+      "en": "Pilgrimage to the House is a duty owed to Allah by everyone who is able to make the journey.",
+      "hi": "Jo log wahan tak jaane ki taaqat rakhte hon, un par Allah ke liye is Ghar ka Hajj farz hai."
+     },
+     "ref": "Surah Al Imran 3:97",
+     "url": "https://quran.com/3/97"
+    },
+    {
+     "action": {
+      "en": "Complete Hajj and Umrah for Allah",
+      "hi": "Hajj aur Umrah Allah ke liye poora karo"
+     },
+     "detail": {
+      "en": "Complete the Hajj and Umrah for Allah.",
+      "hi": "Hajj aur Umrah Allah ke liye poora karo."
+     },
+     "ref": "Surah Al-Baqarah 2:196",
+     "url": "https://quran.com/2/196"
+    },
+    {
+     "action": {
+      "en": "Keep your Hajj pure",
+      "hi": "Apna Hajj paak rakho"
+     },
+     "detail": {
+      "en": "No obscenity, no wrongdoing and no arguing during Hajj. Take provisions, and the best provision is taqwa.",
+      "hi": "Hajj mein na behuda baat, na gunaah, na jhagda. Zaad-e-raah lo, aur behtareen zaad-e-raah taqwa hai."
+     },
+     "ref": "Surah Al-Baqarah 2:197",
+     "url": "https://quran.com/2/197"
+    },
+    {
+     "action": {
+      "en": "Remember the call of Ibrahim",
+      "hi": "Ibrahim (AS) ki pukaar yaad karo"
+     },
+     "detail": {
+      "en": "Proclaim the Hajj to the people: they will come to you on foot and on every lean camel from every distant pass.",
+      "hi": "Logon mein Hajj ka elaan kar do: woh tumhare paas paidal aur har dubli oontni par door daraaz raaston se aayenge."
+     },
+     "ref": "Surah Al-Hajj 22:27",
+     "url": "https://quran.com/22/27"
+    }
+   ],
+   "hadith": [
+    {
+     "action": {
+      "en": "Aim for an accepted Hajj",
+      "hi": "Maqbool Hajj ki niyyat rakho"
+     },
+     "detail": {
+      "en": "The reward of an accepted Hajj is nothing less than Paradise.",
+      "hi": "Maqbool Hajj ka badla Jannat ke siwa kuch nahi."
+     },
+     "ref": "Sahih al-Bukhari 1773",
+     "url": "https://sunnah.com/bukhari:1773"
+    },
+    {
+     "action": {
+      "en": "Return like a newborn",
+      "hi": "Naye paida bachche ki tarah lauto"
+     },
+     "detail": {
+      "en": "Whoever performs Hajj without obscenity or wrongdoing returns like the day his mother bore him.",
+      "hi": "Jo Hajj kare aur behudagi aur gunaah se bache, woh aise lautta hai jaise aaj maa ne janam diya ho."
+     },
+     "ref": "Sahih al-Bukhari 1521",
+     "url": "https://sunnah.com/bukhari:1521"
+    },
+    {
+     "action": {
+      "en": "Keep doing Umrah",
+      "hi": "Umrah karte raho"
+     },
+     "detail": {
+      "en": "One Umrah to the next is an expiation for what is between them.",
+      "hi": "Ek Umrah se doosre Umrah tak beech ke gunaahon ka kaffara hai."
+     },
+     "ref": "Sahih al-Bukhari 1773",
+     "url": "https://sunnah.com/bukhari:1773"
+    },
+    {
+     "action": {
+      "en": "Umrah in Ramadan",
+      "hi": "Ramzan mein Umrah"
+     },
+     "detail": {
+      "en": "Umrah in Ramadan is equal to Hajj (in reward).",
+      "hi": "Ramzan mein Umrah (sawaab mein) Hajj ke barabar hai."
+     },
+     "ref": "Sahih al-Bukhari 1782",
+     "url": "https://sunnah.com/bukhari:1782"
     }
    ]
   },
@@ -17080,6 +17278,744 @@
     }
    ],
    "count": "Learn by heart"
+  },
+  {
+   "id": "hajj-1",
+   "title": "Step 1 · Ihram and intention for Umrah",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Umrah step by step",
+   "reference": "Sahih Muslim 1232",
+   "arabic": "لَبَّيْكَ اللَّهُمَّ عُمْرَةً",
+   "transliteration": "Labbayk Allahumma 'umrah.",
+   "english": "Here I am, O Allah, for Umrah.",
+   "hinglish": "Haazir hoon, Aye Allah, Umrah ke liye.",
+   "story": {
+    "en": "Before the miqat: take a bath (ghusl), men wear the two white sheets of ihram, women wear normal modest clothing. Pray two rak'ah if it is a prayer time, then make the intention in your heart and say these words aloud. From now on the rules of ihram apply: no perfume, no cutting hair or nails, no arguing, and men keep the head uncovered.",
+    "hi": "Miqat se pehle ghusl kijiye, mard ihram ki do safed chaadarein pehnein, auratein apne aam parde waale kapde. Namaz ka waqt ho to do rak'at padhiye, phir dil mein niyyat karke yeh alfaaz zubaan se kahiye. Ab se ihram ki paabandiyan shuru: khushboo nahi, baal ya naakhun nahi kaatne, jhagda nahi, aur mard sir khula rakhein."
+   },
+   "words": [
+    {
+     "ar": "لَبَّيْكَ",
+     "tl": "labbayk",
+     "root": "ل ب ب",
+     "en": "here I am (at Your service)",
+     "hi": "haazir hoon",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "عُمْرَةً",
+     "tl": "'umrah",
+     "root": "ع م ر",
+     "en": "Umrah (the visit)",
+     "hi": "Umrah",
+     "note": {
+      "en": "'Umr (life) and 'imarah (building) share this root.",
+      "hi": "'Umr (zindagi) bhi isi root se."
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-2",
+   "title": "Step 2 · The Talbiyah",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Umrah step by step",
+   "reference": "Sahih al-Bukhari 1549",
+   "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+   "transliteration": "Labbayk Allahumma labbayk, labbayka la sharika laka labbayk, innal-hamda wan-ni'mata laka wal-mulk, la sharika lak.",
+   "english": "Here I am, O Allah, here I am. Here I am, You have no partner, here I am. All praise, all blessings and all dominion are Yours. You have no partner.",
+   "hinglish": "Haazir hoon Aye Allah, haazir hoon. Haazir hoon, Tera koi shareek nahi, haazir hoon. Beshak saari taareef, saari ne'mat aur baadshahat Teri hai. Tera koi shareek nahi.",
+   "story": {
+    "en": "Say it often after entering ihram, all the way to Makkah. Men say it aloud, women quietly. For Umrah, stop the Talbiyah when you begin Tawaf.",
+    "hi": "Ihram ke baad Makkah tak baar baar padhte rahiye. Mard buland aawaaz se, auratein dheere. Umrah mein Tawaf shuru karte hi Talbiyah band kar dein."
+   },
+   "words": [
+    {
+     "ar": "شَرِيكَ",
+     "tl": "sharik",
+     "root": "ش ر ك",
+     "en": "partner",
+     "hi": "shareek",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "النِّعْمَةَ",
+     "tl": "an-ni'mah",
+     "root": "ن ع م",
+     "en": "blessing",
+     "hi": "ne'mat",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "الْمُلْكَ",
+     "tl": "al-mulk",
+     "root": "م ل ك",
+     "en": "dominion",
+     "hi": "baadshahat",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-3",
+   "title": "Step 3 · Entering Masjid al-Haram",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Umrah step by step",
+   "reference": "Sahih Muslim 713; Sunan Ibn Majah 771",
+   "arabic": "بِسْمِ اللَّهِ، وَالصَّلَاةُ وَالسَّلَامُ عَلَىٰ رَسُولِ اللَّهِ، اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+   "transliteration": "Bismillah, was-salatu was-salamu 'ala Rasulillah. Allahummaftah li abwaba rahmatik.",
+   "english": "In the name of Allah, and peace and blessings be upon the Messenger of Allah. O Allah, open for me the doors of Your mercy.",
+   "hinglish": "Allah ke naam se, aur Rasoolullah ﷺ par durood-o-salaam. Aye Allah, mere liye apni rahmat ke darwaaze khol de.",
+   "story": {
+    "en": "Enter with your right foot. When you first see the Kaaba there is no fixed dua in authentic narrations, so raise your hands and ask Allah for whatever you want: this is a moment many people remember all their life.",
+    "hi": "Daahina pair pehle rakhiye. Kaaba pehli baar dekhne par sahih riwayat mein koi khaas dua nahi, isliye haath utha kar jo chahein Allah se maangiye: yeh lamha log zindagi bhar yaad rakhte hain."
+   },
+   "words": [
+    {
+     "ar": "افْتَحْ",
+     "tl": "iftah",
+     "root": "ف ت ح",
+     "en": "open",
+     "hi": "khol de",
+     "note": {
+      "en": "Al-Fattah, the Opener, is from this root.",
+      "hi": "Al-Fattah isi root se."
+     }
+    },
+    {
+     "ar": "أَبْوَابَ",
+     "tl": "abwab",
+     "root": "ب و ب",
+     "en": "doors",
+     "hi": "darwaaze",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-4",
+   "title": "Step 4 · Starting Tawaf at the Black Stone",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Umrah step by step",
+   "reference": "Sahih al-Bukhari 1613",
+   "arabic": "بِسْمِ اللَّهِ، اللَّهُ أَكْبَرُ",
+   "transliteration": "Bismillah, Allahu akbar.",
+   "english": "In the name of Allah; Allah is the Greatest.",
+   "hinglish": "Allah ke naam se, Allah sabse bada hai.",
+   "story": {
+    "en": "Tawaf is seven rounds around the Kaaba, keeping it on your left, starting and ending at the Black Stone. At the start of each round, face the Black Stone, kiss or touch it if easy, otherwise point to it and say Allahu akbar (Bukhari 1613); Ibn Umar (RA) said Bismillah with it. Men uncover the right shoulder (idtiba') and walk briskly in the first three rounds. Between the corners there is no fixed dua: recite Qur'an, make dhikr and ask for anything.",
+    "hi": "Tawaf Kaaba ke saat chakkar hain, Kaaba baayen haath par, Hajr-e-Aswad se shuru aur wahi khatam. Har chakkar ke shuru mein Hajr-e-Aswad ki taraf rukh kijiye, aasaani ho to choomiye ya chhooiye, warna ishaara karke Allahu akbar kahiye (Bukhari 1613); Ibn Umar (RA) saath mein Bismillah kehte the. Mard daahina kandha khula rakhein (idtiba') aur pehle teen chakkar tez chalein. Beech mein koi khaas dua nahi: Qur'an, zikr aur apni har zaroorat maangiye."
+   },
+   "words": [
+    {
+     "ar": "أَكْبَرُ",
+     "tl": "akbar",
+     "root": "ك ب ر",
+     "en": "greatest",
+     "hi": "sabse bada",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-5",
+   "title": "Step 5 · Between the Yemeni Corner and the Black Stone",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Umrah step by step",
+   "reference": "Sunan Abi Dawud 1892; Qur'an 2:201",
+   "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+   "transliteration": "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.",
+   "english": "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+   "hinglish": "Aye hamare Rab, hamein duniya mein bhi bhalaai de aur aakhirat mein bhi bhalaai, aur hamein aag ke azaab se bacha.",
+   "story": {
+    "en": "Abdullah ibn as-Sa'ib (RA) heard the Prophet ﷺ say this between the two corners in every round. Touch the Yemeni Corner if you can; do not kiss it or point to it.",
+    "hi": "Abdullah bin Saib (RA) ne Nabi ﷺ ko har chakkar mein dono konon ke beech yeh padhte suna. Rukn-e-Yamani ko chhoo sakein to chhooiye; na choomiye, na ishaara kijiye."
+   },
+   "words": [
+    {
+     "ar": "حَسَنَةً",
+     "tl": "hasanah",
+     "root": "ح س ن",
+     "en": "good, excellence",
+     "hi": "bhalaai",
+     "note": {
+      "en": "Ihsan comes from this root.",
+      "hi": "Ehsaan isi root se."
+     }
+    },
+    {
+     "ar": "وَقِنَا",
+     "tl": "wa qina",
+     "root": "و ق ي",
+     "en": "and protect us",
+     "hi": "aur bacha",
+     "note": {
+      "en": "Taqwa shares this root.",
+      "hi": "Taqwa isi root se."
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-6",
+   "title": "Step 6 · Two rak'ah at Maqam Ibrahim",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Umrah step by step",
+   "reference": "Qur'an 2:125; Sahih Muslim 1218",
+   "arabic": "وَٱتَّخِذُوا۟ مِن مَّقَامِ إِبْرَٰهِـۧمَ مُصَلًّى",
+   "transliteration": "Wattakhidhu min maqami Ibrahima musalla.",
+   "english": "And take the station of Ibrahim as a place of prayer.",
+   "hinglish": "Aur Maqaam-e-Ibrahim ko namaz ki jagah banao.",
+   "story": {
+    "en": "After the seventh round, cover your right shoulder, go towards Maqam Ibrahim reciting this ayah, and pray two rak'ah behind it if possible (anywhere in the masjid is fine when crowded). The Prophet ﷺ recited Surah al-Kafirun and Surah al-Ikhlas in them (Muslim 1218).",
+    "hi": "Saatwein chakkar ke baad kandha dhakiye, yeh ayat padhte hue Maqaam-e-Ibrahim ki taraf jaaiye, aur mumkin ho to uske peeche do rak'at padhiye (bheed mein masjid mein kahin bhi). Nabi ﷺ ne in mein Surah al-Kafirun aur Surah al-Ikhlas padhi (Muslim 1218)."
+   },
+   "words": [
+    {
+     "ar": "مَقَامِ",
+     "tl": "maqam",
+     "root": "ق و م",
+     "en": "station, standing place",
+     "hi": "khade hone ki jagah",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "مُصَلًّى",
+     "tl": "musalla",
+     "root": "ص ل و",
+     "en": "place of prayer",
+     "hi": "namaz ki jagah",
+     "note": {
+      "en": "Salah comes from this root.",
+      "hi": "Salaat isi root se."
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-7",
+   "title": "Step 7 · Drinking Zamzam",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Umrah step by step",
+   "reference": "Sunan Ibn Majah 3062",
+   "arabic": "بِسْمِ اللَّهِ",
+   "transliteration": "Bismillah.",
+   "english": "In the name of Allah.",
+   "hinglish": "Allah ke naam se.",
+   "story": {
+    "en": "Drink Zamzam after the two rak'ah, facing the qiblah, in a few sips. The Prophet ﷺ said: \"Zamzam water is for whatever it is drunk for\" (Ibn Majah 3062). Say Bismillah, then ask Allah for your real needs: knowledge, cure, a halal job, a good spouse, forgiveness.",
+    "hi": "Do rak'at ke baad qibla rukh hokar kuch ghoont mein Zamzam piyiye. Nabi ﷺ ne farmaya: \"Zamzam jis niyyat se piya jaaye usi ke liye hai\" (Ibn Majah 3062). Bismillah kahiye, phir apni asli zarooratein maangiye: ilm, shifa, halal naukri, achha rishta, maafi."
+   },
+   "words": [],
+   "practice": true
+  },
+  {
+   "id": "hajj-8",
+   "title": "Step 8 · Beginning Sa'i at Safa",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Umrah step by step",
+   "reference": "Qur'an 2:158; Sahih Muslim 1218",
+   "arabic": "إِنَّ ٱلصَّفَا وَٱلْمَرْوَةَ مِن شَعَآئِرِ ٱللَّهِ، أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ",
+   "transliteration": "Innas-Safa wal-Marwata min sha'a'irillah. Abda'u bima bada'allahu bih.",
+   "english": "Indeed, Safa and Marwah are among the symbols of Allah. I begin with what Allah began with.",
+   "hinglish": "Beshak Safa aur Marwa Allah ki nishaaniyon mein se hain. Main wahi se shuru karta hoon jahan se Allah ne shuru kiya.",
+   "story": {
+    "en": "Sa'i is seven trips between Safa and Marwah: Safa to Marwah is one, Marwah back to Safa is two, ending at Marwah. Recite this only when approaching Safa the first time (Muslim 1218). Wudu is recommended but not required.",
+    "hi": "Sa'i Safa aur Marwa ke beech saat phere hain: Safa se Marwa ek, Marwa se Safa do, aakhir Marwa par. Yeh sirf pehli baar Safa ke qareeb pahunchte waqt padhiye (Muslim 1218). Wudu behtar hai, zaroori nahi."
+   },
+   "words": [
+    {
+     "ar": "شَعَائِرِ",
+     "tl": "sha'a'ir",
+     "root": "ش ع ر",
+     "en": "symbols, rites",
+     "hi": "nishaaniyan",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "أَبْدَأُ",
+     "tl": "abda'u",
+     "root": "ب د ء",
+     "en": "I begin",
+     "hi": "shuru karta hoon",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-9",
+   "title": "Step 9 · On Safa and Marwah",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Umrah step by step",
+   "reference": "Sahih Muslim 1218",
+   "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
+   "transliteration": "Allahu akbar, Allahu akbar, Allahu akbar. La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir. La ilaha illallahu wahdah, anjaza wa'dah, wa nasara 'abdah, wa hazamal-ahzaba wahdah.",
+   "english": "Allah is the Greatest (three times). There is no god but Allah, alone, without partner; His is the dominion and His is the praise, and He has power over all things. There is no god but Allah alone; He fulfilled His promise, helped His servant and defeated the confederates alone.",
+   "hinglish": "Allah sabse bada hai (teen baar). Allah ke siwa koi ma'bood nahi, woh akela hai, uska koi shareek nahi; usi ki baadshahat aur usi ki taareef, aur woh har cheez par qaadir hai. Allah ke siwa koi ma'bood nahi, usne apna waada poora kiya, apne bande ki madad ki aur akele lashkaron ko shikast di.",
+   "story": {
+    "en": "On Safa, face the Kaaba, raise your hands and say this three times, making your own dua between each time. Do the same on Marwah. The Prophet ﷺ did this on every trip (Muslim 1218).",
+    "hi": "Safa par Kaaba ki taraf rukh karke haath uthaiye aur yeh teen baar padhiye, har baar ke beech apni dua kijiye. Marwa par bhi aisa hi. Nabi ﷺ har phere mein aisa karte the (Muslim 1218)."
+   },
+   "words": [
+    {
+     "ar": "أَنْجَزَ",
+     "tl": "anjaza",
+     "root": "ن ج ز",
+     "en": "He fulfilled",
+     "hi": "poora kiya",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "وَعْدَهُ",
+     "tl": "wa'dahu",
+     "root": "و ع د",
+     "en": "His promise",
+     "hi": "apna waada",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "الْأَحْزَابَ",
+     "tl": "al-ahzab",
+     "root": "ح ز ب",
+     "en": "the confederates",
+     "hi": "lashkar",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-10",
+   "title": "Step 10 · Between the green lights",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Umrah step by step",
+   "reference": "Narrated from Ibn Mas'ud and Ibn Umar (RA), Musannaf Ibn Abi Shaybah",
+   "arabic": "رَبِّ اغْفِرْ وَارْحَمْ، إِنَّكَ أَنْتَ الْأَعَزُّ الْأَكْرَمُ",
+   "transliteration": "Rabbighfir warham, innaka antal-a'azzul-akram.",
+   "english": "My Lord, forgive and have mercy; You are the Most Mighty, the Most Generous.",
+   "hinglish": "Mere Rab, maaf kar de aur raham farma, beshak Tu sabse izzat waala, sabse karam waala hai.",
+   "story": {
+    "en": "Men walk briskly between the green lights, remembering Hajar (AS) running in search of water for Isma'il (AS); women walk normally. This dua is reported from Companions, not from the Prophet ﷺ himself, so you may also make any dua you like.",
+    "hi": "Mard hare nishaanon ke beech tez chalein, Hajar (AS) ko yaad karte hue jo Ismail (AS) ke liye paani dhoondhne daudi thin; auratein aam chaal chalein. Yeh dua Sahaba se manqool hai, khud Nabi ﷺ se nahi, isliye koi bhi dua kar sakte hain."
+   },
+   "words": [
+    {
+     "ar": "اغْفِرْ",
+     "tl": "ighfir",
+     "root": "غ ف ر",
+     "en": "forgive",
+     "hi": "maaf kar",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "الْأَكْرَمُ",
+     "tl": "al-akram",
+     "root": "ك ر م",
+     "en": "the Most Generous",
+     "hi": "sabse karam waala",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-11",
+   "title": "Step 11 · Shaving or trimming the hair",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Umrah step by step",
+   "reference": "Sahih al-Bukhari 1728",
+   "arabic": "اللَّهُمَّ اغْفِرْ لِلْمُحَلِّقِينَ",
+   "transliteration": "Allahummaghfir lil-muhalliqin.",
+   "english": "O Allah, forgive those who shave their heads.",
+   "hinglish": "Aye Allah, sar mundwaane waalon ko maaf farma.",
+   "story": {
+    "en": "After Sa'i, men shave the head or trim it evenly; shaving is better, as the Prophet ﷺ prayed three times for those who shave (Bukhari 1728). Women cut about a fingertip's length from the end of their hair. With this your Umrah is complete and the restrictions of ihram end. Alhamdulillah!",
+    "hi": "Sa'i ke baad mard sar mundwaayein ya barabar chhote karwaayein; mundwaana behtar hai, Nabi ﷺ ne mundwaane waalon ke liye teen baar dua ki (Bukhari 1728). Auratein baalon ke sire se ungli ke por jitna kaatein. Isi ke saath Umrah mukammal aur ihram ki paabandiyan khatam. Alhamdulillah!"
+   },
+   "words": [
+    {
+     "ar": "الْمُحَلِّقِينَ",
+     "tl": "al-muhalliqin",
+     "root": "ح ل ق",
+     "en": "those who shave",
+     "hi": "sar mundwaane waale",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-12",
+   "title": "8 Dhul Hijjah · Ihram for Hajj, go to Mina",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Hajj day by day",
+   "reference": "Sahih Muslim 1232; Sahih Muslim 1218",
+   "arabic": "لَبَّيْكَ اللَّهُمَّ حَجًّا",
+   "transliteration": "Labbayk Allahumma hajjan.",
+   "english": "Here I am, O Allah, for Hajj.",
+   "hinglish": "Haazir hoon, Aye Allah, Hajj ke liye.",
+   "story": {
+    "en": "On the 8th (Yawm at-Tarwiyah), enter ihram for Hajj from where you are staying, say this and then keep reciting the Talbiyah. Go to Mina and pray Dhuhr, Asr, Maghrib, Isha and the next Fajr there, shortening four-rak'ah prayers to two (Muslim 1218).",
+    "hi": "8 tareekh (Yaum-ut-Tarwiyah) ko jahan thehre hain wahi se Hajj ka ihram baandhiye, yeh kahiye aur phir Talbiyah padhte rahiye. Mina jaaiye aur wahan Zuhr, Asr, Maghrib, Isha aur agli Fajr padhiye, chaar rak'at waali namaz do padhiye (Muslim 1218)."
+   },
+   "words": [
+    {
+     "ar": "حَجًّا",
+     "tl": "hajj",
+     "root": "ح ج ج",
+     "en": "Hajj, setting out to a great place",
+     "hi": "Hajj",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-13",
+   "title": "9 Dhul Hijjah · The Day of Arafah",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Hajj day by day",
+   "reference": "Jami' at-Tirmidhi 3585",
+   "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+   "transliteration": "La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamd, wa huwa 'ala kulli shay'in qadir.",
+   "english": "There is no god but Allah, alone, without partner. His is the dominion and His is the praise, and He has power over all things.",
+   "hinglish": "Allah ke siwa koi ma'bood nahi, woh akela hai, uska koi shareek nahi. Usi ki baadshahat aur usi ki taareef, aur woh har cheez par qaadir hai.",
+   "story": {
+    "en": "\"Hajj is Arafah\" (Tirmidhi 889). After sunrise go to Arafah, pray Dhuhr and Asr together, then stand facing the qiblah with raised hands until sunset, making dua, dhikr and istighfar. The Prophet ﷺ said: the best dua is the dua of the Day of Arafah, and the best thing I and the prophets before me said is this (Tirmidhi 3585). Do not leave before sunset.",
+    "hi": "\"Hajj Arafah hai\" (Tirmidhi 889). Sooraj nikalne ke baad Arafat jaaiye, Zuhr aur Asr ek saath padhiye, phir Maghrib tak qibla rukh haath utha kar dua, zikr aur istighfar kijiye. Nabi ﷺ ne farmaya: sabse behtar dua Arafah ke din ki dua hai, aur sabse behtar jo maine aur mujh se pehle nabiyon ne kaha woh yeh hai (Tirmidhi 3585). Sooraj doobne se pehle mat nikliye."
+   },
+   "words": [
+    {
+     "ar": "قَدِيرٌ",
+     "tl": "qadir",
+     "root": "ق د ر",
+     "en": "all-powerful",
+     "hi": "qaadir",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-14",
+   "title": "Night of 10th · Muzdalifah",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Hajj day by day",
+   "reference": "Qur'an 2:198; Sahih Muslim 1218",
+   "arabic": "فَٱذْكُرُوا۟ ٱللَّهَ عِندَ ٱلْمَشْعَرِ ٱلْحَرَامِ",
+   "transliteration": "Fadhkurullaha 'indal-mash'aril-haram.",
+   "english": "Remember Allah at al-Mash'ar al-Haram.",
+   "hinglish": "Mash'ar-ul-Haram ke paas Allah ko yaad karo.",
+   "story": {
+    "en": "After sunset leave Arafah calmly for Muzdalifah. Pray Maghrib and Isha together, sleep, and pray Fajr early. Then face the qiblah and make dua, takbir and tahlil until it is very bright, as the Prophet ﷺ did (Muslim 1218). Collect small pebbles here or in Mina for the Jamarat. The weak and women may leave after midnight.",
+    "hi": "Maghrib ke baad sukoon se Muzdalifah jaaiye. Maghrib aur Isha ek saath padhiye, soiye, aur Fajr jaldi padhiye. Phir qibla rukh hokar khoob roshni hone tak dua, takbeer aur tahleel kijiye, jaise Nabi ﷺ ne kiya (Muslim 1218). Jamarat ke liye chhoti kankariyan yahan ya Mina mein chuniye. Kamzor aur auratein aadhi raat ke baad ja sakti hain."
+   },
+   "words": [
+    {
+     "ar": "فَاذْكُرُوا",
+     "tl": "fadhkuru",
+     "root": "ذ ك ر",
+     "en": "so remember",
+     "hi": "toh yaad karo",
+     "note": {
+      "en": "Dhikr comes from this root.",
+      "hi": "Zikr isi root se."
+     }
+    },
+    {
+     "ar": "الْحَرَامِ",
+     "tl": "al-haram",
+     "root": "ح ر م",
+     "en": "sacred",
+     "hi": "muqaddas",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-15",
+   "title": "10 Dhul Hijjah · Stoning Jamrat al-'Aqabah",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Hajj day by day",
+   "reference": "Sahih al-Bukhari 1751",
+   "arabic": "اللَّهُ أَكْبَرُ",
+   "transliteration": "Allahu akbar.",
+   "english": "Allah is the Greatest.",
+   "hinglish": "Allah sabse bada hai.",
+   "story": {
+    "en": "On Eid day, go to Mina and throw seven pebbles at the big Jamrah (al-'Aqabah) only, saying Allahu akbar with each one. Stop the Talbiyah when you begin. Then, in this order if you can: sacrifice (or have it done), shave or trim, and go to Makkah for Tawaf al-Ifadah and Sa'i (like Umrah steps 4–10). Changing the order is allowed when needed.",
+    "hi": "Eid ke din Mina jaaiye aur sirf badi Jamrah (al-Aqabah) ko saat kankariyan maariye, har ek ke saath Allahu akbar. Shuru karte hi Talbiyah band. Phir ho sake to is tarteeb se: qurbani (ya karwaaiye), baal mundwaana ya chhote karwaana, aur Makkah jaa kar Tawaf-e-Ifadah aur Sa'i (Umrah ke steps 4–10 ki tarah). Zaroorat ho to tarteeb badalna jaa'iz hai."
+   },
+   "words": [],
+   "practice": true
+  },
+  {
+   "id": "hajj-16",
+   "title": "10 Dhul Hijjah · The sacrifice (Qurbani)",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Hajj day by day",
+   "reference": "Sahih Muslim 1966; Sunan Abi Dawud 2795",
+   "arabic": "بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ، اللَّهُمَّ مِنْكَ وَلَكَ",
+   "transliteration": "Bismillahi wallahu akbar. Allahumma minka wa lak.",
+   "english": "In the name of Allah, and Allah is the Greatest. O Allah, it is from You and for You.",
+   "hinglish": "Allah ke naam se, aur Allah sabse bada hai. Aye Allah, yeh Tera hi diya hua hai aur Tere hi liye hai.",
+   "story": {
+    "en": "Said at the time of slaughter. If a bank or agent does the sacrifice for you, wait until it is confirmed before shaving your head (for those doing Tamattu' or Qiran).",
+    "hi": "Zibah ke waqt kaha jaata hai. Agar bank ya agent qurbani karta hai to sar mundwaane se pehle tasdeeq ka intezaar kijiye (Tamattu' ya Qiran waale)."
+   },
+   "words": [],
+   "practice": true
+  },
+  {
+   "id": "hajj-17",
+   "title": "11–13 Dhul Hijjah · Days of Tashreeq",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Hajj day by day",
+   "reference": "Qur'an 2:203; Sahih al-Bukhari 1751",
+   "arabic": "وَٱذْكُرُوا۟ ٱللَّهَ فِىٓ أَيَّامٍ مَّعْدُودَٰتٍ",
+   "transliteration": "Wadhkurullaha fi ayyamin ma'dudat.",
+   "english": "And remember Allah during the appointed days.",
+   "hinglish": "Aur ginti ke dinon mein Allah ko yaad karo.",
+   "story": {
+    "en": "Stay in Mina. Each day after Dhuhr, stone all three Jamarat in order (small, middle, big) with seven pebbles each, saying Allahu akbar. After the small and middle Jamrah, step aside, face the qiblah and make a long dua with raised hands, as the Prophet ﷺ did (Bukhari 1751). You may leave on the 12th before sunset or stay for the 13th.",
+    "hi": "Mina mein rahiye. Har din Zuhr ke baad teeno Jamarat ko tarteeb se (chhoti, beech waali, badi) saat saat kankariyan maariye, Allahu akbar kehte hue. Chhoti aur beech waali ke baad ek taraf hokar qibla rukh haath utha kar lambi dua kijiye, jaise Nabi ﷺ ne kiya (Bukhari 1751). 12 ko Maghrib se pehle nikal sakte hain ya 13 tak ruk sakte hain."
+   },
+   "words": [
+    {
+     "ar": "مَعْدُودَاتٍ",
+     "tl": "ma'dudat",
+     "root": "ع د د",
+     "en": "numbered, appointed",
+     "hi": "ginti ke",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-18",
+   "title": "Farewell Tawaf (Tawaf al-Wada')",
+   "categories": [
+    "hajj"
+   ],
+   "section": "Hajj day by day",
+   "reference": "Qur'an 2:127; Sahih al-Bukhari 1755",
+   "arabic": "رَبَّنَا تَقَبَّلْ مِنَّآ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
+   "transliteration": "Rabbana taqabbal minna innaka antas-Sami'ul-'Alim.",
+   "english": "Our Lord, accept this from us. You are the All-Hearing, the All-Knowing.",
+   "hinglish": "Aye hamare Rab, hum se qubool farma, beshak Tu sab sunne waala, sab jaanne waala hai.",
+   "story": {
+    "en": "The last thing before leaving Makkah is a farewell Tawaf of seven rounds (Bukhari 1755); women in menses are excused. Ibrahim and Isma'il (AS) made this dua while raising the Kaaba: end your Hajj asking Allah to accept it.",
+    "hi": "Makkah chhodne se pehle aakhri kaam saat chakkar ka Tawaf-e-Wida hai (Bukhari 1755); haiz waali auratein maaf hain. Ibrahim aur Ismail (AS) ne Kaaba ki deewarein uthaate hue yeh dua ki: apne Hajj ko qubool karne ki dua ke saath khatam kijiye."
+   },
+   "words": [
+    {
+     "ar": "تَقَبَّلْ",
+     "tl": "taqabbal",
+     "root": "ق ب ل",
+     "en": "accept",
+     "hi": "qubool farma",
+     "note": {
+      "en": "Qiblah shares this root.",
+      "hi": "Qibla bhi isi root se."
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-19",
+   "title": "Dua for the journey",
+   "categories": [
+    "hajj"
+   ],
+   "section": "The journey",
+   "reference": "Sahih Muslim 1342",
+   "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَٰذَا الْبِرَّ وَالتَّقْوَىٰ، وَمِنَ الْعَمَلِ مَا تَرْضَىٰ، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَٰذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الْأَهْلِ",
+   "transliteration": "Allahu akbar (x3). Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila rabbina lamunqalibun. Allahumma inna nas'aluka fi safarina hadhal-birra wat-taqwa, wa minal-'amali ma tarda. Allahumma hawwin 'alayna safarana hadha watwi 'anna bu'dah. Allahumma antas-sahibu fis-safari wal-khalifatu fil-ahl.",
+   "english": "Allah is the Greatest (three times). Glory be to Him who made this subservient to us, and we could not have done it ourselves; and to our Lord we will surely return. O Allah, we ask You on this journey for righteousness and piety, and deeds that please You. O Allah, make this journey easy for us and fold up its distance. O Allah, You are the Companion on the journey and the One who looks after the family.",
+   "hinglish": "Allah sabse bada hai (teen baar). Paak hai woh jisne ise hamare bas mein kiya, hum ise qaabu nahi kar sakte the, aur hum apne Rab ki taraf lautne waale hain. Aye Allah, is safar mein hum Tujh se neki, taqwa aur Teri pasand ke amal maangte hain. Aye Allah, yeh safar aasaan kar de aur iski doori sameit de. Aye Allah, Tu safar ka saathi aur ghar waalon ka nigehbaan hai.",
+   "story": {
+    "en": "Say it when you sit in the car, train or plane at the start of your journey for Hajj or Umrah.",
+    "hi": "Hajj ya Umrah ke safar ki shuruaat mein gaadi, train ya jahaz mein baithte waqt padhiye."
+   },
+   "words": [
+    {
+     "ar": "سَخَّرَ",
+     "tl": "sakhkhara",
+     "root": "س خ ر",
+     "en": "made subservient",
+     "hi": "bas mein kiya",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "سَفَرِنَا",
+     "tl": "safarina",
+     "root": "س ف ر",
+     "en": "our journey",
+     "hi": "hamara safar",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "هَوِّنْ",
+     "tl": "hawwin",
+     "root": "ه و ن",
+     "en": "make easy",
+     "hi": "aasaan kar",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
+  },
+  {
+   "id": "hajj-20",
+   "title": "Returning home",
+   "categories": [
+    "hajj"
+   ],
+   "section": "The journey",
+   "reference": "Sahih Muslim 1342",
+   "arabic": "آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ",
+   "transliteration": "Ayibuna, ta'ibuna, 'abiduna, li-rabbina hamidun.",
+   "english": "We return, repenting, worshipping and praising our Lord.",
+   "hinglish": "Hum laut rahe hain, tauba karte hue, ibaadat karte hue, apne Rab ki taareef karte hue.",
+   "story": {
+    "en": "Said on the way back from the journey, as the Prophet ﷺ did when returning from Hajj and travels (Muslim 1342). The person who returns from an accepted Hajj returns free of sin like the day he was born (Bukhari 1521).",
+    "hi": "Safar se waapsi par padhiye, jaise Nabi ﷺ Hajj aur safar se lautte waqt padhte the (Muslim 1342). Maqbool Hajj se lautne waala aise gunaahon se paak lautta hai jaise aaj paida hua ho (Bukhari 1521)."
+   },
+   "words": [
+    {
+     "ar": "تَائِبُونَ",
+     "tl": "ta'ibun",
+     "root": "ت و ب",
+     "en": "repenting",
+     "hi": "tauba karte hue",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    },
+    {
+     "ar": "حَامِدُونَ",
+     "tl": "hamidun",
+     "root": "ح م د",
+     "en": "praising",
+     "hi": "taareef karte hue",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "practice": true
   }
  ],
  "names": {

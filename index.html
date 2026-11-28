@@ -291,10 +291,10 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
 .ncard .nref{font-size:10.5px;color:var(--faint);font-weight:700;margin-top:4px;letter-spacing:.02em}
 .namesban svg:first-child{color:var(--accent)!important}
 
-.sltiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.sltile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 6px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.sltiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sltile{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
 .sltile svg{width:26px;height:26px;color:var(--teal);margin-bottom:4px}
-.sltile b{font-size:15px}.sltile small{font-size:12px;color:var(--muted);font-weight:600}
+.sltile b{font-size:13.5px;white-space:nowrap}.sltile small{display:none}
 .prhero .prbig{font-size:34px;font-weight:800;margin:4px 0 2px;color:#fff;position:relative;z-index:1}
 .prhero .prbig span{opacity:.85;font-weight:700;font-size:26px;margin-left:6px}
 .prhero .ref{position:relative;z-index:1}
@@ -750,7 +750,7 @@ practice(){const L=V.learned();if(!L.length)return V.words();if(!view.order||vie
  <div class="row between"><h1 class="sec">Flashcards</h1><span class="muted" style="font-weight:700">${view.q%L.length+1} / ${L.length}</span></div>
  <button class="flash" data-act="flip" aria-label="Show meaning"><div class="war" lang="ar" style="font-family:${AR_FONTS[S.arFont]};font-size:56px">${w.ar}</div>
  ${view.flip?`<div class="wtl" style="font-size:20px">${esc(w.tl)}</div><div class="wen" style="font-size:18px">${esc(langs.map(l=>w[l]).join(" · "))}</div>${w.root?`<div class="wroot">Root <span lang="ar" dir="rtl">${w.root}</span></div>`:""}`:`<div class="muted" style="font-weight:600">Tap to see the meaning</div>`}</button>
- <button class="primary" data-act="nextcard">Next word</button></div>`},
+ <div class="row" style="gap:10px"><button class="ghost" data-act="prevcard" style="flex:1;width:auto">‹ Previous</button><button class="primary" data-act="nextcard" style="flex:1;width:auto">Next ›</button></div></div>`},
 reader(){if(view.i<0)return V.opening();const ids=view.ids,i=view.i,d=DUA[ids[i]],c=CAT[view.cat],done=doneList(view.cat).includes(d.id),
  all=ids.length,dc=doneList(view.cat).filter(x=>ids.includes(x)).length,p=Math.round(dc/all*100),sv=S.saved.includes(d.id),fs=S.fontSize;
  return `<div class="stack" style="gap:20px;padding-bottom:40px">
@@ -887,6 +887,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   case "readset":return SHEETS.reading();
   case "flip":view.flip=!view.flip;return render();
   case "nextcard":view.q=(view.q||0)+1;view.flip=false;return render();
+  case "prevcard":{const n=(view.order||[]).length||1;view.q=((view.q||0)-1+n)%n;view.flip=false;return render();}
   case "begin":view.i=0;render();return window.scrollTo(0,0);
   case "done":{const id=view.ids[view.i],was=doneList(view.cat).includes(id);setDone(view.cat,id,!was);
    if(!was){const ws=WORDS[id]||[];S.learned=S.learned||[];let n=0;ws.forEach((w,k)=>{const key=id+":"+k;if(!S.learned.includes(key)){S.learned.push(key);n++}});save();if(n&&S.showWords)toast(`+${n} Arabic word${n>1?"s":""} learned`)}
@@ -946,7 +947,7 @@ V.home = function () {
   ${w ? `${starter ? `<p class="muted" style="margin:0 0 10px;font-size:13.5px">Starter deck. Words from duas you read will be added to your own deck.</p>` : ""}
    <button class="flash" data-dash="flip" aria-label="Show meaning" style="min-height:240px"><div class="war" lang="ar" style="font-family:${AR_FONTS[S.arFont]};font-size:52px">${w.ar}</div>
    ${view.dflip ? `<div class="wtl" style="font-size:20px">${esc(w.tl)}</div><div class="wen" style="font-size:18px">${esc(langs.map(l => w[l]).join(" · "))}</div>${w.root ? `<div class="wroot">Root <span lang="ar" dir="rtl">${w.root}</span></div>` : ""}` : `<div class="muted" style="font-weight:600">Tap to see the meaning</div>`}</button>
-   <div class="row" style="gap:10px;margin-top:12px"><span class="muted" style="font-weight:700;flex:1">${view.dq % deck.length + 1} / ${deck.length}</span><button class="primary" data-dash="next" style="flex:2">Next word</button></div>` : `<div class="empty card">No words yet.</div>`}</div>
+   <div class="row" style="gap:10px;margin-top:12px"><button class="ghost" data-dash="prev" style="flex:1;width:auto" aria-label="Previous word">‹ Previous</button><span class="muted" style="font-weight:700;flex:none;min-width:60px;text-align:center">${view.dq % deck.length + 1} / ${deck.length}</span><button class="primary" data-dash="next" style="flex:1;width:auto">Next ›</button></div>` : `<div class="empty card">No words yet.</div>`}</div>
   </div>`;
 };
 
@@ -1042,6 +1043,7 @@ document.addEventListener("click", e => {
     if (d.dash === "describe") { tab("home"); const el = document.getElementById("need"); if (el) { el.scrollIntoView({ block: "center" }); el.focus(); } return; }
     if (d.dash === "flip") { view.dflip = !view.dflip; return render(); }
     if (d.dash === "next") { view.dq = (view.dq || 0) + 1; view.dflip = false; return render(); }
+    if (d.dash === "prev") { const n = (view.dorder || []).length || 1; view.dq = ((view.dq || 0) - 1 + n) % n; view.dflip = false; return render(); }
     if (d.dash === "continue" && S.lastRead && CAT[S.lastRead.cat]) { const ids = duasFor(S.lastRead.cat); return openReader(S.lastRead.cat, ids, Math.min(S.lastRead.i || 0, ids.length - 1)); }
     return; }
   if (b.dataset.reqdua) { e.stopPropagation(); const msg = (view.need || "").trim();
@@ -1254,20 +1256,20 @@ salah() {
    <button class="sltile" data-sl="names">${ic("gem")}<b>99 Names</b><small>Allah & Muhammad ﷺ</small></button></div>`;
   const qc = S.qLast && QS[S.qLast.s - 1] ? `<button class="card item" data-sl-surah="${S.qLast.s}" data-ayah="${S.qLast.a || 1}">${ic("bookmark")}<div class="t">Continue the Qur'an<small>${esc(QS[S.qLast.s - 1][1])} · Ayah ${S.qLast.a || 1}</small></div>${ic("chevron-right", "class='chev'")}</button>` : "";
   const head = `<div><h1 class="big">Salah</h1><p class="muted" style="font-size:16px;margin:6px 0 0">${esc(hijri())}</p></div>`;
-  if (!S.loc) return `<div class="stack" style="gap:22px">${head}
+  if (!S.loc) return `<div class="stack" style="gap:22px">${head}${tiles}
    <div class="card" style="padding:24px 20px;text-align:center">${ic("map-pin", "style='width:34px;height:34px;color:var(--teal)'")}
    <h2 style="font-size:20px;margin:12px 0 8px">Prayer times for where you are</h2>
    <p class="muted" style="margin:0 0 18px;line-height:1.55;font-size:14.5px">Munajat uses your phone's location to work out prayer times, the Qibla and nearby masjids. It's saved only on this phone.</p>
-   <button class="primary" data-sl="locate">${view.locating ? "Finding you…" : "Use my location"}</button></div>${tiles}${qc}</div>`;
+   <button class="primary" data-sl="locate">${view.locating ? "Finding you…" : "Use my location"}</button></div>${qc}</div>`;
   const now = new Date(), t = prTimes(now), n = prNext();
-  return `<div class="stack" style="gap:22px">${head}
+  return `<div class="stack" style="gap:22px">${head}${tiles}
    <button class="card item" data-sl="locate">${ic("map-pin")}<div class="t">${esc(S.loc.name || "Your location")}<small>${view.locating ? "Updating…" : "Tap to update your location"}</small></div>${ic("refresh-cw", "class='chev'")}</button>
    <section class="hero prhero" style="--hero:${(CARDS[S.card] || CARDS.oasis).g}"><div class="eyebrow">Next prayer${n.tomorrow ? " · tomorrow" : ""}</div>
    <div class="prbig">${prName(n.k)} <span>${fmtT(n.at)}</span></div><div class="ref" data-cd="1">${inTime(n.at)}</div></section>
    <div class="card">${PR_LIST.map(([k, nm, icn]) => { const on = !n.tomorrow && n.k === k, past = t[k] < now && !on;
      return `<div class="item prrow ${on ? "on" : ""} ${past ? "past" : ""}">${ic(icn)}<div class="t">${nm}</div><span class="v">${fmtT(t[k])}</span></div>`; }).join("")}</div>
    <button class="card item" data-sheet="prayset">${ic("settings-2")}<div class="t">Calculation method<small>${esc(PR_METHODS[S.prM] || S.prM)} · Asr ${S.prH === "hanafi" ? "Hanafi" : "Shafi'i"}</small></div>${ic("chevron-right", "class='chev'")}</button>
-   ${tiles}${qc}
+   ${qc}
    <p class="muted" style="font-size:12.5px;line-height:1.5;margin:0">Times are calculated on your phone and can differ by a few minutes from your local masjid. Follow your masjid's timetable for jama'ah.</p></div>`;
 },
 qibla() {
@@ -1317,10 +1319,10 @@ quran() {
 surah() {
   const n = view.s, c = QS[n - 1], tr = S.qTr || (S.lang === "hi" ? "hi" : "en");
   const need = !QURAN.ar || (tr !== "off" && !QURAN.tr[tr]);
-  if (need) { qLoad(tr).then(render).catch(() => { view.qerr = true; render(); }); }
+  if (need && !view.qerr && !view.qloading) { view.qloading = true; qLoad(tr).then(() => { view.qloading = false; render(); }).catch(() => { view.qloading = false; view.qerr = true; render(); }); }
   const top = `${backBtn()}<div class="row between"><div><div class="eyebrow">Surah ${n} · ${c[3] === "k" ? "Makki" : "Madani"} · ${c[4]} ayahs</div><h1 class="sec">${esc(c[1])}</h1><div class="muted" style="font-weight:600">${esc(c[2])}</div></div><div class="sar" style="font-size:34px">${c[0]}</div></div>
    <div class="segs qtr">${[["en", "English"], ["hi", "हिन्दी"], ["ur", "اردو"], ["off", "Arabic only"]].map(([k, l]) => `<button class="pill ${tr === k ? "on" : ""}" data-qtr="${k}">${l}</button>`).join("")}</div>`;
-  if (need) return `<div class="stack" style="gap:18px">${top}<div class="empty card">${view.qerr ? "Couldn't load the Qur'an. Connect to the internet once; after that it works offline." : "Loading the Qur'an…"}</div></div>`;
+  if (need) return `<div class="stack" style="gap:18px">${top}<div class="empty card">${view.qerr ? `Couldn't load the Qur'an. Check your internet and try again. Once a surah has opened, it works offline.<div style="margin-top:14px"><button class="ghost" data-qretry="1">Try again</button></div>` : "Loading the Qur'an…"}</div></div>`;
   const A = QURAN.ar.s[n - 1], T = tr === "off" ? null : QURAN.tr[tr], BIS = QURAN.ar.s[0][0];
   const arF = S.arFont === "Amiri" || !AR_FONTS[S.arFont] ? "'Amiri Quran','Amiri',serif" : AR_FONTS[S.arFont], trF = TX_FONTS[S.trFont] || TX_FONTS.Manrope, fs = S.fontSize || 1;
   const showBis = n !== 1 && n !== 9;
@@ -1401,12 +1403,13 @@ document.addEventListener("click", e => {
     if (d.sl === "masjids") { go("masjids", {ms:null}); return loadMasjids(); }
   }
   if (d.slSurah) { stop(); const s = +d.slSurah, a = +(d.ayah || 0);
-    if (view.name === "surah") { view.s = s; view.a = a; } else go("surah", {s, a});
+    if (view.name === "surah") { view.s = s; view.a = a; view.qerr = false; } else go("surah", {s, a});
     if (!S.qLast || S.qLast.s !== s) { S.qLast = {s, a:a || 1}; save(); }
     render(); setTimeout(() => { const el = a > 1 && document.getElementById("a" + a); el ? el.scrollIntoView({block:"start"}) : window.scrollTo(0, 0); }, a > 1 ? 120 : 0); return; }
   if (d.qmark) { stop(); S.qLast = {s:view.s, a:+d.qmark}; save(); document.querySelectorAll(".qmark.on").forEach(x => x.classList.remove("on")); b.classList.add("on"); return toast(`Bookmarked ${QS[view.s - 1][1]} ${view.s}:${d.qmark}`); }
   if (d.nt) { stop(); view.nt = d.nt; view.nq = ""; render(); return window.scrollTo(0, 0); }
-  if (d.qtr) { stop(); S.qTr = d.qtr; save(); return render(); }
+  if (d.qretry) { stop(); view.qerr = false; return render(); }
+  if (d.qtr) { stop(); view.qerr = false; S.qTr = d.qtr; save(); return render(); }
   if (d.msr) { stop(); S.msR = +d.msr; save(); return loadMasjids(); }
 }, true);
 function salahAfter() {

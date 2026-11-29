@@ -459,6 +459,11 @@ a.ghost{text-decoration:none;color:var(--fg)}
 .lbrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.lbrow:last-child{border:0}.lbrow .t{flex:1;font-weight:700}.lbrow small{display:flex;align-items:center;gap:3px;color:var(--muted);font-weight:600;font-size:12px}.lbrow small svg{width:12px;height:12px;color:#e0613d}
 .lbn{width:28px;height:28px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}.lbrow.me .lbn{background:var(--teal);color:#fff}.lbrow b{font-size:16px}
 article p.en,article p.urtr{white-space:pre-line}
+.wprev{display:flex;justify-content:center}.wprev canvas{width:min(78vw,330px);height:auto;aspect-ratio:9/16;border-radius:18px;box-shadow:0 18px 40px #0003;transition:opacity .25s;background:var(--surface2)}
+.wsty{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.wsty button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--fg);background:none;border:0;padding:0}
+.wsty span{width:100%;aspect-ratio:1/1;border-radius:12px;border:2px solid transparent;box-shadow:0 4px 12px #0002}.wsty button.on span{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 35%,transparent)}
+.wallbtn{display:inline-flex;align-items:center;gap:8px;margin:12px auto 0;padding:10px 18px;border-radius:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:700;font-size:14px}.wallbtn svg{width:17px;height:17px;color:var(--accent)}
+.duaonly{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:6px 8px 6px 14px;font-weight:700;font-size:14px;color:var(--fg)}.duaonly .switch{pointer-events:none}.duaonly.on{border-color:var(--teal)}
 </style>
 
 </head>
@@ -750,7 +755,7 @@ async function refreshContent(){
 const DEF = {name:"",appearance:"system",showIntentions:true,reminders:false,perDay:3,morning:"08:00",night:"20:00",
   translation:true,translit:true,showBg:true,showOpening:true,showWords:true,learned:[],checks:{},lang:"en",card:"oasis",duaFont:"Manrope",fontSize:1,arFont:"Amiri",trFont:"Manrope",tlFont:"Nunito",
   goals:[],saved:[],progress:{},read:{},lastRead:null};
-let S = load(); if(S.lang==="both")S.lang="en"; S.qMarks=S.qMarks||[]; S.checks=S.checks||{}; S.learned=S.learned||[];
+let S = load(); if(S.lang==="both")S.lang="en"; S.qMarks=S.qMarks||[]; if(S.duaOnly===undefined)S.duaOnly=S.showOpening===false; S.checks=S.checks||{}; S.learned=S.learned||[];
 function load(){try{const r=JSON.parse(localStorage.getItem("tawakkul")||"null");return Object.assign(structuredClone(DEF),r||{})}catch(e){return structuredClone(DEF)}}
 function save(){try{localStorage.setItem("tawakkul",JSON.stringify(S))}catch(e){}}
 const today = ()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
@@ -854,7 +859,7 @@ ayahRef(it,k){const m=/quran\.com\/(\d+)\/(\d+)(?:-(\d+))?/.exec(it.url||"");if(
    rows.push(`<p class="ayar" lang="ar" style="font-family:'Amiri Quran','Amiri',serif;font-size:${Math.round(26*(S.fontSize||1))}px">${ar} <span class="aend">﴿${v.toLocaleString("ar-EG")}﴾</span></p><p class="aytr" dir="${T.dir}" style="${T.dir==="rtl"?"font-family:'Noto Naskh Arabic',serif;font-size:17px":""}">${esc(t)}</p>`)}
    box=`<div class="ayx">${rows.join("")}<button class="pill" data-sl-surah="${s}" data-ayah="${a}">${ic("book-open")} Open Surah ${esc((QS[s-1]||[])[1]||"")}</button></div>`}}
  return `<button class="src ayxbtn" data-ayx="${k}">${esc(it.ref)} · ${open?"Hide":"Read ayah"}${ic(open?"chevron-up":"chevron-down")}</button>${box}`},
-hasOpen(cid){const c=CAT[cid];return !!(S.showOpening&&c&&(c.names||[]).length&&SALAWAT[c.sal])},
+hasOpen(cid){const c=CAT[cid];return !!(!S.duaOnly&&c&&(c.names||[]).length&&SALAWAT[c.sal])},
 opening(){const ids=view.ids,c=CAT[view.cat],all=ids.length,dc=doneList(view.cat).filter(x=>ids.includes(x)).length,p=Math.round(dc/all*100),fs=S.fontSize,
  L=S.lang,langs=[L==="en"?"en":"hi"],mean=o=>langs.map(l=>o[l]).join(" · "),sal=SALAWAT[c.sal],AR=AR_FONTS[S.arFont];
  return `<div class="stack" style="gap:20px;padding-bottom:40px">
@@ -935,7 +940,6 @@ account(){const sw=(k)=>`<button class="switch ${S[k]?"on":""}" data-switch="${k
    <label class="item"><div class="t muted">Night · reminders before</div><input id="night" type="time" value="${S.night}"></label>
    <p class="note">${S.reminders?`${S.perDay} reminder${S.perDay>1?"s":""} between ${t12(S.morning)} and ${t12(S.night)}. ${LN?"Notifications are scheduled on this phone.":"Install the app to receive notifications."}`:""}</p>
   </div>
-  <div class="item">${ic("sparkles")}<div class="t">Begin with Allah's Names &amp; Darood<small>Before each topic, call on Allah by His names and send salawat, then ask.</small></div>${sw("showOpening")}</div>
   <div class="item">${ic("languages")}<div class="t">Show Arabic Word Breakdown<small>Key words under each dua, with meaning and root.</small></div>${sw("showWords")}</div>
   <div class="item">${ic("book-heart")}<div class="t">Show Story Behind Each Dua<small>Where the dua comes from and who first said it.</small></div>${sw("showBg")}</div>
   <div class="item">${ic("align-left")}<div class="t">Show Translation</div>${sw("translation")}</div>
@@ -1125,7 +1129,7 @@ V.browseBody = function () { const q = (view.q || "").trim().toLowerCase();
 
 V.category = function () {
   const c = CAT[view.cat], ids = duasFor(c.id), g = GUIDE[c.id] || { q: [], h: [] }, langs = LNG(), AR = AR_FONTS[S.arFont], fs = S.fontSize, p = catPct(c.id);
-  const tabs = [["names", "Allah's Names", "sparkles", "#c9952e"], ["darood", "Darood", "flower-2", "#1f9d7a"], ["duas", "Duas", "hand-heart", "#6366f1"], ["motivation", "Motivation", "book-open-check", "#e0613d"]].filter(t => S.showOpening || (t[0] !== "names" && t[0] !== "darood"));
+  const tabs = [["names", "Allah's Names", "sparkles", "#c9952e"], ["darood", "Darood", "flower-2", "#1f9d7a"], ["duas", "Duas", "hand-heart", "#6366f1"], ["motivation", "Motivation", "book-open-check", "#e0613d"]].filter(t => !S.duaOnly || t[0] === "duas");
   const sec = tabs.some(t => t[0] === view.sec) ? view.sec : tabs[0][0];
   const si = Math.max(0, tabs.findIndex(t => t[0] === sec));
   const nextBtn = k => k < tabs.length - 1 ? `<button class="primary stepnext" data-sec="${tabs[k + 1][0]}">Next: ${tabs[k + 1][1]} ${ic("arrow-right")}</button>` : "";
@@ -1154,14 +1158,14 @@ V.category = function () {
     <div class="row" style="gap:10px"><button class="primary" data-read-ids="${c.id}|${sids.join(",")}">Start reading</button></div>
     ${show.map((s, k) => `<div class="stack list">${s.items.filter(id => DUA[id]).map(id => { const d = DUA[id], j = sids.indexOf(id), r = readSet()[id];
       return `<button class="goal" data-read-ids="${c.id}|${sids.join(",")}" data-start="${j}"><div class="info"><h3 style="font-size:16.5px;display:flex;gap:8px;align-items:flex-start"><span style="flex:1">${esc(d.t)}</span>${r ? `<span class="readtick">${ic("check")}</span>` : ""}</h3>
-      <div class="muted" style="font-size:14px;line-height:1.5">${esc(d.practice ? (d.tl || d.note || "") : (d.en || d.tl)).slice(0, 120)}${(d.practice ? (d.tl || d.note || "") : (d.en || d.tl)).length > 120 ? "…" : ""}</div>
+      <div class="muted" style="font-size:14px;line-height:1.5">${esc(d.practice ? (d.tl || d.note || "") : ((S.lang === "hi" && HI[d.id]) || (S.lang === "ur" && d.ur) || d.en || d.tl)).slice(0, 120)}${(d.practice ? (d.tl || d.note || "") : ((S.lang === "hi" && HI[d.id]) || (S.lang === "ur" && d.ur) || d.en || d.tl)).length > 120 ? "…" : ""}</div>
       <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${d.practice ? `<span class="tag2">Practice</span>` : ""}${d.count ? `<span class="tag2">${esc(d.count)}</span>` : ""}<span class="src" style="margin:0">${esc(d.ref)}</span></div></div></button>`; }).join("")}</div>`).join("")}${nextBtn(si)}`; } }
   else { body = `<p class="muted" style="margin:0;line-height:1.55">Ayahs and hadith to keep you going. Tick the ones you're acting on.</p>
     <h2 class="sec" style="font-size:17px;margin:4px 0 -6px">From the Qur'an</h2>${V.checklist(c.id, "q")}
     <h2 class="sec" style="font-size:17px;margin:10px 0 -6px">From the Sunnah</h2>${V.checklist(c.id, "h")}`; }
-  return `<div class="stack" style="gap:20px"><div class="row between"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button></div>
+  return `<div class="stack" style="gap:20px"><div class="row between"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button><button class="duaonly ${S.duaOnly ? "on" : ""}" data-duaonly="1" aria-pressed="${!!S.duaOnly}"><span>Dua only</span><i class="switch ${S.duaOnly ? "on" : ""}"></i></button></div>
   <div class="row">${clay(c)}<div style="flex:1"><div class="eyebrow">${ids.length} duas · ${p}% read</div><h1 class="sec">${esc(c.name)}</h1></div></div>
-  <div class="flow">${tabs.map(([k, l, i, col], j) => `${j ? `<span class="farr">${ic("chevron-right")}</span>` : ""}<button class="fstep ${j < si ? "fdone" : j === si ? "fon" : "foff"}" data-sec="${k}" style="--c:${col}" aria-label="Step ${j + 1}: ${l}"><span class="fcir">${ic(i)}<span class="fn">${j < si ? "✓" : j + 1}</span></span><b>${l}</b></button>`).join("")}</div>
+  ${tabs.length > 1 ? `<div class="flow">${tabs.map(([k, l, i, col], j) => `${j ? `<span class="farr">${ic("chevron-right")}</span>` : ""}<button class="fstep ${j < si ? "fdone" : j === si ? "fon" : "foff"}" data-sec="${k}" style="--c:${col}" aria-label="Step ${j + 1}: ${l}"><span class="fcir">${ic(i)}<span class="fn">${j < si ? "✓" : j + 1}</span></span><b>${l}</b></button>`).join("")}</div>` : ""}
   ${body}</div>`;
 };
 
@@ -1186,6 +1190,7 @@ V.reader = function () {
   : `<div class="practice"><div class="label">${ic("hand-heart")}What to do</div>${S.lang === "ur" && d.ur ? `<p lang="ur" dir="rtl" class="urtr" style="font-size:${Math.round(19 * fs)}px">${esc(d.ur)}</p>` : `<p style="font-size:${Math.round(18 * fs)}px">${esc(S.lang !== "en" && HI[d.id] ? HI[d.id] : (d.tl || d.t))}</p>`}${d.en ? `<p class="muted">${esc(d.en)}</p>` : ""}</div>`}
   ${d.count || d.virtue ? `<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px">${d.count ? `<span class="tag2">${ic("repeat")}${esc(d.count)}</span>` : ""}</div>${d.virtue ? `<div class="virtue">${ic("award")}<span>${esc(d.virtue)}</span></div>` : ""}` : ""}
   <div class="src">${esc(d.ref)}</div>
+  ${d.ar ? `<div style="text-align:center"><button class="wallbtn" data-wall="${d.id}">${ic("image")} Make wallpaper</button></div>` : ""}
   ${d.note ? `<p class="dnote">${esc(d.note)}</p>` : ""}
   ${S.showWords && (WORDS[d.id] || []).length ? `<div class="words"><div class="label">${ic("languages")}Key words</div>${WORDS[d.id].map(w => V.wordRow(w)).join("")}</div>` : ""}</article></div>
   <div class="readerbar"><div class="inner"><button class="round" data-step="-1" ${i === 0 ? "disabled" : ""} aria-label="Previous">${ic("arrow-left")}</button>
@@ -1257,7 +1262,6 @@ const SHEETS={
  arFont:()=>choose("Arabic Font","arFont",Object.keys(AR_FONTS),o=>`${o} <span style="font-family:${AR_FONTS[o]};font-size:22px;margin-left:8px">بِسْمِ اللَّهِ</span>`),
  fontSize:()=>sizeSheet(),
  reading:()=>sizeSheet(`<div class="item" style="padding:16px 0 0">${ic("align-left")}<div class="t">Show Translation</div><button class="switch ${S.translation?"on":""}" data-sw="translation" aria-label="Show translation"></button></div>
-  <div class="item" style="padding:16px 0 0;border:0">${ic("sparkles")}<div class="t">Begin with Allah's names &amp; darood</div><button class="switch ${S.showOpening?"on":""}" data-sw="showOpening" aria-label="Begin with Allah's names and darood"></button></div>
   <div class="item" style="padding:16px 0 0;border:0">${ic("languages")}<div class="t">Show word breakdown</div><button class="switch ${S.showWords?"on":""}" data-sw="showWords" aria-label="Show word breakdown"></button></div>
   <div class="item" style="padding:16px 0 0;border:0">${ic("book-heart")}<div class="t">Show story behind the dua</div><button class="switch ${S.showBg?"on":""}" data-sw="showBg" aria-label="Show story behind the dua"></button></div>
   <div class="label" style="margin-top:18px">Translation language</div><div class="row" style="gap:8px">${["en","hi","ur"].map(l=>`<button class="opt ${S.lang===l?"on":""}" data-lang="${l}" style="margin:0;justify-content:center;padding:12px 8px;font-size:14px">${LANGS[l]}</button>`).join("")}</div>
@@ -1855,6 +1859,7 @@ V.dwl=()=>{const l=DW[view.l],j=view.j||0,w=l.w[j],L=dwL(),key=l.id+":"+j,kn=dwK
   <button class="ghost dwknow ${kn?"on":""}" data-dwknow="${key}">${ic(kn?"check":"circle")} ${kn?"Learned":"I know this word"}</button>
  </div>
  <div class="row" style="gap:10px"><button class="ghost" data-dwstep="-1" style="flex:1;width:auto" ${j===0?"disabled":""}>‹ Previous</button>${last?(view.l<DW.length-1?`<button class="primary" data-dwl="${view.l+1}" style="flex:1;width:auto">Next lesson ›</button>`:`<button class="primary" data-dw="home" style="flex:1;width:auto">All lessons</button>`):`<button class="primary" data-dwstep="1" style="flex:1;width:auto">Next ›</button>`}</div></div>`};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-duaonly]");if(!b)return;e.stopPropagation();S.duaOnly=!S.duaOnly;S.showOpening=!S.duaOnly;view.sec=S.duaOnly?"duas":"names";save();render();toast(S.duaOnly?"Dua only: showing just the duas":"Full flow: Names, Darood, Duas, Motivation")},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-qunmark]");if(!b)return;e.stopPropagation();const M=S.qMarks||[];M.splice(+b.dataset.qunmark,1);save();render()},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ayx]");if(!b)return;e.stopPropagation();const k=b.dataset.ayx;if(b.dataset.retry){view.ayxErr=false}else view.ayx=view.ayx===k?null:k;render()},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dw],[data-dwl],[data-dwstep],[data-dwknow],[data-dwex]");if(!b)return;e.stopPropagation();const d=b.dataset;
@@ -2072,6 +2077,126 @@ document.addEventListener("click", e => {
   if (d.chgo) return go(d.chgo);
   if (d.chpub) { const c = ch(); c.pub = c.pub === false; save(); chPush(); toast(c.pub ? "Your first name is shown" : "Your name is hidden"); return render(); }
   if (d.lbre) { view.lb = undefined; return chLoad(); }
+}, true);
+
+</script>
+<script>
+/* ---------- Dua wallpapers: drawn on the phone (canvas), shared or downloaded. Nothing is uploaded. ---------- */
+const WALL_IG = "@ejaz_ahamed7";
+const WSTY = [
+ {id:"emerald", n:"Emerald Gold", sw:"linear-gradient(160deg,#1c5a48,#061a15)", fg:"#f6efdc", acc:"#e3b768", tl:"#cfe0d6", refBg:"#e3b768", refFg:"#0e3a2f", ig:"#e3b768"},
+ {id:"ivory", n:"Ivory Arch", sw:"linear-gradient(160deg,#fbf6ea,#f1e6cf)", fg:"#24423a", ar:"#123a2e", acc:"#b07d2b", rule:"#1f6b55", tl:"#5b6f66", refBg:"#1f6b55", refFg:"#fbf6ea", ig:"#1f6b55"},
+ {id:"night", n:"Night Sky", sw:"linear-gradient(180deg,#0b1030,#3a2468)", fg:"#ffffff", acc:"#f7d98b", tl:"#c9c6ff", refBg:null, refFg:"#f7d98b", ig:"#f7d98b"},
+ {id:"rose", n:"Rose Dawn", sw:"linear-gradient(160deg,#fde2d6,#e7b8d6)", fg:"#4a2333", ar:"#3d1428", acc:"#b0476d", tl:"#8a5a6c", refBg:"#4a2333", refFg:"#fde2d6", ig:"#b0476d"},
+ {id:"sand", n:"Desert Sand", sw:"linear-gradient(180deg,#f6e7c8,#d9b07a)", fg:"#3b2a17", ar:"#2e1f0f", acc:"#9a5f1c", tl:"#6e5434", refBg:"#3b2a17", refFg:"#f6e7c8", ig:"#4a3015", logoFg:"#2e1f0f"},
+ {id:"ocean", n:"Ocean Teal", sw:"linear-gradient(180deg,#126173,#052a33)", fg:"#f1fbf9", acc:"#7fd6c9", tl:"#b8e3dc", refBg:"#7fd6c9", refFg:"#06323b", ig:"#7fd6c9"},
+ {id:"charcoal", n:"Charcoal Gold", sw:"linear-gradient(160deg,#262626,#0d0d0d)", fg:"#f2efe8", acc:"#d4af37", tl:"#bdb7a8", refBg:null, refFg:"#d4af37", ig:"#d4af37"},
+ {id:"lantern", n:"Maroon Lanterns", sw:"linear-gradient(180deg,#6a1a2c,#250610)", fg:"#fff3e6", acc:"#f2c46d", tl:"#f0cfc0", refBg:"#f2c46d", refFg:"#3a0a16", ig:"#f2c46d"}
+];
+let WLOGO = null;
+function wLogo() { if (WLOGO) return WLOGO; WLOGO = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = "icon-192.png"; }); return WLOGO; }
+async function wFonts() { const f = ["400 74px Amiri", "italic 400 38px Lora", "600 42px Manrope", "800 30px Manrope", "700 44px Fraunces", "400 46px 'Noto Nastaliq Urdu'", "400 46px 'Noto Naskh Arabic'"];
+  try { await Promise.race([Promise.all(f.map(x => document.fonts.load(x, "اب abc"))), new Promise(r => setTimeout(r, 2500))]); } catch (e) {} }
+function wWrap(c, text, maxW) { const out = []; String(text).split("\n").forEach(par => { let line = "";
+  par.split(/\s+/).filter(Boolean).forEach(w => { const t = line ? line + " " + w : w; if (c.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+  if (line) out.push(line); }); return out; }
+function wStar(c, x, y, s) { c.strokeRect(x - s, y - s, 2 * s, 2 * s); c.save(); c.translate(x, y); c.rotate(Math.PI / 4); c.strokeRect(-s, -s, 2 * s, 2 * s); c.restore(); c.beginPath(); c.arc(x, y, s * .48, 0, 7); c.stroke(); }
+function wPattern(c, col, a) { c.save(); c.globalAlpha = a; c.strokeStyle = col; c.lineWidth = 1.8; for (let y = 60; y < 1920; y += 120) for (let x = 60; x < 1080; x += 120) wStar(c, x, y, 25); c.restore(); }
+function wArch(c, x, y, w, h, fill, stroke, lw) { const r = w / 2; c.beginPath(); c.moveTo(x, y + h - 30); c.lineTo(x, y + r); c.arc(x + r, y + r, r, Math.PI, 0); c.lineTo(x + w, y + h - 30); c.quadraticCurveTo(x + w, y + h, x + w - 30, y + h); c.lineTo(x + 30, y + h); c.quadraticCurveTo(x, y + h, x, y + h - 30); c.closePath();
+  if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 3; c.stroke(); } }
+function wRound(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function wBg(c, st) { const W = 1080, H = 1920;
+  if (st.id === "emerald") { const g = c.createRadialGradient(540, 860, 50, 540, 860, 1150); g.addColorStop(0, "#1c5a48"); g.addColorStop(.55, "#0e3a2f"); g.addColorStop(1, "#061a15"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    wPattern(c, "#e3b768", .10); wArch(c, 60, 150, 960, 1470, null, "rgba(227,183,104,.6)", 3); wArch(c, 80, 170, 920, 1430, null, "rgba(227,183,104,.33)", 1.5); }
+  if (st.id === "ivory") { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#fbf6ea"); g.addColorStop(1, "#f1e6cf"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    wPattern(c, "#1f6b55", .07); c.save(); c.shadowColor = "rgba(107,85,48,.14)"; c.shadowBlur = 70; c.shadowOffsetY = 26; wArch(c, 70, 140, 940, 1480, "#fffdf7"); c.restore(); wArch(c, 70, 140, 940, 1480, null, "#1f6b55", 3); }
+  if (st.id === "night") { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0b1030"); g.addColorStop(.55, "#1b1650"); g.addColorStop(1, "#3a2468"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const gl = c.createRadialGradient(540, 2100, 50, 540, 2100, 900); gl.addColorStop(0, "rgba(200,107,255,.28)"); gl.addColorStop(1, "rgba(200,107,255,0)"); c.fillStyle = gl; c.fillRect(0, 0, W, H);
+    let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280; for (let i = 0; i < 90; i++) { c.globalAlpha = .3 + rnd() * .7; c.fillStyle = rnd() > .8 ? "#ffe9b3" : "#fff"; c.beginPath(); c.arc(rnd() * W, rnd() * H, rnd() * 2.2 + .6, 0, 7); c.fill(); } c.globalAlpha = 1;
+    c.save(); c.fillStyle = "#f7d98b"; c.beginPath(); c.arc(880, 200, 78, 0, 7); c.fill(); c.fillStyle = g; c.beginPath(); c.arc(915, 176, 72, 0, 7); c.fill(); c.restore(); }
+  if (st.id === "rose") { const g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#fde2d6"); g.addColorStop(.45, "#f7c8c8"); g.addColorStop(1, "#e7b8d6"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const su = c.createRadialGradient(540, 190, 10, 540, 190, 520); su.addColorStop(0, "rgba(255,246,232,1)"); su.addColorStop(1, "rgba(255,246,232,0)"); c.fillStyle = su; c.fillRect(0, 0, W, H);
+    c.save(); c.shadowColor = "rgba(138,58,90,.16)"; c.shadowBlur = 70; c.shadowOffsetY = 26; wRound(c, 70, 230, 940, 1390, 60); c.fillStyle = "rgba(255,255,255,.72)"; c.fill(); c.restore(); }
+  if (st.id === "sand") { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#f9edd4"); g.addColorStop(.6, "#efd6a8"); g.addColorStop(1, "#d9b07a"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const su = c.createRadialGradient(540, 1380, 20, 540, 1380, 420); su.addColorStop(0, "rgba(255,250,235,.95)"); su.addColorStop(1, "rgba(255,250,235,0)"); c.fillStyle = su; c.fillRect(0, 0, W, H);
+    [["#e6c48f", 1500, 120], ["#d6aa6c", 1620, 90], ["#c38f52", 1760, 70]].forEach(([col, y, a]) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, y); c.bezierCurveTo(260, y - a, 520, y + a, 760, y - a * .6); c.bezierCurveTo(900, y - a, 1000, y - 20, 1080, y); c.lineTo(1080, H); c.lineTo(0, H); c.closePath(); c.fill(); });
+    c.strokeStyle = "rgba(154,95,28,.45)"; c.lineWidth = 2; wRound(c, 70, 120, 940, 1360, 40); c.stroke(); }
+  if (st.id === "ocean") { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#14697b"); g.addColorStop(.6, "#0a4250"); g.addColorStop(1, "#04232b"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 9; i++) { const y = 1380 + i * 62; c.strokeStyle = `rgba(127,214,201,${.08 + i * .03})`; c.lineWidth = 3; c.beginPath(); for (let x = 0; x <= W; x += 10) { const yy = y + Math.sin(x / 90 + i * .9) * (14 + i * 2); x ? c.lineTo(x, yy) : c.moveTo(x, yy); } c.stroke(); }
+    for (let i = 0; i < 6; i++) { c.strokeStyle = `rgba(127,214,201,${.05 + i * .015})`; c.lineWidth = 2; c.beginPath(); for (let x = 0; x <= W; x += 10) { const yy = 120 + i * 40 + Math.sin(x / 120 + i) * 10; x ? c.lineTo(x, yy) : c.moveTo(x, yy); } c.stroke(); } }
+  if (st.id === "charcoal") { const g = c.createRadialGradient(540, 860, 40, 540, 860, 1200); g.addColorStop(0, "#2a2a2a"); g.addColorStop(1, "#0b0b0b"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.strokeStyle = "rgba(212,175,55,.85)"; c.lineWidth = 2.5; c.strokeRect(40, 40, 1000, 1856); c.strokeStyle = "rgba(212,175,55,.4)"; c.lineWidth = 1.2; c.strokeRect(56, 56, 968, 1828);
+    c.fillStyle = "#d4af37"; [[40, 40], [1040, 40], [40, 1896], [1040, 1896]].forEach(([x, y]) => { c.save(); c.translate(x, y); c.rotate(Math.PI / 4); c.fillRect(-10, -10, 20, 20); c.restore(); });
+    c.save(); c.globalAlpha = .5; c.strokeStyle = "#d4af37"; c.lineWidth = 1.5; wStar(c, 540, 175, 34); c.restore(); }
+  if (st.id === "lantern") { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#6a1a2c"); g.addColorStop(.6, "#3f0c19"); g.addColorStop(1, "#22050e"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    wPattern(c, "#f2c46d", .06);
+    [[150, 160], [300, 250], [780, 220], [930, 140]].forEach(([x, len]) => { c.strokeStyle = "rgba(242,196,109,.7)"; c.lineWidth = 2; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, len); c.stroke();
+      const y = len, gl = c.createRadialGradient(x, y + 70, 5, x, y + 70, 140); gl.addColorStop(0, "rgba(255,200,110,.55)"); gl.addColorStop(1, "rgba(255,200,110,0)"); c.fillStyle = gl; c.beginPath(); c.arc(x, y + 70, 140, 0, 7); c.fill();
+      c.fillStyle = "#f2c46d"; c.beginPath(); c.moveTo(x - 14, y); c.lineTo(x + 14, y); c.lineTo(x + 26, y + 22); c.lineTo(x - 26, y + 22); c.closePath(); c.fill();
+      c.fillStyle = "rgba(255,214,140,.95)"; c.beginPath(); c.moveTo(x - 26, y + 26); c.lineTo(x + 26, y + 26); c.lineTo(x + 34, y + 70); c.lineTo(x + 22, y + 118); c.lineTo(x - 22, y + 118); c.lineTo(x - 34, y + 70); c.closePath(); c.fill();
+      c.strokeStyle = "#b8862f"; c.lineWidth = 3; c.stroke(); c.beginPath(); c.moveTo(x, y + 26); c.lineTo(x, y + 118); c.stroke();
+      c.fillStyle = "#f2c46d"; c.beginPath(); c.moveTo(x - 22, y + 122); c.lineTo(x + 22, y + 122); c.lineTo(x, y + 150); c.closePath(); c.fill(); }); }
+}
+async function wallDraw(canvas, d, st, lang, showTl) {
+  await wFonts(); const logo = await wLogo(); const c = canvas.getContext("2d"), W = 1080, H = 1920; canvas.width = W; canvas.height = H;
+  c.clearRect(0, 0, W, H); wBg(c, st);
+  const trText = lang === "ur" ? (d.ur || "") : lang === "hi" ? (HI[d.id] || d.en) : d.en, rtlTr = lang === "ur" && d.ur;
+  const arText = d.ar.replace(/\s*\/\s*/g, " ۝ ");
+  const top = st.id === "night" || st.id === "lantern" ? 400 : st.id === "charcoal" ? 260 : 300, bot = st.id === "rose" ? 1580 : st.id === "emerald" || st.id === "ivory" ? 1570 : st.id === "sand" || st.id === "ocean" ? 1440 : 1600, maxW = 820;
+  const plan = (k, tl) => { const blocks = [];
+    c.font = `800 ${Math.round(30 * Math.max(.8, k))}px Manrope`; try { c.letterSpacing = "5px"; } catch (e) {} const tLines = wWrap(c, d.t.toUpperCase(), 740); try { c.letterSpacing = "0px"; } catch (e) {} blocks.push({t:"title", lines:tLines, font:c.font, lh:42 * Math.max(.8, k), gap:26});
+    blocks.push({t:"rule", h:4, gap:40 * k});
+    c.font = `400 ${Math.round(74 * k)}px Amiri`; blocks.push({t:"ar", lines:wWrap(c, arText, maxW), font:c.font, lh:74 * k * 1.9, gap:36 * k});
+    if (tl && d.tl) { c.font = `italic 400 ${Math.round(38 * k)}px Lora`; blocks.push({t:"tl", lines:wWrap(c, d.tl, maxW), font:c.font, lh:38 * k * 1.5, gap:30 * k}); }
+    if (trText) { c.font = rtlTr ? `400 ${Math.round(44 * k)}px 'Noto Nastaliq Urdu','Noto Naskh Arabic',serif` : `600 ${Math.round(42 * k)}px Manrope`; blocks.push({t:"tr", lines:wWrap(c, trText, maxW), font:c.font, lh:(rtlTr ? 44 * 2.1 : 42 * 1.5) * k, gap:40 * k}); }
+    blocks.push({t:"ref", h:60, gap:0});
+    const h = blocks.reduce((a, b) => a + (b.lines ? b.lines.length * b.lh : b.h) + b.gap, 0); return {blocks, h}; };
+  let k = 1, tl = showTl, p = plan(k, tl);
+  while (p.h > bot - top && k > .42) { k -= .04; if (k < .62 && tl) { tl = false; k = 1; } p = plan(k, tl); }
+  let y = top + Math.max(0, (bot - top - p.h) / 2); c.textAlign = "center"; c.textBaseline = "middle";
+  for (const b of p.blocks) {
+    if (b.t === "rule") { c.fillStyle = st.rule || st.acc; wRound(c, 480, y, 120, 4, 2); c.fill(); y += b.h + b.gap; continue; }
+    if (b.t === "ref") { c.font = "800 28px Manrope"; try { c.letterSpacing = "3px"; } catch (e) {} const tx = (d.ref || "").toUpperCase().replace(/QURAN/g, "QUR'AN").slice(0, 46); const w = c.measureText(tx).width + 64; wRound(c, 540 - w / 2, y, w, 56, 28);
+      if (st.refBg) { c.fillStyle = st.refBg; c.fill(); } else { c.strokeStyle = st.refFg; c.lineWidth = 2; c.stroke(); } c.fillStyle = st.refFg; c.fillText(tx, 540, y + 29); y += 60; continue; }
+    c.font = b.font; try { c.letterSpacing = b.t === "title" ? "5px" : "0px"; } catch (e) {} c.fillStyle = b.t === "title" ? st.acc : b.t === "ar" ? (st.ar || st.fg) : b.t === "tl" ? st.tl : st.fg;
+    c.direction = b.t === "ar" || (b.t === "tr" && rtlTr) ? "rtl" : "ltr";
+    b.lines.forEach((ln, i) => c.fillText(ln, 540, y + b.lh * i + b.lh / 2)); c.direction = "ltr"; y += b.lines.length * b.lh + b.gap;
+  }
+  const fy = 1700; if (logo) { c.save(); wRound(c, 400, fy - 42, 84, 84, 22); c.clip(); c.drawImage(logo, 400, fy - 42, 84, 84); c.restore(); }
+  try { c.letterSpacing = "0px"; } catch (e) {} c.textAlign = "left"; c.fillStyle = st.logoFg || (["emerald", "night", "ocean", "charcoal", "lantern"].includes(st.id) ? "#ffffff" : st.fg); c.font = "700 44px Fraunces"; c.fillText("Munajat", 504, fy - 10);
+  c.globalAlpha = .75; c.font = "700 22px Manrope"; c.fillText("D U A   A P P", 506, fy + 26); c.globalAlpha = 1;
+  wIg(c, st, 3);
+}
+function wIg(c, st, m) { c.textAlign = "center"; c.textBaseline = "middle";
+  if (m === 0) { c.fillStyle = st.ig; c.globalAlpha = .85; c.font = "700 27px Manrope"; c.fillText(WALL_IG, 540, 1838); c.globalAlpha = 1; return; }
+  if (m === 1) { c.fillStyle = st.ig; c.globalAlpha = .9; c.font = "700 27px Manrope"; c.fillText("Follow on Instagram  ·  " + WALL_IG, 540, 1838); c.globalAlpha = 1; return; }
+  const y = m === 3 ? 1812 : 1836; c.font = "800 28px Manrope"; const w = c.measureText(WALL_IG).width + 60;
+  wRound(c, 540 - w / 2, y - 28, w, 56, 28); c.fillStyle = st.ig; c.globalAlpha = .16; c.fill(); c.globalAlpha = 1; c.strokeStyle = st.ig; c.lineWidth = 2; c.stroke();
+  c.fillStyle = st.ig; c.fillText(WALL_IG, 540, y + 1);
+  if (m === 3) { c.globalAlpha = .8; c.font = "700 19px Manrope"; try { c.letterSpacing = "4px"; } catch (e) {} c.fillText("INSTAGRAM", 540, y - 46); try { c.letterSpacing = "0px"; } catch (e) {} c.globalAlpha = 1; } }
+function wallBlob(cv) { return new Promise(r => cv.toBlob(r, "image/png")); }
+V.wall = () => { const d = DUA[view.id], L = view.wl || (S.lang === "ur" ? "ur" : S.lang === "hi" ? "hi" : "en"), si = view.ws || 0, tl = view.wtl !== false;
+  setTimeout(() => { const cv = document.getElementById("wcv"); if (cv) wallDraw(cv, d, WSTY[si], L, tl).then(() => { cv.style.opacity = 1; }); }, 0);
+  return `<div class="stack" style="gap:16px">${backBtn()}
+   <div><h1 class="sec" style="margin:0">Dua wallpaper</h1><p class="muted" style="margin:4px 0 0;font-size:14px">${esc(d.t)}</p></div>
+   <div class="wprev"><canvas id="wcv" width="1080" height="1920" style="opacity:.25"></canvas></div>
+   <div class="wsty">${WSTY.map((s, i) => `<button class="${i === si ? "on" : ""}" data-wsty="${i}"><span style="background:${s.sw}"></span>${s.n}</button>`).join("")}</div>
+   <div class="segs">${[["en", "English"], ["hi", "Hinglish"], ["ur", "اردو"]].map(([k, l]) => `<button class="pill ${L === k ? "on" : ""}" data-wlang="${k}">${l}</button>`).join("")}<button class="pill ${tl ? "on" : ""}" data-wtl="1">${ic(tl ? "check" : "plus")} Transliteration</button></div>
+   <div class="row" style="gap:10px"><button class="primary" data-wshare="1" style="flex:1;width:auto">${ic("share-2")} Share</button><button class="ghost" data-wsave="1" style="flex:1;width:auto">${ic("download")} Download</button></div>
+   <p class="muted" style="font-size:12.5px;margin:0;line-height:1.5">Made on your phone, nothing is uploaded. Share it to WhatsApp or Instagram, or save it to set as your wallpaper.</p></div>`; };
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-wall],[data-wsty],[data-wlang],[data-wtl],[data-wshare],[data-wsave]"); if (!b) return; e.stopPropagation(); const d = b.dataset;
+  if (d.wall) return go("wall", {id:d.wall});
+  if (d.wsty) { view.ws = +d.wsty; return render(); }
+  if (d.wlang) { view.wl = d.wlang; return render(); }
+  if (d.wtl) { view.wtl = view.wtl === false; return render(); }
+  const cv = document.getElementById("wcv"); if (!cv) return; const du = DUA[view.id];
+  await wallDraw(cv, du, WSTY[view.ws || 0], view.wl || (S.lang === "ur" ? "ur" : S.lang === "hi" ? "hi" : "en"), view.wtl !== false);
+  const blob = await wallBlob(cv); if (!blob) return toast("Couldn't make the image");
+  const name = "Munajat-" + du.t.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) + ".png", file = new File([blob], name, {type:"image/png"});
+  if (d.wshare && navigator.canShare && navigator.canShare({files:[file]})) { try { await navigator.share({files:[file], title:du.t, text:du.t + " · Munajat · " + WALL_IG}); } catch (err) {} return; }
+  const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000);
+  toast(d.wshare ? "Sharing isn't available here, so it was downloaded" : "Wallpaper saved");
 }, true);
 
 </script>

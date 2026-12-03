@@ -2200,5 +2200,23 @@ document.addEventListener("click", async e => {
 }, true);
 
 </script>
+<script>
+/* ---------- Phone Back button: go to the previous page instead of closing the app ---------- */
+(function(){
+  if (!window.history || !history.pushState) return;
+  let exitArmed = 0;
+  const arm = () => { try { history.pushState({munajat:1}, ""); } catch (e) {} };
+  try { history.replaceState({munajat:0}, ""); } catch (e) {}
+  arm();
+  window.addEventListener("popstate", () => {
+    const L = document.getElementById("layer");
+    if (L && L.innerHTML.trim()) { close(); return arm(); }                       // close an open sheet first
+    if (typeof stack !== "undefined" && stack.length) { back(); window.scrollTo(0, 0); return arm(); }  // previous page
+    if (view && view.name !== "home" && document.querySelector(".tabbar")) { tab("home"); return arm(); } // other tab -> Home
+    if (Date.now() - exitArmed < 2000) { history.back(); return; }               // second press: leave the app
+    exitArmed = Date.now(); toast("Press back again to exit"); arm();
+  });
+})();
+</script>
 </body>
 </html>

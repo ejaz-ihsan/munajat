@@ -1,5 +1,5 @@
 {
- "version": 14,
+ "version": 15,
  "updated": "2026-11-28",
  "notes": "Built from Duas_Students_Jobs_Marriage_Content_Excel.xlsx",
  "daily": [],
@@ -19205,21 +19205,24 @@
    "tl": "Allahumma salli ‘ala Muhammad.",
    "en": "O Allah, send blessings upon Muhammad.",
    "hi": "Aye Allah, Muhammad ﷺ par rehmat naazil farma.",
-   "ref": "Short form of the salawat · Qur'an 33:56"
+   "ref": "Short form of the salawat · Qur'an 33:56",
+   "ur": "اے اللہ! محمد ﷺ پر رحمت نازل فرما۔"
   },
   "saw": {
    "ar": "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
    "tl": "Sallallahu ‘alayhi wa sallam.",
    "en": "May Allah send blessings and peace upon him.",
    "hi": "Allah un par rehmat aur salaamati naazil farmaaye.",
-   "ref": "Said whenever the Prophet ﷺ is mentioned"
+   "ref": "Said whenever the Prophet ﷺ is mentioned",
+   "ur": "اللہ ان پر رحمت اور سلامتی نازل فرمائے۔"
   },
   "aal": {
    "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
    "tl": "Allahumma salli ‘ala Muhammadin wa ‘ala ali Muhammad.",
    "en": "O Allah, send blessings upon Muhammad and the family of Muhammad.",
    "hi": "Aye Allah, Muhammad ﷺ aur unki aal par rehmat naazil farma.",
-   "ref": "From the salawat in Sahih al-Bukhari 3370"
+   "ref": "From the salawat in Sahih al-Bukhari 3370",
+   "ur": "اے اللہ! محمد ﷺ اور آلِ محمد پر رحمت نازل فرما۔"
   },
   "ibrahimi": {
    "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ ۝ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ ۝ إِنَّكَ حَمِيدٌ مَجِيدٌ",
@@ -19240,14 +19243,16 @@
    "tl": "Allahumma barik ‘ala Muhammadin wa ‘ala ali Muhammad.",
    "en": "O Allah, send Your barakah upon Muhammad and the family of Muhammad.",
    "hi": "Aye Allah, Muhammad ﷺ aur unki aal par barkat naazil farma.",
-   "ref": "From the salawat in Sahih al-Bukhari 3370"
+   "ref": "From the salawat in Sahih al-Bukhari 3370",
+   "ur": "اے اللہ! محمد ﷺ اور آلِ محمد پر برکت نازل فرما۔"
   },
   "abd": {
    "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ عَبْدِكَ وَرَسُولِكَ",
    "tl": "Allahumma salli ‘ala Muhammadin ‘abdika wa rasulik.",
    "en": "O Allah, send blessings upon Muhammad, Your servant and Your Messenger.",
    "hi": "Aye Allah, apne bande aur apne Rasool Muhammad ﷺ par rehmat naazil farma.",
-   "ref": "From the salawat in Sahih al-Bukhari 6358"
+   "ref": "From the salawat in Sahih al-Bukhari 6358",
+   "ur": "اے اللہ! اپنے بندے اور رسول محمد ﷺ پر رحمت نازل فرما۔"
   },
   "ummi": {
    "ar": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَى آلِ مُحَمَّدٍ",
@@ -19261,7 +19266,16 @@
    "tl": "Allahumma salli wa sallim ‘ala nabiyyina Muhammad.",
    "en": "O Allah, send blessings and peace upon our Prophet Muhammad.",
    "hi": "Aye Allah, humare Nabi Muhammad ﷺ par rehmat aur salaamati naazil farma.",
-   "ref": "Following Qur'an 33:56: send blessings and peace"
+   "ref": "Following Qur'an 33:56: send blessings and peace",
+   "ur": "اے اللہ! ہمارے نبی محمد ﷺ پر رحمت اور سلامتی نازل فرما۔"
+  },
+  "tunjeena": {
+   "ar": "اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ صَلَاةً تُنْجِينَا بِهَا مِنْ جَمِيعِ الْأَهْوَالِ وَالْآفَاتِ، وَتَقْضِي لَنَا بِهَا جَمِيعَ الْحَاجَاتِ، وَتُطَهِّرُنَا بِهَا مِنْ جَمِيعِ السَّيِّئَاتِ، وَتَرْفَعُنَا بِهَا عِنْدَكَ أَعْلَى الدَّرَجَاتِ، وَتُبَلِّغُنَا بِهَا أَقْصَى الْغَايَاتِ مِنْ جَمِيعِ الْخَيْرَاتِ فِي الْحَيَاةِ وَبَعْدَ الْمَمَاتِ",
+   "tl": "Allahumma salli ‘ala sayyidina Muhammadin wa ‘ala ali sayyidina Muhammad, salatan tunjina biha min jami‘il-ahwali wal-afat, wa taqdi lana biha jami‘al-hajat, wa tutahhiruna biha min jami‘is-sayyi’at, wa tarfa‘una biha ‘indaka a‘lad-darajat, wa tuballighuna biha aqsal-ghayati min jami‘il-khayrati fil-hayati wa ba‘dal-mamat.",
+   "en": "O Allah, send blessings upon our master Muhammad and the family of our master Muhammad: a blessing by which You save us from all terrors and calamities, fulfil all our needs, purify us from all sins, raise us to the highest ranks with You, and bring us to the furthest goals of all that is good, in this life and after death.",
+   "hi": "Aye Allah, humare aaqa Muhammad ﷺ aur unki aal par aisi rehmat naazil farma jiske zariye Tu humein tamaam khaufnaak haalaat aur aafaton se nijaat de, humari saari haajatein poori kar de, humein tamaam gunaahon se paak kar de, humein apne paas sabse buland darjaat tak pahuncha de, aur humein zindagi mein aur maut ke baad tamaam bhalaaiyon ki aakhri manzilon tak pahuncha de.",
+   "ur": "اے اللہ! ہمارے آقا محمد ﷺ اور ہمارے آقا محمد ﷺ کی آل پر ایسی رحمت نازل فرما جس کے ذریعے تو ہمیں تمام ہولناکیوں اور آفتوں سے نجات دے، ہماری تمام حاجتیں پوری فرما دے، ہمیں تمام گناہوں سے پاک کر دے، ہمیں اپنے پاس سب سے بلند درجات عطا فرما، اور ہمیں زندگی میں اور موت کے بعد تمام بھلائیوں کی آخری منزلوں تک پہنچا دے۔",
+   "ref": "Durood-e-Tunjeena · a well-known salawat (not a hadith wording)"
   }
  },
  "opening": {

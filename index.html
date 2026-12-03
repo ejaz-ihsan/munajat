@@ -1484,7 +1484,7 @@ salah() {
    <button class="sltile" data-sl2="hijri"><span class="clay sm" style="--c:#0f9d7a;--k:5">${ic("calendar-days")}</span><b>Calendar</b></button>
    <button class="sltile" data-sl2="tasbih"><span class="clay sm" style="--c:#c9952e;--k:6">${ic("circle-dot")}</span><b>Tasbih</b></button>
    <button class="sltile" data-sl2="challenges"><span class="clay sm" style="--c:#6366f1;--k:7">${ic("trophy")}</span><b>Challenges</b></button>
-   <button class="sltile" data-sl2="dw"><span class="clay sm" style="--c:#e0613d;--k:8">${ic("languages")}</span><b>Dua Words</b></button></div><a class="card item mushafcard" href="mushaf/"><span class="clay sm" style="--c:#1f5c4a;--k:3">${ic("book-open-text")}</span><div class="t">16-line Indian Qur'an (Taj)<small>Page by page, like your printed mushaf · IndoPak script</small></div>${ic("chevron-right", "class='chev'")}</a>`;
+   <button class="sltile" data-sl2="dw"><span class="clay sm" style="--c:#e0613d;--k:8">${ic("languages")}</span><b>Dua Words</b></button></div><a class="card item mushafcard" href="mushaf13/"><span class="clay sm" style="--c:#1f5c4a;--k:3">${ic("book-open-text")}</span><div class="t">13-line Indian Qur'an (Taj)<small>Page by page, like your printed mushaf · IndoPak script</small></div>${ic("chevron-right", "class='chev'")}</a>`;
   const qc = S.qLast && QS[S.qLast.s - 1] ? `<button class="card item" data-sl-surah="${S.qLast.s}" data-ayah="${S.qLast.a || 1}">${ic("bookmark")}<div class="t">Continue the Qur'an<small>${esc(QS[S.qLast.s - 1][1])} · Ayah ${S.qLast.a || 1}</small></div>${ic("chevron-right", "class='chev'")}</button>` : "";
   const head = `<div><h1 class="big">Salah</h1><p class="muted" style="font-size:16px;margin:6px 0 0">${esc(hijri())}</p></div>`;
   if (!S.loc) return `<div class="stack" style="gap:22px">${head}${tiles}
@@ -1543,7 +1543,7 @@ quran() {
   const qc = S.qLast && QS[S.qLast.s - 1] ? `<button class="card item" data-sl-surah="${S.qLast.s}" data-ayah="${S.qLast.a || 1}">${ic("bookmark")}<div class="t">Continue reading<small>${esc(QS[S.qLast.s - 1][1])} · Ayah ${S.qLast.a || 1}</small></div>${ic("chevron-right", "class='chev'")}</button>` : "";
   return `<div class="stack" style="gap:18px">${backBtn()}
    <div><h1 class="sec">The Noble Qur'an</h1><p class="muted" style="margin:6px 0 0">114 surahs · Arabic with translation</p></div>
-   ${q ? "" : `<a class="card item mushafcard" href="mushaf/"><span class="clay sm" style="--c:#1f5c4a;--k:3">${ic("book-open-text")}</span><div class="t">16-line Indian Qur'an (Taj)<small>Page by page, like your printed mushaf · IndoPak script</small></div>${ic("chevron-right", "class='chev'")}</a>`}
+   ${q ? "" : `<a class="card item mushafcard" href="mushaf13/"><span class="clay sm" style="--c:#1f5c4a;--k:3">${ic("book-open-text")}</span><div class="t">13-line Indian Qur'an (Taj)<small>Page by page, like your printed mushaf · IndoPak script</small></div>${ic("chevron-right", "class='chev'")}</a>`}
    <input class="field" id="qsurah" placeholder="Search surah name or number" value="${esc(view.qs || "")}" autocomplete="off">
    ${q ? "" : qc}
    <div class="card">${rows.map(({c, n}) => `<button class="item surahrow" data-sl-surah="${n}"><span class="snum">${n}</span><div class="t">${esc(c[1])}<small>${esc(c[2])} · ${c[3] === "k" ? "Makki" : "Madani"} · ${c[4]} ayahs</small></div><span class="sar">${c[0]}</span></button>`).join("") || `<div class="empty">No surah found</div>`}</div></div>`;

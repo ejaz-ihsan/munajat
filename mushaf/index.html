@@ -16,7 +16,7 @@ body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"
 .bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:900px;margin:0 auto;padding:8px 3px 110px}
 .page{background:var(--page);border-radius:6px;padding:4px;box-shadow:0 6px 24px #0002;position:relative;touch-action:pan-y pinch-zoom}
-.frame{border:3px double var(--frame);outline:1px solid var(--frame);outline-offset:2px;padding:4px 3px 6px;position:relative;overflow:hidden}
+.frame{border:3px double var(--frame);outline:1px solid var(--frame);outline-offset:2px;padding:4px 3px 12px;position:relative;overflow:hidden}
 .frame:before,.frame:after{content:"";position:absolute;width:10px;height:10px;background:var(--gold);transform:rotate(45deg);top:-8px;left:-8px}.frame:after{left:auto;right:-8px}
 .hd{display:flex;justify-content:space-between;align-items:center;direction:rtl;font-family:"IndoPak",serif;color:var(--frame);font-size:15px;padding:0 4px 4px;border-bottom:1px solid color-mix(in srgb,var(--frame) 40%,transparent);margin-bottom:2px}
 .rk{position:relative}.rkm{position:absolute;left:50%;top:-.46em;transform:translateX(-50%) scaleY(.84);font-style:normal;font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",Tahoma,serif;font-size:.42em;line-height:1;color:var(--frame);border:1px solid var(--frame);border-radius:50%;width:1.35em;height:1.35em;display:flex;align-items:center;justify-content:center;background:var(--page);-webkit-text-stroke:0}
@@ -62,6 +62,7 @@ body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"
 <div class="sheet" id="sheet"><div class="in">
  <div class="tabs"><button data-t="s" class="on">Surah</button><button data-t="j">Juz (Para)</button><button data-t="m">Bookmarks</button></div>
  <div class="go"><input id="gopg" type="number" min="1" max="548" placeholder="Go to page (1–548)" inputmode="numeric"><button id="goBtn">Go</button></div>
+ <a class="cta" style="margin:0 0 10px;padding:10px" href="../mushaf13/">Switch to 13-line Qur'an</a>
  <div class="list" id="list"></div>
  <p class="credit" style="margin-top:8px;font-size:10.5px">IndoPak text &amp; font by Ayman Siddiqui &amp; R. Siddiqua (QuranWBW.com / Quran.com), made for sadaqah jariyah. 16-line Taj Company layout from the <a href="https://qul.tarteel.ai" target="_blank" rel="noopener">Quranic Universal Library</a> (Tarteel). Recitation audio: Islamic Network / EveryAyah. This Qur'an is free for everyone.</p>
 </div></div>

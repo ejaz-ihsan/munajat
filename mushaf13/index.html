@@ -1,0 +1,149 @@
+<!doctype html><html lang="ar" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Qur'an · 13 Lines (Taj) · Munajat</title>
+<meta name="description" content="The Holy Qur'an in the familiar Indian 13-line (Taj Company) layout. Free, page by page.">
+<meta name="theme-color" content="#0e3a2f">
+<link rel="icon" href="../icon-192.png">
+<style>
+@font-face{font-family:"IndoPak";src:url(../mushaf/indopak.woff2) format("woff2");font-display:block}
+:root{--bg:#efe9da;--page:#fffdf6;--ink:#111;--frame:#1f5c4a;--gold:#b8892f;--muted:#6d6a60;--bar:#0e3a2f;--barfg:#f6efdc}
+body.dark{--bg:#0b0f0e;--page:#151a18;--ink:#ece6d6;--frame:#3e8c74;--gold:#d8b25c;--muted:#9a978c}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;background:var(--bar);color:var(--barfg)}
+.bar a,.bar button{color:inherit;background:none;border:0;font:inherit;display:flex;align-items:center;justify-content:center;height:40px;min-width:40px;border-radius:12px;text-decoration:none}
+.bar button.on{background:#ffffff22}.bar .t{flex:1;min-width:0;text-align:center;font-weight:700;font-size:15px;line-height:1.15}.bar .t small{display:block;font-weight:500;font-size:11.5px;opacity:.75}
+.bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:900px;margin:0 auto;padding:8px 3px 110px}
+.page{background:var(--page);border-radius:6px;padding:4px;box-shadow:0 6px 24px #0002;position:relative;touch-action:pan-y pinch-zoom}
+.frame{border:3px double var(--frame);outline:1px solid var(--frame);outline-offset:2px;padding:4px 3px 12px;position:relative;overflow:hidden}
+.frame:before,.frame:after{content:"";position:absolute;width:10px;height:10px;background:var(--gold);transform:rotate(45deg);top:-8px;left:-8px}.frame:after{left:auto;right:-8px}
+.hd{display:flex;justify-content:space-between;align-items:center;direction:rtl;font-family:"IndoPak",serif;color:var(--frame);font-size:15px;padding:0 4px 4px;border-bottom:1px solid color-mix(in srgb,var(--frame) 40%,transparent);margin-bottom:2px}
+.rk{position:relative}.rkm{position:absolute;left:50%;top:-.46em;transform:translateX(-50%) scaleY(.84);font-style:normal;font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",Tahoma,serif;font-size:.42em;line-height:1;color:var(--frame);border:1px solid var(--frame);border-radius:50%;width:1.35em;height:1.35em;display:flex;align-items:center;justify-content:center;background:var(--page);-webkit-text-stroke:0}
+.ard{font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",Tahoma,sans-serif;font-size:.85em}
+.hd .pn{font-family:system-ui,sans-serif;font-weight:700;font-size:13px;color:var(--muted)}
+.ln{direction:rtl;font-family:"IndoPak",serif;white-space:nowrap;display:flex;justify-content:space-between;align-items:center;line-height:1;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.ln:last-child{border-bottom:0}.ln.c{justify-content:center;gap:.28em}
+.ln span{display:inline-block;-webkit-text-stroke:.012em currentColor;transform:scaleY(1.2)}
+.sn{margin:3px 0;border:2px solid var(--frame);border-radius:4px;display:flex;align-items:center;justify-content:space-between;direction:rtl;padding:0 8px;background:color-mix(in srgb,var(--frame) 9%,transparent);font-family:"IndoPak",serif;color:var(--frame)}
+.sn b{font-weight:400}.sn small{font-size:.5em;color:var(--muted)}
+.bs{justify-content:center}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.ft button{flex:1;height:46px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--page);color:var(--ink);font-weight:700;font-size:15px}
+.ft .pg{flex:none;font-weight:700;color:var(--muted);font-size:14px;min-width:84px;text-align:center}
+.credit{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.5;margin-top:14px;padding:0 10px}
+.credit a{color:inherit}
+.cta{display:block;margin:14px auto 0;max-width:420px;text-align:center;background:var(--bar);color:var(--barfg);border-radius:16px;padding:12px 16px;text-decoration:none;font-weight:700;font-size:14px}
+.cta small{display:block;font-weight:500;opacity:.8;font-size:12px;margin-top:2px}
+.sheet{position:fixed;inset:0;background:#0007;z-index:10;display:none}.sheet.on{display:block}
+.sheet .in{position:absolute;left:0;right:0;bottom:0;max-height:82vh;background:var(--page);color:var(--ink);border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;height:40px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:none;color:var(--ink);font-weight:700}.tabs button.on{background:var(--bar);color:var(--barfg);border-color:var(--bar)}
+.list{overflow:auto;flex:1}.it{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid color-mix(in srgb,var(--ink) 10%,transparent);cursor:pointer}
+.it .n{width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--frame) 14%,transparent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--frame);flex:none}
+.it .t{flex:1;min-width:0;font-weight:700;font-size:15px}.it .t small{display:block;font-weight:500;font-size:12px;color:var(--muted)}.it .a{font-family:"IndoPak",serif;font-size:20px;color:var(--frame)}.it .p{font-size:12.5px;color:var(--muted);font-weight:700}
+.go{display:flex;gap:8px;margin-bottom:8px}.go input{flex:1;height:44px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);background:none;color:var(--ink);padding:0 12px;font-size:16px}.go button{height:44px;border-radius:12px;border:0;background:var(--bar);color:var(--barfg);font-weight:700;padding:0 18px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111d;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20;opacity:0;transition:opacity .2s;pointer-events:none}.toast.on{opacity:1}
+.ld{padding:80px 0;text-align:center;color:var(--muted)}
+</style></head><body>
+<div class="bar">
+ <a href="../" id="bBack" aria-label="Back to Munajat"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
+ <button id="bIdx" aria-label="Surah and Juz list"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+ <div class="t" id="title">Qur'an<small>13 lines · Taj</small></div>
+ <button id="bPlay" aria-label="Play this page"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>
+ <button id="bMark" aria-label="Bookmark page"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+ <button id="bNight" aria-label="Night mode"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+</div>
+<div class="wrap">
+ <div class="page" id="page"><div class="ld">Loading…</div></div>
+ <div class="ft"><button id="bNext">‹ Next</button><span class="pg" id="pgn">1 / 847</span><button id="bPrev">Previous ›</button></div>
+
+
+</div>
+<div class="sheet" id="sheet"><div class="in">
+ <div class="tabs"><button data-t="s" class="on">Surah</button><button data-t="j">Juz (Para)</button><button data-t="m">Bookmarks</button></div>
+ <div class="go"><input id="gopg" type="number" min="1" max="847" placeholder="Go to page (1–847)" inputmode="numeric"><button id="goBtn">Go</button></div>
+ <a class="cta" style="margin:0 0 10px;padding:10px" href="../mushaf/">Switch to 16-line Qur'an</a>
+ <div class="list" id="list"></div>
+ <p class="credit" style="margin-top:8px;font-size:10.5px">IndoPak text &amp; font by Ayman Siddiqui &amp; R. Siddiqua (QuranWBW.com / Quran.com), made for sadaqah jariyah. 13-line Taj Company layout from the <a href="https://qul.tarteel.ai" target="_blank" rel="noopener">Quranic Universal Library</a> (Tarteel). Recitation audio: Islamic Network / EveryAyah. This Qur'an is free for everyone.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const QS=[["الفاتحة","Al-Faatiha","The Opening","k",7],["البقرة","Al-Baqara","The Cow","d",286],["آل عمران","Aal-i-Imraan","The Family of Imraan","d",200],["النساء","An-Nisaa","The Women","d",176],["المائدة","Al-Maaida","The Table","d",120],["الأنعام","Al-An'aam","The Cattle","k",165],["الأعراف","Al-A'raaf","The Heights","k",206],["الأنفال","Al-Anfaal","The Spoils of War","d",75],["التوبة","At-Tawba","The Repentance","d",129],["يونس","Yunus","Jonas","k",109],["هود","Hud","Hud","k",123],["يوسف","Yusuf","Joseph","k",111],["الرعد","Ar-Ra'd","The Thunder","d",43],["ابراهيم","Ibrahim","Abraham","k",52],["الحجر","Al-Hijr","The Rock","k",99],["النحل","An-Nahl","The Bee","k",128],["الإسراء","Al-Israa","The Night Journey","k",111],["الكهف","Al-Kahf","The Cave","k",110],["مريم","Maryam","Mary","k",98],["طه","Taa-Haa","Taa-Haa","k",135],["الأنبياء","Al-Anbiyaa","The Prophets","k",112],["الحج","Al-Hajj","The Pilgrimage","d",78],["المؤمنون","Al-Muminoon","The Believers","k",118],["النور","An-Noor","The Light","d",64],["الفرقان","Al-Furqaan","The Criterion","k",77],["الشعراء","Ash-Shu'araa","The Poets","k",227],["النمل","An-Naml","The Ant","k",93],["القصص","Al-Qasas","The Stories","k",88],["العنكبوت","Al-Ankaboot","The Spider","k",69],["الروم","Ar-Room","The Romans","k",60],["لقمان","Luqman","Luqman","k",34],["السجدة","As-Sajda","The Prostration","k",30],["الأحزاب","Al-Ahzaab","The Clans","d",73],["سبإ","Saba","Sheba","k",54],["فاطر","Faatir","The Originator","k",45],["يس","Yaseen","Yaseen","k",83],["الصافات","As-Saaffaat","Those drawn up in Ranks","k",182],["ص","Saad","The letter Saad","k",88],["الزمر","Az-Zumar","The Groups","k",75],["غافر","Al-Ghaafir","The Forgiver","k",85],["فصلت","Fussilat","Explained in detail","k",54],["الشورى","Ash-Shura","Consultation","k",53],["الزخرف","Az-Zukhruf","Ornaments of gold","k",89],["الدخان","Ad-Dukhaan","The Smoke","k",59],["الجاثية","Al-Jaathiya","Crouching","k",37],["الأحقاف","Al-Ahqaf","The Dunes","k",35],["محمد","Muhammad","Muhammad","d",38],["الفتح","Al-Fath","The Victory","d",29],["الحجرات","Al-Hujuraat","The Inner Apartments","d",18],["ق","Qaaf","The letter Qaaf","k",45],["الذاريات","Adh-Dhaariyat","The Winnowing Winds","k",60],["الطور","At-Tur","The Mount","k",49],["النجم","An-Najm","The Star","k",62],["القمر","Al-Qamar","The Moon","k",55],["الرحمن","Ar-Rahmaan","The Beneficent","d",78],["الواقعة","Al-Waaqia","The Inevitable","k",96],["الحديد","Al-Hadid","The Iron","d",29],["المجادلة","Al-Mujaadila","The Pleading Woman","d",22],["الحشر","Al-Hashr","The Exile","d",24],["الممتحنة","Al-Mumtahana","She that is to be examined","d",13],["الصف","As-Saff","The Ranks","d",14],["الجمعة","Al-Jumu'a","Friday","d",11],["المنافقون","Al-Munaafiqoon","The Hypocrites","d",11],["التغابن","At-Taghaabun","Mutual Disillusion","d",18],["الطلاق","At-Talaaq","Divorce","d",12],["التحريم","At-Tahrim","The Prohibition","d",12],["الملك","Al-Mulk","The Sovereignty","k",30],["القلم","Al-Qalam","The Pen","k",52],["الحاقة","Al-Haaqqa","The Reality","k",52],["المعارج","Al-Ma'aarij","The Ascending Stairways","k",44],["نوح","Nooh","Noah","k",28],["الجن","Al-Jinn","The Jinn","k",28],["المزمل","Al-Muzzammil","The Enshrouded One","k",20],["المدثر","Al-Muddaththir","The Cloaked One","k",56],["القيامة","Al-Qiyaama","The Resurrection","k",40],["الانسان","Al-Insaan","Man","d",31],["المرسلات","Al-Mursalaat","The Emissaries","k",50],["النبإ","An-Naba","The Announcement","k",40],["النازعات","An-Naazi'aat","Those who drag forth","k",46],["عبس","Abasa","He frowned","k",42],["التكوير","At-Takwir","The Overthrowing","k",29],["الإنفطار","Al-Infitaar","The Cleaving","k",19],["المطففين","Al-Mutaffifin","Defrauding","k",36],["الإنشقاق","Al-Inshiqaaq","The Splitting Open","k",25],["البروج","Al-Burooj","The Constellations","k",22],["الطارق","At-Taariq","The Morning Star","k",17],["الأعلى","Al-A'laa","The Most High","k",19],["الغاشية","Al-Ghaashiya","The Overwhelming","k",26],["الفجر","Al-Fajr","The Dawn","k",30],["البلد","Al-Balad","The City","k",20],["الشمس","Ash-Shams","The Sun","k",15],["الليل","Al-Lail","The Night","k",21],["الضحى","Ad-Dhuhaa","The Morning Hours","k",11],["الشرح","Ash-Sharh","The Consolation","k",8],["التين","At-Tin","The Fig","k",8],["العلق","Al-Alaq","The Clot","k",19],["القدر","Al-Qadr","The Power, Fate","k",5],["البينة","Al-Bayyina","The Evidence","d",8],["الزلزلة","Az-Zalzala","The Earthquake","d",8],["العاديات","Al-Aadiyaat","The Chargers","k",11],["القارعة","Al-Qaari'a","The Calamity","k",11],["التكاثر","At-Takaathur","Competition","k",8],["العصر","Al-Asr","The Declining Day, Epoch","k",3],["الهمزة","Al-Humaza","The Traducer","k",9],["الفيل","Al-Fil","The Elephant","k",5],["قريش","Quraish","Quraysh","k",4],["الماعون","Al-Maa'un","Almsgiving","k",7],["الكوثر","Al-Kawthar","Abundance","k",3],["الكافرون","Al-Kaafiroon","The Disbelievers","k",6],["النصر","An-Nasr","Divine Support","d",3],["المسد","Al-Masad","The Palm Fibre","k",5],["الإخلاص","Al-Ikhlaas","Sincerity","k",4],["الفلق","Al-Falaq","The Dawn","k",5],["الناس","An-Naas","Mankind","k",6]];
+const PARA=["الٓمّٓ","سَیَقُوْلُ","تِلْكَ الرُّسُلُ","لَنْ تَنَالُوا","وَالْمُحْصَنٰتُ","لَا یُحِبُّ اللّٰهُ","وَاِذَا سَمِعُوْا","وَلَوْ اَنَّنَا","قَالَ الْمَلَاُ","وَاعْلَمُوْٓا","یَعْتَذِرُوْنَ","وَمَا مِنْ دَآبَّةٍ","وَمَآ اُبَرِّئُ","رُبَمَا","سُبْحٰنَ الَّذِیْٓ","قَالَ اَلَمْ","اِقْتَرَبَ لِلنَّاسِ","قَدْ اَفْلَحَ","وَقَالَ الَّذِیْنَ","اَمَّنْ خَلَقَ","اُتْلُ مَآ اُوْحِیَ","وَمَنْ یَّقْنُتْ","وَمَا لِیَ","فَمَنْ اَظْلَمُ","اِلَیْهِ یُرَدُّ","حٰمٓ","قَالَ فَمَا خَطْبُكُمْ","قَدْ سَمِعَ اللّٰهُ","تَبٰرَكَ الَّذِیْ","عَمَّ"];
+const AR = n => `<span class="ard">${String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d])}</span>`;
+const $ = id => document.getElementById(id);
+const store = {get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+let META = null, CH = {}, P = Math.min(847, Math.max(1, +(new URLSearchParams(location.search).get("p")) || store.get("mushaf13_page", 1)));
+if (store.get("mushaf_dark", false)) document.body.classList.add("dark");
+function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove("on"), 1800); }
+const chunkOf = p => Math.floor((p - 1) / 50) + 1;
+function load(c) { if (c < 1 || c > 17) return Promise.resolve(); if (!CH[c]) CH[c] = fetch(`p${String(c).padStart(2, "0")}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { delete CH[c]; throw e; }); return CH[c]; }
+const juzOf = p => { let j = 1; META.juz.forEach((q, i) => { if (p >= q) j = i + 1; }); return j; };
+const surahOf = p => { const f = META.first[p]; return f ? +f.split(":")[0] : 1; };
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
+async function show(p, dir) {
+  P = Math.min(847, Math.max(1, p)); store.set("mushaf13_page", P);
+  const pg = $("page");
+  let data; try { data = (await load(chunkOf(P)))[P]; } catch (e) { pg.innerHTML = `<div class="ld">Couldn't load this page. Check your internet and <a href="#" onclick="show(P);return false">try again</a>.</div>`; return; }
+  load(chunkOf(P) + 1).catch(() => {}); load(chunkOf(P) - 1).catch(() => {});
+  const s = surahOf(P), j = juzOf(P), q = QS[s - 1];
+  let h = `<div class="frame"><div class="hd"><span>${PARA[j - 1]} ${AR(j)}</span><span class="pn">${P}</span><span>${q[0]} ${AR(s)}</span></div>`;
+  for (const L of data) {
+    if (L[0] === "s") { const n = L[1], r = QS[n - 1]; h += `<div class="ln sn" data-k="sn"><small>اٰیَاتُهَا ${AR(r[4])}</small><b>سُوْرَةُ ${r[0]}</b><small>${r[3] === "d" ? "مَدَنِیَّةٌ" : "مَکِّیَّةٌ"}</small></div>`; }
+    else if (L[0] === "b") h += `<div class="ln c bs">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</div>`;
+    else h += `<div class="ln${L[0] ? " c" : ""}">${L[1].map(wd).join("")}</div>`;
+  }
+  pg.innerHTML = h + "</div>";
+  fit();
+  $("pgn").textContent = `${P} / 847`; $("title").innerHTML = `${q[1]}<small>Juz ${j} · Page ${P}</small>`;
+  $("bMark").classList.toggle("on", store.get("mushaf13_marks", []).includes(P));
+  if (dir) window.scrollTo({top:0});
+}
+/* a word; ayah-ends that close a ruku carry U+06E0, which the font draws as a solid black blob at small sizes.
+   Drop it and draw a clear ruku sign (ع) above the ayah circle instead. */
+function wd(w) { if (w.includes("\u06e0") && /[\uf500-\uf6ff]/.test(w)) return `<span class="rk">${esc(w.replace(/\u06e0/g, ""))}<i class="rkm">ع</i></span>`; return `<span>${esc(w)}</span>`; }
+function fit() {
+  const fr = document.querySelector(".frame"); if (!fr) return; const lines = [...fr.querySelectorAll(".ln:not(.sn)")];
+  const avail = fr.clientWidth - 6, B = 40, GAP = ".12em", LH = 1.62; fr.style.fontSize = B + "px";
+  const nat = lines.map(l => { l.style.transform = ""; l.style.width = ""; l.style.justifyContent = "flex-start"; l.style.gap = l.classList.contains("c") ? ".28em" : GAP; const w = l.scrollWidth; l.style.justifyContent = ""; l.style.gap = ""; return w; });
+  const ws = nat.filter(w => w > 0).sort((a, b) => b - a); if (!ws.length) return;
+  /* size the text for the typical long line; lines that are a little longer get squeezed slightly (max 9%), like the printed page */
+  const ref = ws[Math.min(ws.length - 1, 2)]; let k = Math.min(avail / ref, avail / (ws[0] * 0.91));
+  const F = Math.max(12, Math.floor(B * k * 10) / 10); fr.style.fontSize = F + "px";
+  lines.forEach((l, i) => { l.style.height = (F * LH) + "px"; const w = nat[i] * F / B;
+    if (w > avail) { l.style.justifyContent = "flex-start"; l.style.gap = l.classList.contains("c") ? ".28em" : GAP; l.style.width = w + "px"; l.style.transformOrigin = "left center"; l.style.transform = `scaleX(${(avail / w).toFixed(4)})`; } });
+  fr.querySelectorAll(".sn").forEach(l => { l.style.height = (F * 1.9) + "px"; l.style.fontSize = F * 1.05 + "px"; });
+}
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fit, 120); });
+const next = () => { if (P < 847) show(P + 1, 1); }, prev = () => { if (P > 1) show(P - 1, 1); };
+$("bNext").onclick = next; $("bPrev").onclick = prev;
+addEventListener("keydown", e => { if (e.key === "ArrowLeft") next(); if (e.key === "ArrowRight") prev(); });
+(() => { let x0 = 0, y0 = 0; const pg = $("page");
+  pg.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  pg.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) dx > 0 ? next() : prev(); }, {passive:true}); })();
+$("bNight").onclick = () => { const d = document.body.classList.toggle("dark"); store.set("mushaf_dark", d); };
+$("bMark").onclick = () => { let m = store.get("mushaf13_marks", []); if (m.includes(P)) { m = m.filter(x => x !== P); toast("Bookmark removed"); } else { m.unshift(P); toast(`Page ${P} bookmarked`); } store.set("mushaf13_marks", m); $("bMark").classList.toggle("on", m.includes(P)); };
+/* index sheet */
+let tabT = "s";
+function list() { const L = $("list");
+  if (tabT === "s") L.innerHTML = QS.map((q, i) => `<div class="it" data-p="${META.surah[i]}"><span class="n">${i + 1}</span><span class="t">${q[1]}<small>${q[2]} · ${q[4]} ayahs</small></span><span class="a">${q[0]}</span><span class="p">p.${META.surah[i]}</span></div>`).join("");
+  if (tabT === "j") L.innerHTML = PARA.map((n, i) => `<div class="it" data-p="${META.juz[i]}"><span class="n">${i + 1}</span><span class="t">Juz ${i + 1}<small>Para ${i + 1}</small></span><span class="a">${n}</span><span class="p">p.${META.juz[i]}</span></div>`).join("");
+  if (tabT === "m") { const m = store.get("mushaf13_marks", []); L.innerHTML = m.length ? m.map(p => `<div class="it" data-p="${p}"><span class="n">★</span><span class="t">Page ${p}<small>${QS[surahOf(p) - 1][1]} · Juz ${juzOf(p)}</small></span><span class="p">p.${p}</span></div>`).join("") : `<p class="ld" style="padding:30px 0">Tap the bookmark on any page to keep it here.</p>`; }
+}
+$("bIdx").onclick = () => { $("sheet").classList.add("on"); list(); };
+$("sheet").onclick = e => { if (e.target.id === "sheet") $("sheet").classList.remove("on"); const it = e.target.closest(".it"); if (it) { $("sheet").classList.remove("on"); show(+it.dataset.p, 1); } const t = e.target.closest("[data-t]"); if (t) { tabT = t.dataset.t; document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b === t)); list(); } };
+$("goBtn").onclick = () => { const v = +$("gopg").value; if (v >= 1 && v <= 847) { $("sheet").classList.remove("on"); show(v, 1); } else toast("Enter a page from 1 to 847"); };
+/* audio: play from the first ayah on this page and keep going, turning pages */
+const QSTART = (() => { const a = [0]; QS.forEach(c => a.push(a[a.length - 1] + c[4])); return a; })();
+const A = new Audio(); let AP = null;
+const aurl = (s, a) => `https://cdn.islamic.network/quran/audio/128/ar.alafasy/${QSTART[s - 1] + a}.mp3`;
+const pageOfAyah = (s, a) => { for (let p = P; p <= 847; p++) { const l = META.last[p].split(":").map(Number); if (s < l[0] || (s === l[0] && a <= l[1])) return p; } return 847; };
+function playAyah(s, a) { AP = {s, a}; A.src = aurl(s, a); A.play().catch(() => { stopA(); toast("Tap play again to start"); }); const pp = pageOfAyah(s, a); if (pp !== P) show(pp, 1); setPlayIcon(true); }
+function stopA() { A.pause(); AP = null; setPlayIcon(false); }
+A.onended = () => { if (!AP) return; let {s, a} = AP; a++; if (a > QS[s - 1][4]) { s++; a = 1; } if (s > 114) return stopA(); playAyah(s, a); };
+A.onerror = () => { if (AP) { stopA(); toast("Couldn't play audio. Check your internet."); } };
+function setPlayIcon(on) { $("bPlay").classList.toggle("on", on); $("bPlay").innerHTML = on ? '<svg viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg>'; }
+$("bPlay").onclick = () => { if (AP) return stopA(); const f = META.first[P].split(":").map(Number); playAyah(f[0], f[1]); toast("Mishary Alafasy · tap again to stop"); };
+/* go */
+fetch("meta.json").then(r => r.json()).then(m => { META = m; return document.fonts.load('40px "IndoPak"'); }).then(() => show(P)).catch(() => { $("page").innerHTML = `<div class="ld">Couldn't load the Qur'an. Check your internet and reload.</div>`; });
+</script></body></html>

@@ -464,6 +464,21 @@ article p.en,article p.urtr{white-space:pre-line}
 .wsty span{width:100%;aspect-ratio:1/1;border-radius:12px;border:2px solid transparent;box-shadow:0 4px 12px #0002}.wsty button.on span{border-color:var(--teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--teal) 35%,transparent)}
 .wallbtn{display:inline-flex;align-items:center;gap:8px;margin:12px auto 0;padding:10px 18px;border-radius:30px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:700;font-size:14px}.wallbtn svg{width:17px;height:17px;color:var(--accent)}
 .duaonly{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:6px 8px 6px 14px;font-weight:700;font-size:14px;color:var(--fg)}.duaonly .switch{pointer-events:none}.duaonly.on{border-color:var(--teal)}
+
+.qplay{margin-top:2px}.qplay button{display:flex;align-items:center;justify-content:center;gap:8px}.qplay svg{width:18px;height:18px}
+.iconbtn.qpa svg{width:19px;height:19px}.iconbtn.qpa.on{background:var(--teal);color:#fff;border-radius:50%}
+.ayah.qplaying{background:color-mix(in srgb,var(--teal) 10%,transparent);border-radius:16px;box-shadow:inset 3px 0 0 var(--teal)}
+#qpbar{position:fixed;left:50%;transform:translateX(-50%);width:min(448px,calc(100% - 24px));bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;align-items:center;gap:4px;
+ background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:8px 8px 8px 12px;box-shadow:0 14px 34px #0003}
+#tabbar[hidden] ~ #qpbar{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.qpinfo{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left;color:var(--fg)}
+.qpinfo b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qpinfo small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qpdot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}.qpdot.pl{background:var(--teal);box-shadow:0 0 0 4px color-mix(in srgb,var(--teal) 25%,transparent)}.qpdot.ld{background:var(--accent);animation:qpld 1s infinite}
+@keyframes qpld{50%{opacity:.3}}
+.qpb{width:38px;height:38px;border-radius:50%;border:0;background:none;color:var(--fg);display:flex;align-items:center;justify-content:center;flex:none}.qpb svg{width:19px;height:19px}
+.qpb.big{width:44px;height:44px;background:var(--teal);color:#fff}.qpb.big svg{width:20px;height:20px}
+body.qpon #app{padding-bottom:180px}
+.mushafcard{text-decoration:none;color:var(--fg)}.sltiles + .mushafcard,.tiles + .mushafcard{margin-top:12px}
 </style>
 
 </head>
@@ -857,7 +872,7 @@ ayahRef(it,k){const m=/quran\.com\/(\d+)\/(\d+)(?:-(\d+))?/.exec(it.url||"");if(
    box=`<div class="ayx">${view.ayxErr?`Couldn't load the Qur'an. Check your internet. <button class="pill" data-ayx="${k}" data-retry="1">Try again</button>`:"Loading…"}</div>`}
   else{const T=QURAN.tr[tr],rows=[];for(let v=a;v<=b;v++){const ar=(QURAN.ar.s[s-1]||[])[v-1];if(!ar)continue;let t=((T.s[s-1]||[])[v-1]||[""])[0].replace(/^\(\d+\)\s*/,"").replace(/\[\d+\]/g,"");
    rows.push(`<p class="ayar" lang="ar" style="font-family:'Amiri Quran','Amiri',serif;font-size:${Math.round(26*(S.fontSize||1))}px">${ar} <span class="aend">﴿${v.toLocaleString("ar-EG")}﴾</span></p><p class="aytr" dir="${T.dir}" style="${T.dir==="rtl"?"font-family:'Noto Naskh Arabic',serif;font-size:17px":""}">${esc(t)}</p>`)}
-   box=`<div class="ayx">${rows.join("")}<button class="pill" data-sl-surah="${s}" data-ayah="${a}">${ic("book-open")} Open Surah ${esc((QS[s-1]||[])[1]||"")}</button></div>`}}
+   box=`<div class="ayx">${rows.join("")}<div class="row" style="gap:8px;flex-wrap:wrap"><button class="pill" data-qdua="${s}:${a}:${b}">${ic("volume-2")} Listen</button><button class="pill" data-sl-surah="${s}" data-ayah="${a}">${ic("book-open")} Open Surah ${esc((QS[s-1]||[])[1]||"")}</button></div></div>`}}
  return `<button class="src ayxbtn" data-ayx="${k}">${esc(it.ref)} · ${open?"Hide":"Read ayah"}${ic(open?"chevron-up":"chevron-down")}</button>${box}`},
 hasOpen(cid){const c=CAT[cid];return !!(!S.duaOnly&&c&&(c.names||[]).length&&SALAWAT[c.sal])},
 opening(){const ids=view.ids,c=CAT[view.cat],all=ids.length,dc=doneList(view.cat).filter(x=>ids.includes(x)).length,p=Math.round(dc/all*100),fs=S.fontSize,
@@ -999,7 +1014,7 @@ function render(){applyTheme();if(S.lang==="both")S.lang="en";
  const tabs=["home","fav","explore","salah","account"];const active=tabs.includes(view.name)?view.name:(view.name==="reader"?null:(stack.find(s=>tabs.includes(s.name))||{}).name);
  document.getElementById("tabbar").hidden = view.name==="reader";
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===active));
- app.dataset.view=view.name;app.innerHTML=V[view.name]();icons();
+ app.dataset.view=view.name;app.innerHTML=V[view.name]();icons();try{document.dispatchEvent(new Event("munajat:render"))}catch(e){}
  const q=document.getElementById("q");if(q){q.addEventListener("input",e=>{view.q=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById("q");n.focus();n.setSelectionRange(pos,pos)});if(view.focus){q.focus();view.focus=false}}
  const need=document.getElementById("need");if(need)need.addEventListener("input",e=>view.need=e.target.value);
  const pd=document.getElementById("perDay");if(pd){pd.addEventListener("input",e=>{S.perDay=+e.target.value;save();render()});pd.addEventListener("change",syncReminders)}
@@ -1190,7 +1205,7 @@ V.reader = function () {
   : `<div class="practice"><div class="label">${ic("hand-heart")}What to do</div>${S.lang === "ur" && d.ur ? `<p lang="ur" dir="rtl" class="urtr" style="font-size:${Math.round(19 * fs)}px">${esc(d.ur)}</p>` : `<p style="font-size:${Math.round(18 * fs)}px">${esc(S.lang !== "en" && HI[d.id] ? HI[d.id] : (d.tl || d.t))}</p>`}${d.en ? `<p class="muted">${esc(d.en)}</p>` : ""}</div>`}
   ${d.count || d.virtue ? `<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px">${d.count ? `<span class="tag2">${ic("repeat")}${esc(d.count)}</span>` : ""}</div>${d.virtue ? `<div class="virtue">${ic("award")}<span>${esc(d.virtue)}</span></div>` : ""}` : ""}
   <div class="src">${esc(d.ref)}</div>
-  ${d.ar ? `<div style="text-align:center"><button class="wallbtn" data-wall="${d.id}">${ic("image")} Make wallpaper</button></div>` : ""}
+  ${d.ar ? `<div style="text-align:center;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${typeof qRefOf === "function" && qRefOf(d.ref) ? `<button class="wallbtn" data-qdua="${qRefOf(d.ref).join(":")}">${ic("volume-2")} Listen</button>` : ""}<button class="wallbtn" data-wall="${d.id}">${ic("image")} Make wallpaper</button></div>` : ""}
   ${d.note ? `<p class="dnote">${esc(d.note)}</p>` : ""}
   ${S.showWords && (WORDS[d.id] || []).length ? `<div class="words"><div class="label">${ic("languages")}Key words</div>${WORDS[d.id].map(w => V.wordRow(w)).join("")}</div>` : ""}</article></div>
   <div class="readerbar"><div class="inner"><button class="round" data-step="-1" ${i === 0 ? "disabled" : ""} aria-label="Previous">${ic("arrow-left")}</button>
@@ -1420,7 +1435,7 @@ salah() {
    <button class="sltile" data-sl2="hijri"><span class="clay sm" style="--c:#0f9d7a;--k:5">${ic("calendar-days")}</span><b>Calendar</b></button>
    <button class="sltile" data-sl2="tasbih"><span class="clay sm" style="--c:#c9952e;--k:6">${ic("circle-dot")}</span><b>Tasbih</b></button>
    <button class="sltile" data-sl2="challenges"><span class="clay sm" style="--c:#6366f1;--k:7">${ic("trophy")}</span><b>Challenges</b></button>
-   <button class="sltile" data-sl2="dw"><span class="clay sm" style="--c:#e0613d;--k:8">${ic("languages")}</span><b>Dua Words</b></button></div>`;
+   <button class="sltile" data-sl2="dw"><span class="clay sm" style="--c:#e0613d;--k:8">${ic("languages")}</span><b>Dua Words</b></button></div><a class="card item mushafcard" href="mushaf/"><span class="clay sm" style="--c:#1f5c4a;--k:3">${ic("book-open-text")}</span><div class="t">16-line Indian Qur'an (Taj)<small>Page by page, like your printed mushaf · IndoPak script</small></div>${ic("chevron-right", "class='chev'")}</a>`;
   const qc = S.qLast && QS[S.qLast.s - 1] ? `<button class="card item" data-sl-surah="${S.qLast.s}" data-ayah="${S.qLast.a || 1}">${ic("bookmark")}<div class="t">Continue the Qur'an<small>${esc(QS[S.qLast.s - 1][1])} · Ayah ${S.qLast.a || 1}</small></div>${ic("chevron-right", "class='chev'")}</button>` : "";
   const head = `<div><h1 class="big">Salah</h1><p class="muted" style="font-size:16px;margin:6px 0 0">${esc(hijri())}</p></div>`;
   if (!S.loc) return `<div class="stack" style="gap:22px">${head}${tiles}
@@ -1479,6 +1494,7 @@ quran() {
   const qc = S.qLast && QS[S.qLast.s - 1] ? `<button class="card item" data-sl-surah="${S.qLast.s}" data-ayah="${S.qLast.a || 1}">${ic("bookmark")}<div class="t">Continue reading<small>${esc(QS[S.qLast.s - 1][1])} · Ayah ${S.qLast.a || 1}</small></div>${ic("chevron-right", "class='chev'")}</button>` : "";
   return `<div class="stack" style="gap:18px">${backBtn()}
    <div><h1 class="sec">The Noble Qur'an</h1><p class="muted" style="margin:6px 0 0">114 surahs · Arabic with translation</p></div>
+   ${q ? "" : `<a class="card item mushafcard" href="mushaf/"><span class="clay sm" style="--c:#1f5c4a;--k:3">${ic("book-open-text")}</span><div class="t">16-line Indian Qur'an (Taj)<small>Page by page, like your printed mushaf · IndoPak script</small></div>${ic("chevron-right", "class='chev'")}</a>`}
    <input class="field" id="qsurah" placeholder="Search surah name or number" value="${esc(view.qs || "")}" autocomplete="off">
    ${q ? "" : qc}
    <div class="card">${rows.map(({c, n}) => `<button class="item surahrow" data-sl-surah="${n}"><span class="snum">${n}</span><div class="t">${esc(c[1])}<small>${esc(c[2])} · ${c[3] === "k" ? "Makki" : "Madani"} · ${c[4]} ayahs</small></div><span class="sar">${c[0]}</span></button>`).join("") || `<div class="empty">No surah found</div>`}</div></div>`;
@@ -1489,7 +1505,7 @@ surah() {
   if (need && !view.qerr && !view.qloading) { view.qloading = true; qLoad(tr).then(() => { view.qloading = false; render(); }).catch(() => { view.qloading = false; view.qerr = true; render(); }); }
   const top = `${backBtn()}<div class="row between"><div><div class="eyebrow">Surah ${n} · ${c[3] === "k" ? "Makki" : "Madani"} · ${c[4]} ayahs</div><h1 class="sec">${esc(c[1])}</h1><div class="muted" style="font-weight:600">${esc(c[2])}</div></div><div class="sar" style="font-size:34px">${c[0]}</div></div>
    <div class="vt"><button class="${S.qMode === "swipe" ? "" : "on"}" data-qmode="list">${ic("list")}List</button><button class="${S.qMode === "swipe" ? "on" : ""}" data-qmode="swipe">${ic("gallery-horizontal")}Swipe</button></div>
-   <div class="segs qtr">${[["en", "English"], ["hi", "हिन्दी"], ["ur", "اردو"], ["off", "Arabic only"]].map(([k, l]) => `<button class="pill ${tr === k ? "on" : ""}" data-qtr="${k}">${l}</button>`).join("")}</div>`;
+   <div class="segs qtr">${[["en", "English"], ["hi", "हिन्दी"], ["ur", "اردو"], ["off", "Arabic only"]].map(([k, l]) => `<button class="pill ${tr === k ? "on" : ""}" data-qtr="${k}">${l}</button>`).join("")}</div>${typeof qpTop === "function" ? qpTop(n) : ""}`;
   if (need) return `<div class="stack" style="gap:18px">${top}<div class="empty card">${view.qerr ? `Couldn't load the Qur'an. Check your internet and try again. Once a surah has opened, it works offline.<div style="margin-top:14px"><button class="ghost" data-qretry="1">Try again</button></div>` : "Loading the Qur'an…"}</div></div>`;
   const A = QURAN.ar.s[n - 1], T = tr === "off" ? null : QURAN.tr[tr], BIS = QURAN.ar.s[0][0];
   const arF = S.arFont === "Amiri" || !AR_FONTS[S.arFont] ? "'Amiri Quran','Amiri',serif" : AR_FONTS[S.arFont], trF = TX_FONTS[S.trFont] || TX_FONTS.Manrope, fs = S.fontSize || 1;
@@ -1502,7 +1518,7 @@ surah() {
     const last = i === N - 1;
     return `<div class="stack" style="gap:14px">${top}
      <div class="qsw" id="qsw"><div class="scard" id="qcard">
-      <div class="stop"><span class="anum">${n}:${i + 1}</span><span class="row" style="gap:4px"><button class="iconbtn qmark ${(S.qMarks || []).some(m => m.s === n && m.a === i + 1) ? "on" : ""}" data-qmark="${i + 1}" aria-label="Bookmark ayah" style="width:38px;height:38px">${ic("bookmark")}</button><button class="iconbtn" data-qshare="${i + 1}" aria-label="Share ayah" style="width:38px;height:38px">${ic("share-2")}</button></span></div>
+      <div class="stop"><span class="anum">${n}:${i + 1}</span><span class="row" style="gap:4px">${typeof qpBtn === "function" ? qpBtn(n, i + 1) : ""}<button class="iconbtn qmark ${(S.qMarks || []).some(m => m.s === n && m.a === i + 1) ? "on" : ""}" data-qmark="${i + 1}" aria-label="Bookmark ayah" style="width:38px;height:38px">${ic("bookmark")}</button><button class="iconbtn" data-qshare="${i + 1}" aria-label="Share ayah" style="width:38px;height:38px">${ic("share-2")}</button></span></div>
       <div class="sbody">${showBis && i === 0 ? `<div class="bis" style="font-family:${arF};font-size:24px">${BIS}</div>` : ""}
        <div class="sar2" style="font-family:${arF};font-size:${afs}px">${text} <span class="aend">﴿${(i + 1).toLocaleString("ar-EG")}﴾</span></div>
        ${t ? `<div class="str2" dir="${T.dir}" style="font-family:${T.dir === "rtl" ? "'Noto Naskh Arabic',serif" : trF};font-size:${Math.round(16.5 * fs)}px">${esc(t[0].replace(/^\(\d+\)\s*/, ""))}</div>${t[1] ? `<details class="anote"><summary>Notes</summary><div dir="${T.dir}">${esc(t[1])}</div></details>` : ""}` : ""}</div></div></div>
@@ -1514,7 +1530,7 @@ surah() {
   }
   const ay = A.map((a, i) => { let text = a; if (showBis && i === 0 && text.startsWith(BIS)) text = text.slice(BIS.length).trim();
     const t = T && T.s[n - 1][i], mark = (S.qMarks || []).some(m => m.s === n && m.a === i + 1);
-    return `<div class="ayah" id="a${i + 1}"><div class="row between"><span class="anum">${n}:${i + 1}</span><button class="iconbtn qmark ${mark ? "on" : ""}" data-qmark="${i + 1}" aria-label="Bookmark ayah">${ic("bookmark")}</button></div>
+    return `<div class="ayah" id="a${i + 1}"><div class="row between"><span class="anum">${n}:${i + 1}</span><span class="row" style="gap:2px">${typeof qpBtn === "function" ? qpBtn(n, i + 1) : ""}<button class="iconbtn qmark ${mark ? "on" : ""}" data-qmark="${i + 1}" aria-label="Bookmark ayah">${ic("bookmark")}</button></span></div>
      <div class="aar" style="font-family:${arF};font-size:${Math.round(28 * fs)}px">${text} <span class="aend">﴿${(i + 1).toLocaleString("ar-EG")}﴾</span></div>
      ${t ? `<div class="atr" dir="${T.dir}" style="font-family:${T.dir === "rtl" ? "'Noto Naskh Arabic',serif" : trF};font-size:${Math.round(16 * fs)}px">${esc(t[0].replace(/^\(\d+\)\s*/, ""))}</div>${t[1] ? `<details class="anote"><summary>Notes</summary><div dir="${T.dir}">${esc(t[1])}</div></details>` : ""}` : ""}</div>`; }).join("");
   return `<div class="stack" style="gap:18px">${top}
@@ -2217,6 +2233,70 @@ document.addEventListener("click", async e => {
     exitArmed = Date.now(); toast("Press back again to exit"); arm();
   });
 })();
+</script>
+<script>
+/* ---------- Qur'an audio: ayah-by-ayah streaming (Islamic Network CDN, from EveryAyah). Nothing is stored on our servers. ---------- */
+const QREC = [["ar.alafasy", "Mishary Alafasy"], ["ar.abdulbasit", "Abdul Basit (Murattal)"], ["ar.husary", "Mahmoud Khalil Al-Husary"], ["ar.minshawi", "Muhammad Al-Minshawi"], ["ar.sudais", "Abdur-Rahman As-Sudais"]];
+const qRec = () => (QREC.find(r => r[0] === S.qRec) || QREC[0]);
+const QSTART = (() => { const a = [0]; QS.forEach(c => a.push(a[a.length - 1] + c[4])); return a; })();
+const qUrl = (s, a) => `https://cdn.islamic.network/quran/audio/128/${qRec()[0]}/${QSTART[s - 1] + a}.mp3`;
+const QA = new Audio(); QA.preload = "auto"; const QNEXT = new Audio(); QNEXT.preload = "auto";
+let QPL = null; // {s, a, from, to, playing, loading}
+function qpPlay(s, a, to) {
+  const N = QS[s - 1][4]; to = Math.min(to || N, N);
+  QPL = {s, a, to, playing:true, loading:true}; QA.src = qUrl(s, a); QA.play().catch(() => { QPL.playing = false; QPL.loading = false; qpUI(); toast("Tap play again to start the audio"); });
+  if (a < to) QNEXT.src = qUrl(s, a + 1);
+  qpMeta(); qpUI(); qpFollow();
+}
+function qpToggle() { if (!QPL) return; if (QA.paused) { QA.play().catch(() => {}); QPL.playing = true; } else { QA.pause(); QPL.playing = false; } qpUI(); qpFollow(); }
+function qpStep(d) { if (!QPL) return; const N = QS[QPL.s - 1][4], a = QPL.a + d; if (a < 1 || a > N) return; qpPlay(QPL.s, a, Math.max(QPL.to, a)); }
+function qpStop() { QA.pause(); QA.removeAttribute("src"); QPL = null; qpUI(); qpFollow(); }
+QA.addEventListener("playing", () => { if (QPL) { QPL.loading = false; QPL.playing = true; qpUI(); } });
+QA.addEventListener("waiting", () => { if (QPL) { QPL.loading = true; qpUI(); } });
+QA.addEventListener("ended", () => { if (!QPL) return; if (QPL.a < QPL.to) qpPlay(QPL.s, QPL.a + 1, QPL.to); else { qpStop(); render(); toast("Recitation finished"); } });
+QA.addEventListener("error", () => { if (!QPL) return; QPL.playing = false; QPL.loading = false; qpUI(); toast("Couldn't play the audio. Check your internet."); });
+function qpMeta() { if (!("mediaSession" in navigator) || !QPL) return; try {
+  navigator.mediaSession.metadata = new MediaMetadata({title:`${QS[QPL.s - 1][1]} · Ayah ${QPL.a}`, artist:qRec()[1], album:"Munajat · The Noble Qur'an", artwork:[{src:"icon-512.png", sizes:"512x512", type:"image/png"}]});
+  navigator.mediaSession.setActionHandler("play", () => qpToggle()); navigator.mediaSession.setActionHandler("pause", () => qpToggle());
+  navigator.mediaSession.setActionHandler("previoustrack", () => qpStep(-1)); navigator.mediaSession.setActionHandler("nexttrack", () => qpStep(1)); } catch (e) {} }
+function qpFollow() {
+  document.querySelectorAll(".ayah.qplaying").forEach(x => x.classList.remove("qplaying"));
+  document.querySelectorAll("[data-qplay].on").forEach(x => x.classList.remove("on"));
+  if (!QPL || view.name !== "surah" || view.s !== QPL.s) return;
+  if (S.qMode === "swipe") { if ((view.qi ?? 0) !== QPL.a - 1) { view.qi = QPL.a - 1; render(); } return; }
+  const el = document.getElementById("a" + QPL.a); if (el) { el.classList.add("qplaying"); const r = el.getBoundingClientRect(); if (r.top < 90 || r.bottom > innerHeight - 170) el.scrollIntoView({behavior:"smooth", block:"center"}); }
+  document.querySelectorAll("[data-qplay]").forEach(x => { const on = x.dataset.qplay === `${QPL.s}:${QPL.a}`; x.classList.toggle("on", on); const want = on && QPL.playing ? "pause" : "play"; if (x.dataset.ico !== want) { x.dataset.ico = want; x.innerHTML = ic(want); } }); icons();
+}
+function qpUI() {
+  let bar = document.getElementById("qpbar");
+  document.body.classList.toggle("qpon", !!QPL);
+  if (!QPL) { if (bar) bar.remove(); return; }
+  if (!bar) { bar = document.createElement("div"); bar.id = "qpbar"; document.body.appendChild(bar); }
+  bar.innerHTML = `<button class="qpinfo" data-qpgo="1"><span class="qpdot ${QPL.loading ? "ld" : QPL.playing ? "pl" : ""}"></span><span><b>${esc(QS[QPL.s - 1][1])} · ${QPL.s}:${QPL.a}</b><small>${esc(qRec()[1])}${QPL.loading ? " · loading…" : ""}</small></span></button>
+   <button class="qpb" data-qpstep="-1" aria-label="Previous ayah">${ic("skip-back")}</button><button class="qpb big" data-qptoggle="1" aria-label="${QPL.playing ? "Pause" : "Play"}">${ic(QPL.playing ? "pause" : "play")}</button><button class="qpb" data-qpstep="1" aria-label="Next ayah">${ic("skip-forward")}</button><button class="qpb" data-qpstop="1" aria-label="Stop">${ic("x")}</button>`;
+  icons();
+}
+function qpTop(n) { const on = QPL && QPL.s === n;
+  return `<div class="qplay row" style="gap:8px"><button class="primary" data-qpsurah="${n}" style="flex:1;width:auto">${ic(on && QPL.playing ? "pause" : "play")} ${on ? (QPL.playing ? "Pause" : "Resume") : "Play surah"}</button><button class="ghost" data-qrec="1" style="width:auto;flex:1;font-size:13.5px">${ic("mic")} ${esc(qRec()[1].split(" (")[0])}</button></div>`; }
+const qpBtn = (n, a) => `<button class="iconbtn qpa ${QPL && QPL.s === n && QPL.a === a ? "on" : ""}" data-qplay="${n}:${a}" aria-label="Play ayah ${a}">${ic("play")}</button>`;
+/* a Qur'an reference like "Quran 2:201" or "Qur'an 20:25–28" -> [s,a,b] (only when the dua is purely Qur'anic) */
+function qRefOf(ref) { if (!ref || !/qur/i.test(ref) || /bukhari|muslim|tirmidhi|dawud|majah|nasa|ahmad|hakim|ibn|adapted/i.test(ref)) return null;
+  const m = /(\d{1,3}):(\d{1,3})(?:\s*[–-]\s*(\d{1,3}))?/.exec(ref); if (!m) return null; const s = +m[1], a = +m[2], b = +(m[3] || m[2]);
+  if (s < 1 || s > 114 || a < 1 || b > QS[s - 1][4] || b < a || b - a > 12) return null; return [s, a, b]; }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-qplay],[data-qpsurah],[data-qrec],[data-qptoggle],[data-qpstep],[data-qpstop],[data-qpgo],[data-qdua]"); if (!b) return; e.stopPropagation(); const d = b.dataset;
+  if (d.qplay) { const [s, a] = d.qplay.split(":").map(Number); if (QPL && QPL.s === s && QPL.a === a) return qpToggle(); return qpPlay(s, a, QS[s - 1][4]); }
+  if (d.qpsurah) { const n = +d.qpsurah; if (QPL && QPL.s === n) { qpToggle(); return render(); }
+    const st = S.qMode === "swipe" ? (view.qi ?? 0) + 1 : 1; qpPlay(n, st, QS[n - 1][4]); return render(); }
+  if (d.qdua) { const [s, a, z] = d.qdua.split(":").map(Number); if (QPL && QPL.s === s && QPL.a >= a && QPL.a <= z) { qpToggle(); return; } return qpPlay(s, a, z); }
+  if (d.qrec) return choose("Reciter", "qRec", QREC.map(r => r[0]), o => QREC.find(r => r[0] === o)[1]);
+  if (d.qptoggle) return qpToggle();
+  if (d.qpstep) return qpStep(+d.qpstep);
+  if (d.qpstop) { qpStop(); return render(); }
+  if (d.qpgo && QPL) { if (view.name === "surah" && view.s === QPL.s) return qpFollow(); return go("surah", {s:QPL.s, a:QPL.a, qi:QPL.a - 1}); }
+}, true);
+document.addEventListener("munajat:render", () => qpFollow());
+
 </script>
 </body>
 </html>

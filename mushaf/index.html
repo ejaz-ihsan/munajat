@@ -14,16 +14,17 @@ body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"
 .bar a,.bar button{color:inherit;background:none;border:0;font:inherit;display:flex;align-items:center;justify-content:center;height:40px;min-width:40px;border-radius:12px;text-decoration:none}
 .bar button.on{background:#ffffff22}.bar .t{flex:1;min-width:0;text-align:center;font-weight:700;font-size:15px;line-height:1.15}.bar .t small{display:block;font-weight:500;font-size:11.5px;opacity:.75}
 .bar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.wrap{max-width:560px;margin:0 auto;padding:10px 8px 110px}
-.page{background:var(--page);border-radius:6px;padding:8px;box-shadow:0 6px 24px #0002;position:relative;touch-action:pan-y}
-.frame{border:3px double var(--frame);outline:1px solid var(--frame);outline-offset:3px;padding:6px 8px 8px;position:relative}
+.wrap{max-width:900px;margin:0 auto;padding:8px 3px 110px}
+.page{background:var(--page);border-radius:6px;padding:4px;box-shadow:0 6px 24px #0002;position:relative;touch-action:pan-y pinch-zoom}
+.frame{border:3px double var(--frame);outline:1px solid var(--frame);outline-offset:2px;padding:4px 3px 6px;position:relative;overflow:hidden}
 .frame:before,.frame:after{content:"";position:absolute;width:10px;height:10px;background:var(--gold);transform:rotate(45deg);top:-8px;left:-8px}.frame:after{left:auto;right:-8px}
 .hd{display:flex;justify-content:space-between;align-items:center;direction:rtl;font-family:"IndoPak",serif;color:var(--frame);font-size:15px;padding:0 4px 4px;border-bottom:1px solid color-mix(in srgb,var(--frame) 40%,transparent);margin-bottom:2px}
+.rk{position:relative}.rkm{position:absolute;left:50%;top:-.46em;transform:translateX(-50%) scaleY(.84);font-style:normal;font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",Tahoma,serif;font-size:.42em;line-height:1;color:var(--frame);border:1px solid var(--frame);border-radius:50%;width:1.35em;height:1.35em;display:flex;align-items:center;justify-content:center;background:var(--page);-webkit-text-stroke:0}
 .ard{font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",Tahoma,sans-serif;font-size:.85em}
 .hd .pn{font-family:system-ui,sans-serif;font-weight:700;font-size:13px;color:var(--muted)}
 .ln{direction:rtl;font-family:"IndoPak",serif;white-space:nowrap;display:flex;justify-content:space-between;align-items:center;line-height:1;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
 .ln:last-child{border-bottom:0}.ln.c{justify-content:center;gap:.28em}
-.ln span{display:inline-block}
+.ln span{display:inline-block;-webkit-text-stroke:.012em currentColor;transform:scaleY(1.2)}
 .sn{margin:3px 0;border:2px solid var(--frame);border-radius:4px;display:flex;align-items:center;justify-content:space-between;direction:rtl;padding:0 8px;background:color-mix(in srgb,var(--frame) 9%,transparent);font-family:"IndoPak",serif;color:var(--frame)}
 .sn b{font-weight:400}.sn small{font-size:.5em;color:var(--muted)}
 .bs{justify-content:center}
@@ -45,7 +46,7 @@ body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"
 .ld{padding:80px 0;text-align:center;color:var(--muted)}
 </style></head><body>
 <div class="bar">
- <a href="../" aria-label="Back to Munajat"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
+ <a href="../" id="bBack" aria-label="Back to Munajat"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a>
  <button id="bIdx" aria-label="Surah and Juz list"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
  <div class="t" id="title">Qur'an<small>16 lines · Taj</small></div>
  <button id="bPlay" aria-label="Play this page"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg></button>
@@ -55,13 +56,14 @@ body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"
 <div class="wrap">
  <div class="page" id="page"><div class="ld">Loading…</div></div>
  <div class="ft"><button id="bNext">‹ Next</button><span class="pg" id="pgn">1 / 548</span><button id="bPrev">Previous ›</button></div>
- <a class="cta" href="../">Munajat: a private conversation with Allah<small>440+ duas for every situation · Describe it · Dua wallpapers</small></a>
- <p class="credit">IndoPak text &amp; font by Ayman Siddiqui &amp; R. Siddiqua (QuranWBW.com / Quran.com), made for sadaqah jariyah. 16-line Taj Company layout from the <a href="https://qul.tarteel.ai" target="_blank" rel="noopener">Quranic Universal Library</a> (Tarteel). Recitation audio: Islamic Network / EveryAyah. This Qur'an is free for everyone.</p>
+
+
 </div>
 <div class="sheet" id="sheet"><div class="in">
  <div class="tabs"><button data-t="s" class="on">Surah</button><button data-t="j">Juz (Para)</button><button data-t="m">Bookmarks</button></div>
  <div class="go"><input id="gopg" type="number" min="1" max="548" placeholder="Go to page (1–548)" inputmode="numeric"><button id="goBtn">Go</button></div>
  <div class="list" id="list"></div>
+ <p class="credit" style="margin-top:8px;font-size:10.5px">IndoPak text &amp; font by Ayman Siddiqui &amp; R. Siddiqua (QuranWBW.com / Quran.com), made for sadaqah jariyah. 16-line Taj Company layout from the <a href="https://qul.tarteel.ai" target="_blank" rel="noopener">Quranic Universal Library</a> (Tarteel). Recitation audio: Islamic Network / EveryAyah. This Qur'an is free for everyone.</p>
 </div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -88,7 +90,7 @@ async function show(p, dir) {
   for (const L of data) {
     if (L[0] === "s") { const n = L[1], r = QS[n - 1]; h += `<div class="ln sn" data-k="sn"><small>اٰیَاتُهَا ${AR(r[4])}</small><b>سُوْرَةُ ${r[0]}</b><small>${r[3] === "d" ? "مَدَنِیَّةٌ" : "مَکِّیَّةٌ"}</small></div>`; }
     else if (L[0] === "b") h += `<div class="ln c bs">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِیْمِ</div>`;
-    else h += `<div class="ln${L[0] ? " c" : ""}">${L[1].map(w => `<span>${esc(w)}</span>`).join("")}</div>`;
+    else h += `<div class="ln${L[0] ? " c" : ""}">${L[1].map(wd).join("")}</div>`;
   }
   pg.innerHTML = h + "</div>";
   fit();
@@ -96,13 +98,19 @@ async function show(p, dir) {
   $("bMark").classList.toggle("on", store.get("mushaf_marks", []).includes(P));
   if (dir) window.scrollTo({top:0});
 }
+/* a word; ayah-ends that close a ruku carry U+06E0, which the font draws as a solid black blob at small sizes.
+   Drop it and draw a clear ruku sign (ع) above the ayah circle instead. */
+function wd(w) { if (w.includes("\u06e0") && /[\uf500-\uf6ff]/.test(w)) return `<span class="rk">${esc(w.replace(/\u06e0/g, ""))}<i class="rkm">ع</i></span>`; return `<span>${esc(w)}</span>`; }
 function fit() {
   const fr = document.querySelector(".frame"); if (!fr) return; const lines = [...fr.querySelectorAll(".ln:not(.sn)")];
-  const avail = fr.clientWidth - 16; const B = 40; fr.style.fontSize = B + "px";
-  let k = 1; lines.forEach(l => { if (l.classList.contains("c")) { l.style.justifyContent = "flex-start"; l.style.gap = ".28em"; } else { l.style.justifyContent = "flex-start"; l.style.gap = ".22em"; }
-    const w = l.scrollWidth; if (w > 0) k = Math.min(k, avail / w); l.style.justifyContent = ""; l.style.gap = ""; });
-  const F = Math.max(12, Math.floor(B * k * 0.985 * 10) / 10); fr.style.fontSize = F + "px";
-  lines.forEach(l => { l.style.height = (F * 2.05) + "px"; });
+  const avail = fr.clientWidth - 6, B = 40, GAP = ".12em", LH = 1.62; fr.style.fontSize = B + "px";
+  const nat = lines.map(l => { l.style.transform = ""; l.style.width = ""; l.style.justifyContent = "flex-start"; l.style.gap = l.classList.contains("c") ? ".28em" : GAP; const w = l.scrollWidth; l.style.justifyContent = ""; l.style.gap = ""; return w; });
+  const ws = nat.filter(w => w > 0).sort((a, b) => b - a); if (!ws.length) return;
+  /* size the text for the typical long line; lines that are a little longer get squeezed slightly (max 9%), like the printed page */
+  const ref = ws[Math.min(ws.length - 1, 2)]; let k = Math.min(avail / ref, avail / (ws[0] * 0.91));
+  const F = Math.max(12, Math.floor(B * k * 10) / 10); fr.style.fontSize = F + "px";
+  lines.forEach((l, i) => { l.style.height = (F * LH) + "px"; const w = nat[i] * F / B;
+    if (w > avail) { l.style.justifyContent = "flex-start"; l.style.gap = l.classList.contains("c") ? ".28em" : GAP; l.style.width = w + "px"; l.style.transformOrigin = "left center"; l.style.transform = `scaleX(${(avail / w).toFixed(4)})`; } });
   fr.querySelectorAll(".sn").forEach(l => { l.style.height = (F * 1.9) + "px"; l.style.fontSize = F * 1.05 + "px"; });
 }
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fit, 120); });

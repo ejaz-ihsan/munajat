@@ -1072,7 +1072,7 @@ const PAGES = {
 
 <h3>3. Sharing with service providers</h3>
 <p>We share personal data only with the following processors, to the extent necessary for the purposes above:</p>
-<p>• <b>Google Firebase</b> (Google LLC) — sign-in and secure cloud storage of your account and app data;<br>• <b>TagMango</b> — sales and payment processing;<br>• <b>GitHub Pages</b> (GitHub, Inc.) — hosting of the App;<br>• <b>Islamic Network / EveryAyah</b> — streaming of Qur'an audio;<br>• <b>OpenStreetMap</b> (Overpass and Nominatim services) — nearby masjid search using your coordinates;<br>• <b>Google Fonts</b> and public content delivery networks — fonts and code libraries.</p>
+<p>• <b>Google Firebase</b> (Google LLC) — sign-in and secure cloud storage of your account and app data;<br>• <b>TagMango</b> — sales and payment processing;<br>• <b>FormSubmit</b> — delivering your Help &amp; Support message to us by email, only if the App cannot save it in Google Firebase;<br>• <b>GitHub Pages</b> (GitHub, Inc.) — hosting of the App;<br>• <b>Islamic Network / EveryAyah</b> — streaming of Qur'an audio;<br>• <b>OpenStreetMap</b> (Overpass and Nominatim services) — nearby masjid search using your coordinates;<br>• <b>Google Fonts</b> and public content delivery networks — fonts and code libraries.</p>
 <p>Some of these providers process data outside India. Such transfers are made in accordance with the DPDP Act and any restrictions notified by the Government of India. We may also disclose personal data where required by law, court order or a lawful request of a government authority.</p>
 
 <h3>4. Storage and retention</h3>
@@ -2077,6 +2077,7 @@ V.tickets = function(){ return `<div class="stack" style="gap:18px"><button clas
  <div><h1 class="big">Support tickets</h1><p class="muted" style="margin:6px 0 0;line-height:1.5">Messages buyers send from Help &amp; Support. When you reply or mark something as added, the buyer gets a notification in their app.</p></div>
  <div class="segs">${[["open", "To do"], ["done", "Done"], ["ideas", "Ideas"], ["all", "All"]].map(([k, v]) => `<button data-tkfilter="${k}" class="${TK.filter === k ? "on" : ""}">${v}</button>`).join("")}</div>
  <button class="ghost" id="tkcopy" style="display:flex;gap:8px;align-items:center;justify-content:center">${ic("clipboard-copy")}Copy open dua &amp; topic ideas</button>
+ <button class="ghost" id="tkfsact" style="display:flex;gap:8px;align-items:center;justify-content:center">${ic("mail-check")}Turn on email backup (one time)</button>
  <div id="tklist" class="stack" style="gap:12px"><p class="muted" style="margin:0">Loading…</p></div></div>`; };
 const tkMatch = (x, f) => { const st = x.status || "open"; return f === "all" || (f === "open" && (st === "open" || st === "working")) || (f === "done" && (st === "added" || st === "resolved")) || (f === "ideas" && (x.type === "idea" || x.type === "dua" || x.type === "request")); };
 let TK_ALL = [];
@@ -2105,6 +2106,19 @@ function tkSheet(id){ const t = TK_ALL.find(d => d.id === id); if (!t) return; c
         if (mail && x.email) { const body = `Assalamu alaikum ${x.name || ""},\n\n${v}${topic && CAT[topic] ? `\n\nYou can find it in Munajat under “${CAT[topic].name}”.` : ""}\n\nYour message: "${(x.message || "").slice(0, 500)}"\n\nJazakAllahu khayran,\nMunajat`; location.href = `mailto:${encodeURIComponent(x.email)}?subject=${encodeURIComponent("Munajat: an update on your message")}&body=${encodeURIComponent(body)}`; }
       } catch (_) { toast("Couldn't save. Try again."); } }; }); }
 
+/* Send a Help & Support message. 1) Save it in the app (Firestore), retrying once with the basic fields only;
+   2) if the app database refuses or is unreachable, email it to the admin through FormSubmit, so no message is lost. */
+async function tkSend(m, type) {
+  const base = { uid: USER.uid, email: lc(USER.email), name: tkName(), type, message: m.slice(0, 2000), status: "open", reply: "", seen: true, created: firebase.firestore.FieldValue.serverTimestamp() };
+  const withTimeout = (pr, ms) => Promise.race([pr, new Promise((_, rej) => setTimeout(() => rej({code:"timeout"}), ms))]);
+  let err = null;
+  try { await withTimeout(db.collection("tickets").add(Object.assign({app:"web-" + CONTENT_VERSION}, base)), 12000); return "app"; } catch (e) { err = e; console.warn("Ticket save failed", e); }
+  if (err && err.code === "permission-denied") { try { await withTimeout(db.collection("tickets").add(base), 12000); return "app"; } catch (e) { err = e; console.warn("Ticket save (basic) failed", e); } }
+  try { const r = await withTimeout(fetch("https://formsubmit.co/ajax/ejaz.peace@gmail.com", { method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
+      body: JSON.stringify({ _subject:"Munajat · " + (TK_USER[type] || "Message") + " from " + tkName(), _template:"table", _captcha:"false", _replyto:USER.email,
+        Category:TK_USER[type] || type, Name:tkName(), Email:USER.email, Message:m.slice(0, 2000), App_error:(err && err.code) || "" }) }), 15000);
+    const j = await r.json().catch(() => ({})); if (r.ok && String(j.success) === "true") return "email"; err = {code:"email-" + (j.message ? "pending" : r.status)}; } catch (e) { console.warn("Email send failed", e); }
+  throw err || {code:"error"}; }
 const _render2 = render; render = function(){ _render2();
   if (view.name === "page" && view.p === "help" && USER) {
     document.querySelectorAll("[data-fbtype]").forEach(b => b.onclick = () => { TK.type = b.dataset.fbtype; document.querySelectorAll("[data-fbtype]").forEach(x => x.classList.toggle("on", x === b)); const ta = document.getElementById("fbmsg"); if (ta) { ta.placeholder = TK_PH[TK.type] || ""; ta.removeAttribute("data-i18n-done"); ta.__oplaceholder = ta.placeholder; if (window.i18nApply) i18nApply(); } });
@@ -2113,8 +2127,9 @@ const _render2 = render; render = function(){ _render2();
       if (m.length < 3) { info.style.color = "var(--danger)"; info.textContent = "Please write your message first."; return; }
       if (Date.now() - TK.last < 60000) { info.style.color = "var(--danger)"; info.textContent = "Please wait a minute before sending another message."; return; }
       send.disabled = true; info.style.color = ""; info.textContent = "Sending…";
-      try { await db.collection("tickets").add({ uid: USER.uid, email: lc(USER.email), name: tkName(), type: TK.type, message: m.slice(0, 2000), status: "open", reply: "", seen: true, created: firebase.firestore.FieldValue.serverTimestamp(), app: "web-" + CONTENT_VERSION });
-        TK.last = Date.now(); document.getElementById("fbmsg").value = ""; info.style.color = "var(--teal)"; info.textContent = "Sent. JazakAllahu khayran! You'll get a notification here when we reply."; loadMyTickets();
+      try { const how = await tkSend(m, TK.type);
+        TK.last = Date.now(); document.getElementById("fbmsg").value = ""; info.style.color = "var(--teal)";
+        info.textContent = how === "app" ? "Sent. JazakAllahu khayran! You'll get a notification here when we reply." : "Sent. JazakAllahu khayran! We'll reply to your email."; if (how === "app") loadMyTickets();
       } catch (e) { console.warn("Ticket send failed", e); info.style.color = "var(--danger)";
         const why = e && e.code === "permission-denied" ? "The app couldn't save your message (permission)." : (navigator.onLine === false || (e && e.code === "unavailable")) ? "You seem to be offline." : "Couldn't send right now (" + ((e && e.code) || "error") + ").";
         const mail = `mailto:ejaz.peace@gmail.com?subject=${encodeURIComponent("Munajat · " + (TK_USER[TK.type] || "Message") + " from " + tkName())}&body=${encodeURIComponent(m + "\n\n— " + tkName() + " (" + USER.email + ")")}`;
@@ -2123,7 +2138,11 @@ const _render2 = render; render = function(){ _render2();
     if (view.scrollMine === undefined && TK.unseen.length) view.scrollMine = true;
     loadMyTickets();
   }
-  if (view.name === "tickets") { loadTickets(); const c = document.getElementById("tkcopy"); if (c) c.onclick = async () => {
+  if (view.name === "tickets") { const fa = document.getElementById("tkfsact"); if (fa) fa.onclick = async () => { fa.disabled = true;
+      try { const r = await fetch("https://formsubmit.co/ajax/ejaz.peace@gmail.com", {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"}, body:JSON.stringify({_subject:"Munajat · email backup test", _captcha:"false", Message:"Test from the Munajat admin screen. If you see this, the email backup works."})});
+        const j = await r.json().catch(() => ({})); toast(String(j.success) === "true" ? "Email backup is on. A test email was sent." : "Check ejaz.peace@gmail.com and click “Activate Form” in the email from FormSubmit."); }
+      catch (_) { toast("Couldn't reach FormSubmit. Try again."); } fa.disabled = false; };
+    loadTickets(); const c = document.getElementById("tkcopy"); if (c) c.onclick = async () => {
       if (!TK_ALL.length) await loadTickets();
       const ideas = TK_ALL.map(d => d.data()).filter(x => (x.type === "idea" || x.type === "dua" || x.type === "request") && (x.status || "open") !== "added" && x.status !== "resolved");
       if (!ideas.length) return toast("No open ideas right now");

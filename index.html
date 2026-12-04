@@ -1545,7 +1545,7 @@ const AUTH_ERR = {
   "auth/network-request-failed": "No internet connection. Connect and try again."
 };
 const errMsg = e => AUTH_ERR[e && e.code] || "Something went wrong. Please try again.";
-function authShell(inner){ document.getElementById("tabbar").hidden = true;
+function authShell(inner){ window.__locked = true; document.getElementById("tabbar").hidden = true;
   app.innerHTML = `<div class="stack" style="gap:20px;padding-top:8vh;text-align:center;align-items:center">
   <img src="icon-192.png" alt="Munajat" width="92" height="92" style="width:92px;height:92px;border-radius:22px;border:1px solid rgba(227,183,104,.35);box-shadow:0 6px 20px rgba(0,0,0,.18)">
   <div><h1 class="big" style="margin:0">Munajat</h1><p style="margin:6px 0 0;font-family:'Shantell Sans',cursive;font-size:17px;font-weight:500;color:var(--accent)">A Private conversation with Allah</p></div>${inner}</div>`; icons(); }
@@ -1595,6 +1595,16 @@ function showNotBuyer(user){
   <button class="ghost" data-auth="logout">Log out</button></div>`);
   document.getElementById("nbretry").onclick = () => afterLogin(user);
 }
+/* Access is live: if the admin removes a buyer's email, that person is locked out at once (or the moment the app reconnects / is reopened). */
+let BUYER_UNSUB = null;
+function lockOut(user) { if (BUYER_UNSUB) { try { BUYER_UNSUB(); } catch (_) {} BUYER_UNSUB = null; }
+  USER = null; clearTimeout(syncT); try { localStorage.removeItem("munajat-ok"); localStorage.removeItem("munajat-okt"); } catch (_) {}
+  try { close(); } catch (_) {} stack = []; showNotBuyer(user); }
+function watchBuyer(user, email) { if (BUYER_UNSUB) { try { BUYER_UNSUB(); } catch (_) {} }
+  BUYER_UNSUB = db.collection("buyers").doc(email).onSnapshot({includeMetadataChanges:false}, d => { if (!d.exists && !d.metadata.fromCache) lockOut(user); }, e => { if (e && e.code === "permission-denied") lockOut(user); }); }
+document.addEventListener("visibilitychange", async () => { if (document.visibilityState !== "visible" || !USER || IS_ADMIN) return; const u = USER;
+  try { const d = await db.collection("buyers").doc(lc(u.email)).get({source:"server"}); if (!d.exists) lockOut(u); else try { localStorage.setItem("munajat-okt", String(Date.now())); } catch (_) {} }
+  catch (e) { if (e && e.code === "permission-denied") lockOut(u); } });
 async function afterLogin(user){
   if (!user.emailVerified) return showVerify(user);
   const email = lc(user.email); IS_ADMIN = email === ADMIN_EMAIL;
@@ -1604,12 +1614,14 @@ async function afterLogin(user){
     const snap = await db.collection("users").doc(user.uid).get();
     if (snap.exists && snap.data().state) { const nm = S.name; const lc = S.loc; S = Object.assign(structuredClone(DEF), JSON.parse(snap.data().state)); if (!S.name && nm) S.name = nm; if (lc) S.loc = lc; S.checks = S.checks || {}; S.learned = S.learned || []; _save(); }
     else { if (!S.name && user.displayName) S.name = user.displayName.split(" ")[0]; save(); }
-    try { localStorage.setItem("munajat-ok", user.uid); } catch (_) {}
+    try { localStorage.setItem("munajat-ok", user.uid); localStorage.setItem("munajat-okt", String(Date.now())); } catch (_) {}
+    if (!IS_ADMIN) try { watchBuyer(user, email); } catch (e) { console.warn("Buyer watch", e); }
   } catch (e) { console.warn(e);
     /* Only an internet problem may fall back to the last approved login on this phone. A refused access check never lets anyone in. */
     const net = navigator.onLine === false || (e && (e.code === "unavailable" || e.code === "deadline-exceeded"));
     let ok = null; try { ok = localStorage.getItem("munajat-ok"); } catch (_) {}
-    if (net && ok === user.uid) { USER = user; return start(); }
+    let okt = 0; try { okt = +localStorage.getItem("munajat-okt") || 0; } catch (_) {}
+    if (net && ok === user.uid && Date.now() - okt < 7 * 864e5) { USER = user; return start(); }
     authShell(`<p class="muted" style="max-width:340px;line-height:1.5">${net ? "Couldn't reach your account. Check your internet connection, then tap Try again." : "We couldn't confirm your access right now. Please tap Try again in a minute. If it keeps happening, message us on Instagram @ejaz_ahamed7."}</p><button class="primary" style="max-width:340px" id="retry">Try again</button><button class="ghost" style="max-width:340px" data-auth="logout">Log out</button>`); document.getElementById("retry").onclick = () => afterLogin(user); return; }
   start();
 }
@@ -1975,7 +1987,7 @@ V.names = function () {
    <div class="ngrid">${rows.map(({x, n}) => `<div class="ncard" data-nidx="${t}:${n - 1}" role="button"><span class="nnum">${n}</span><div class="nar">${x[0]}</div><b>${esc(x[1])}</b><div class="nen">${esc(x[2])}</div>${hi ? `<div class="nhi">${esc(x[3])}</div>` : ""}${x[4] ? `<div class="nref">${esc(x[4])}</div>` : ""}<span class="ntap">${ic("chevron-right")}</span></div>`).join("") || `<div class="empty">No name found</div>`}</div></div>`;
 };
 
-function start(){ document.getElementById("tabbar").hidden = false; stack = []; view = { name: "home" }; if (RET && RET.view) { view = RET.view; stack = RET.stack || []; RET_Y = RET.y || 0; RET = null; try { const dep = 1 + stack.length + (((stack[0] || view).name !== "home") ? 1 : 0); for (let k = 2; k <= dep; k++) history.pushState({mj:k}, ""); } catch (e) {} }
+function start(){ window.__locked = false; document.getElementById("tabbar").hidden = false; stack = []; view = { name: "home" }; if (RET && RET.view) { view = RET.view; stack = RET.stack || []; RET_Y = RET.y || 0; RET = null; try { const dep = 1 + stack.length + (((stack[0] || view).name !== "home") ? 1 : 0); for (let k = 2; k <= dep; k++) history.pushState({mj:k}, ""); } catch (e) {} }
   if (!started) { started = true; loadCachedContent(); cleanState(); syncReminders(); }
   render(); refreshContent(); setTimeout(checkNotes, 800); }
 auth.onAuthStateChanged(user => { if (user) afterLogin(user); else { USER = null; IS_ADMIN = false; started = false; try { localStorage.removeItem("munajat-ok"); } catch (_) {} showGate(); } });
@@ -2010,7 +2022,7 @@ const _render = render; render = function(){ _render();
   }
 };
 document.addEventListener("click", async e => { const b = e.target.closest("[data-rmbuyer]"); if (!b) return; const em = b.dataset.rmbuyer;
-  confirmSheet(`Remove ${em}? They'll be locked out the next time they open Munajat.`, "Remove", async () => { try { await db.collection("buyers").doc(em).delete(); toast("Removed"); loadBuyers(); } catch (err) { toast("Couldn't remove. Try again."); } }); });
+  confirmSheet(`Remove ${em}? They'll lose access to Munajat straight away.`, "Remove", async () => { try { await db.collection("buyers").doc(em).delete(); toast("Removed"); loadBuyers(); } catch (err) { toast("Couldn't remove. Try again."); } }); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && USER) refreshContent(); });
 
 /* ---------- Support tickets: a bridge between buyers and the admin ---------- */
@@ -2845,6 +2857,10 @@ document.addEventListener("click", e => {
     else if (g.phase === "quiz") { g.step++; if (g.step >= g.quiz.length) g.phase = "done"; }
     window.scrollTo(0, 0); return render(); }
 }, true);
+</script>
+<script>
+/* No app screen may draw over the login / "not on the buyer list" screens */
+(function () { const _r = render; render = function () { if (window.__locked) return; return _r.apply(this, arguments); }; })();
 </script>
 <script>
 /* ---------- App language (UI): English / Hinglish / Urdu. Translates rendered text; dua & Qur'an text follow their own language settings ---------- */

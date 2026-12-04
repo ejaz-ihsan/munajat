@@ -2146,7 +2146,7 @@ const _render2 = render; render = function(){ _render2();
     document.querySelectorAll("[data-fbtype]").forEach(b => b.onclick = () => { TK.type = b.dataset.fbtype; document.querySelectorAll("[data-fbtype]").forEach(x => x.classList.toggle("on", x === b)); const ta = document.getElementById("fbmsg"); if (ta) { ta.placeholder = TK_PH[TK.type] || ""; ta.removeAttribute("data-i18n-done"); ta.__oplaceholder = ta.placeholder; if (window.i18nApply) i18nApply(); } });
     const send = document.getElementById("fbsend"), info = document.getElementById("fbinfo");
     if (send) send.onclick = async () => { const m = (document.getElementById("fbmsg").value || "").trim();
-      if (m.length < 3) { info.style.color = "var(--danger)"; info.textContent = "Please write your message first."; return; }
+      if (!m) { info.style.color = "var(--danger)"; info.textContent = "Please write your message first."; return; }
       if (Date.now() - TK.last < 60000) { info.style.color = "var(--danger)"; info.textContent = "Please wait a minute before sending another message."; return; }
       send.disabled = true; info.style.color = ""; info.textContent = "Sending…";
       try { const how = await tkSend(m, TK.type);

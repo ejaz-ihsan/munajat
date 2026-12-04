@@ -42,12 +42,12 @@ img{max-width:100%}
   --fg:#10231e; --muted:#4d6660; --faint:#8aa29a; --accent:#a8741c; --accent-ink:#ffffff;
   --teal:#1f7f68; --danger:#c8392b; --tabbar:rgba(255,255,255,.94); color-scheme:light}
 *{box-sizing:border-box}
-html,body{height:100%}
+html{height:100%}body{min-height:100%;min-height:100dvh}
 body{background:var(--bg);color:var(--fg);font-family:var(--ui);-webkit-font-smoothing:antialiased;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.app{max-width:480px;margin:0 auto;padding-block:14px 130px;min-height:100%}
+.app{max-width:480px;margin:0 auto;padding-block:14px 130px;min-height:calc(100vh + env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));min-height:calc(100lvh + env(safe-area-inset-top,0px));box-sizing:border-box}
 .row{display:flex;align-items:center;gap:12px}
 .between{justify-content:space-between}
 .muted{color:var(--muted)}
@@ -163,7 +163,7 @@ a.src{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 a.src svg{width:13px;height:13px}
 .label{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--faint);text-transform:uppercase;margin-bottom:6px}
 .src{font-size:13px;font-weight:700;color:var(--teal)}
-.readerbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:linear-gradient(transparent,var(--bg) 30%);
+.readerbar{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;transform:translateZ(0);-webkit-transform:translateZ(0);background:linear-gradient(transparent,var(--bg) 30%);
   padding:30px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .readerbar .inner{max-width:480px;margin:0 auto;display:flex;gap:10px;align-items:center}
 .round{width:56px;height:56px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
@@ -171,7 +171,7 @@ a.src svg{width:13px;height:13px}
 .done{flex:1;height:56px;border-radius:14px;font-weight:800;font-size:17px;background:var(--accent);color:var(--accent-ink)}
 .done.ok{background:var(--teal);color:#fff}
 
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;pointer-events:none;
+.tabbar{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:20;transform:translateZ(0);pointer-events:none;
   padding:0 max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .tabbar .inner{pointer-events:auto;max-width:448px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
   background:var(--tabbar);border:1px solid var(--line);border-radius:20px;padding:6px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -534,6 +534,7 @@ html.ui-ur body{font-family:var(--ui),"Noto Naskh Arabic","Noto Nastaliq Urdu",s
 </style>
 
 <script src="i18n.js"></script>
+<script>/* keep the installed app in portrait */try{if(matchMedia("(display-mode: standalone)").matches&&screen.orientation&&screen.orientation.lock)screen.orientation.lock("portrait").catch(()=>{})}catch(e){}</script>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -779,7 +780,7 @@ function readHeart(text) { const T = heartNorm(text);
 function heartLang(){return S.lang==="en"?"en":"hi"}
 let GROUPS = [], ALIASES = {}, ORDER = {}, TITLES = {};
 const TT = (cid, d) => (TITLES[cid] && TITLES[cid][d.id]) || d.t;
-let CONTENT_VERSION = 5;
+let CONTENT_VERSION = 5, CONTENT_UPDATED = "";
 function useContent(c){
  if(!c||!Array.isArray(c.duas)||!Array.isArray(c.categories)||!c.duas.length) return false;
  DUAS=c.duas.map(d=>({id:d.id,t:d.title,cats:d.categories||[],ref:d.reference||"",ar:d.arabic||"",tl:d.transliteration||"",en:d.english||"",sec:d.section||"",note:d.note||"",count:d.count||"",virtue:d.virtue||"",practice:!!d.practice,how:d.how||"",ur:d.urdu||""}));
@@ -798,7 +799,7 @@ function useContent(c){
  DUA=Object.fromEntries(DUAS.map(d=>[d.id,d]));
  DAILY=(c.daily||[]).filter(id=>DUA[id]);
  if(Array.isArray(c.verses)&&c.verses.length) VERSES=c.verses.map(v=>[v.text,v.ref]);
- CONTENT_VERSION=c.version||0;
+ CONTENT_VERSION=c.version||0; CONTENT_UPDATED=c.updated||"";
  return true;
 }
 function cleanState(){S.goals=[...new Set(S.goals.map(g=>ALIASES[g]||g))].filter(g=>CAT[g]);S.saved=S.saved.filter(id=>DUA[id])}
@@ -809,7 +810,7 @@ async function refreshContent(){
   const r=await fetch(CONTENT_URL+"?t="+Date.now(),{cache:"no-store"});
   if(!r.ok) return;
   const c=await r.json();
-  if((c.version||0)<=CONTENT_VERSION) return;
+  if((c.version||0)<CONTENT_VERSION||((c.version||0)===CONTENT_VERSION&&(c.updated||"")===CONTENT_UPDATED)) return;
   const before=DUAS.length;
   if(!useContent(c)) return;
   try{localStorage.setItem("munajat-content",JSON.stringify(c))}catch(e){}
@@ -1959,7 +1960,7 @@ V.names = function () {
    <div class="ngrid">${rows.map(({x, n}) => `<div class="ncard" data-nidx="${t}:${n - 1}" role="button"><span class="nnum">${n}</span><div class="nar">${x[0]}</div><b>${esc(x[1])}</b><div class="nen">${esc(x[2])}</div>${hi ? `<div class="nhi">${esc(x[3])}</div>` : ""}${x[4] ? `<div class="nref">${esc(x[4])}</div>` : ""}<span class="ntap">${ic("chevron-right")}</span></div>`).join("") || `<div class="empty">No name found</div>`}</div></div>`;
 };
 
-function start(){ document.getElementById("tabbar").hidden = false; stack = []; view = { name: "home" }; if (RET && RET.view) { view = RET.view; stack = RET.stack || []; RET_Y = RET.y || 0; RET = null; }
+function start(){ document.getElementById("tabbar").hidden = false; stack = []; view = { name: "home" }; if (RET && RET.view) { view = RET.view; stack = RET.stack || []; RET_Y = RET.y || 0; RET = null; try { const dep = 1 + stack.length + (((stack[0] || view).name !== "home") ? 1 : 0); for (let k = 2; k <= dep; k++) history.pushState({mj:k}, ""); } catch (e) {} }
   if (!started) { started = true; loadCachedContent(); cleanState(); syncReminders(); }
   render(); refreshContent(); setTimeout(checkNotes, 800); }
 auth.onAuthStateChanged(user => { if (user) afterLogin(user); else { USER = null; IS_ADMIN = false; started = false; try { localStorage.removeItem("munajat-ok"); } catch (_) {} showGate(); } });
@@ -2001,6 +2002,9 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && US
 const TK = { type: "feedback", filter: "open", last: 0, unseen: [], toasted: false, mine: null };
 const TK_TYPES = { feedback: "Feedback", dua: "Corrections", personal: "Personal problem", problem: "Problem", idea: "Suggest a dua or topic", request: "New situation (Describe it)" };
 const TK_USER = { feedback: "Feedback", dua: "Corrections", personal: "Personal problem" };
+const TK_PH = { feedback: "What do you like about Munajat, and what can we make better? Any feature you wish it had?",
+  dua: "Which dua, translation, time or word has a mistake? Write the dua's name or topic and what should be corrected.",
+  personal: "Tell us what you are going through, in your own words. We'll reply with duas and guidance for your situation. Only the Munajat team reads this." };
 const TK_ST = { open: "Received", working: "Working on it", added: "Added to the app", resolved: "Answered" };
 const TK_ST_ADMIN = { open: "New", working: "Working on it", added: "Added to app", resolved: "Answered" };
 const tkDate = t => { try { const d = t && t.toDate ? t.toDate() : null; return d ? d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) + ", " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : "Just now"; } catch (_) { return ""; } };
@@ -2010,7 +2014,7 @@ window.helpExtra = function(){ if (!USER) return "";
   if (!TK_USER[TK.type]) TK.type = "feedback";
   return `<p class="muted" style="margin:0;line-height:1.55">Write to the Munajat team. We read every message and reply here in the app.</p><h2 class="sec" style="margin:8px 0 0;font-size:20px">Send us a message</h2>
   <div class="fb"><div class="fbtypes">${Object.entries(TK_USER).map(([k, v]) => `<button data-fbtype="${k}" class="${TK.type === k ? "on" : ""}">${v}</button>`).join("")}</div>
-   <textarea id="fbmsg" maxlength="2000" placeholder="Feedback: what you like or what we can improve. Corrections: a mistake in a dua, translation or time. Personal problem: tell us what you are going through and we'll suggest duas for it." style="min-height:120px"></textarea>
+   <textarea id="fbmsg" maxlength="2000" placeholder="${esc(TK_PH[TK.type] || TK_PH.feedback)}" style="min-height:140px"></textarea>
    <button class="primary" id="fbsend" style="display:flex;gap:8px;align-items:center;justify-content:center">${ic("send")} Send message</button>
    <p id="fbinfo" class="muted" style="margin:0;font-size:13px;min-height:18px;font-weight:600">Sent as ${esc(tkName())} (${esc(USER.email)}). You'll get a notification here when we reply or add it to the app.</p></div>
   <h2 class="sec" id="mymsgs" style="margin:8px 0 0;font-size:20px">My messages</h2>
@@ -2090,7 +2094,7 @@ function tkSheet(id){ const t = TK_ALL.find(d => d.id === id); if (!t) return; c
 
 const _render2 = render; render = function(){ _render2();
   if (view.name === "page" && view.p === "help" && USER) {
-    document.querySelectorAll("[data-fbtype]").forEach(b => b.onclick = () => { TK.type = b.dataset.fbtype; document.querySelectorAll("[data-fbtype]").forEach(x => x.classList.toggle("on", x === b)); });
+    document.querySelectorAll("[data-fbtype]").forEach(b => b.onclick = () => { TK.type = b.dataset.fbtype; document.querySelectorAll("[data-fbtype]").forEach(x => x.classList.toggle("on", x === b)); const ta = document.getElementById("fbmsg"); if (ta) { ta.placeholder = TK_PH[TK.type] || ""; ta.removeAttribute("data-i18n-done"); ta.__oplaceholder = ta.placeholder; if (window.i18nApply) i18nApply(); } });
     const send = document.getElementById("fbsend"), info = document.getElementById("fbinfo");
     if (send) send.onclick = async () => { const m = (document.getElementById("fbmsg").value || "").trim();
       if (m.length < 3) { info.style.color = "var(--danger)"; info.textContent = "Please write your message first."; return; }
@@ -2098,7 +2102,10 @@ const _render2 = render; render = function(){ _render2();
       send.disabled = true; info.style.color = ""; info.textContent = "Sending…";
       try { await db.collection("tickets").add({ uid: USER.uid, email: lc(USER.email), name: tkName(), type: TK.type, message: m.slice(0, 2000), status: "open", reply: "", seen: true, created: firebase.firestore.FieldValue.serverTimestamp(), app: "web-" + CONTENT_VERSION });
         TK.last = Date.now(); document.getElementById("fbmsg").value = ""; info.style.color = "var(--teal)"; info.textContent = "Sent. JazakAllahu khayran! You'll get a notification here when we reply."; loadMyTickets();
-      } catch (e) { console.warn("Ticket send failed", e); info.style.color = "var(--danger)"; info.textContent = e && e.code === "permission-denied" ? "Couldn't send: the app isn't allowed to save messages yet. Please tell the Munajat team (error: permission)." : (navigator.onLine === false || (e && e.code === "unavailable")) ? "You seem to be offline. Check your internet and try again." : "Couldn't send right now (" + ((e && e.code) || "error") + "). Please try again."; }
+      } catch (e) { console.warn("Ticket send failed", e); info.style.color = "var(--danger)";
+        const why = e && e.code === "permission-denied" ? "The app couldn't save your message (permission)." : (navigator.onLine === false || (e && e.code === "unavailable")) ? "You seem to be offline." : "Couldn't send right now (" + ((e && e.code) || "error") + ").";
+        const mail = `mailto:ejaz.peace@gmail.com?subject=${encodeURIComponent("Munajat · " + (TK_USER[TK.type] || "Message") + " from " + tkName())}&body=${encodeURIComponent(m + "\n\n— " + tkName() + " (" + USER.email + ")")}`;
+        info.innerHTML = `${esc(why)} <a href="${mail}" style="color:var(--accent);font-weight:800">Send it by email instead</a>`; }
       send.disabled = false; };
     if (view.scrollMine === undefined && TK.unseen.length) view.scrollMine = true;
     loadMyTickets();
@@ -2571,24 +2578,42 @@ document.addEventListener("click", async e => {
 
 </script>
 <script>
-/* ---------- Phone Back button: go to the previous page instead of closing the app ---------- */
+/* ---------- Phone Back button ----------
+   Every page opened inside the app gets its own browser history entry, created while the user is tapping
+   (Chrome on Android skips history entries that were not created by a tap, which used to close the app).
+   Back walks one step at a time: open sheet -> previous page -> Home -> "Do you want to exit?". */
 (function(){
   if (!window.history || !history.pushState) return;
-  let exitArmed = 0, leaving = false;
-  const arm = () => { try { history.pushState({munajat:1}, ""); } catch (e) {} };
-  try { history.replaceState({munajat:0}, ""); } catch (e) {}
-  arm();
-  window.addEventListener("popstate", () => {
+  const D = () => (history.state && typeof history.state.mj === "number") ? history.state.mj : 0;
+  const push = d => { try { history.pushState({mj:d}, ""); } catch (e) {} };
+  let homeJump = false, leaving = false;
+  try { history.replaceState({mj:0}, ""); } catch (e) {}
+  push(1);                                                     // Home sits one step above the exit point
+  /* any tap while we are at the exit point restores the guard (a tap makes it "real" for Chrome) */
+  document.addEventListener("pointerdown", () => { if (!leaving && D() === 0) push(1); }, true);
+  const _go = go, _back = back, _tab = tab;
+  go = function (name, params = {}, p = true) { _go(name, params, p); if (p) push(D() + 1); };
+  back = function () { if (D() > 1) history.back(); else { _back(); window.scrollTo(0, 0); } };
+  tab = function (name) { const d = D();
+    if (name === "home") { if (d > 1) { homeJump = true; history.go(-(d - 1)); } else _tab("home"); return; }
+    _tab(name); if (d <= 1) push(2); else try { history.replaceState({mj:d}, ""); } catch (e) {} };
+  window.addEventListener("popstate", () => { const d = D();
+    if (leaving) { history.back(); setTimeout(() => { try { window.close(); } catch (e) {} }, 300); return; }
     const L = document.getElementById("layer");
-    if (L && L.innerHTML.trim()) { close(); return arm(); }                       // close an open sheet first
-    if (typeof stack !== "undefined" && stack.length) { back(); window.scrollTo(0, 0); return arm(); }  // previous page
-    if (view && view.name !== "home" && document.querySelector(".tabbar")) { tab("home"); return arm(); } // other tab -> Home
-    if (leaving) { history.back(); setTimeout(() => { try { window.close(); } catch (e) {} }, 300); return; } // confirmed: leave the app
-    arm();                                                                       // on Home: ask before leaving
+    if (L && L.innerHTML.trim()) { close(); if (d >= 1) push(d + 1); else push(1); return; }          // close an open sheet first
+    if (homeJump) { homeJump = false; _tab("home"); return; }
+    if (d >= 1) {
+      if (typeof stack !== "undefined" && stack.length) { _back(); window.scrollTo(0, 0); return; }     // previous page
+      if (view && view.name !== "home") { _tab("home"); return; }                                       // other tab -> Home
+      history.go(-d); return;                                                                           // already Home: go to the exit point
+    }
+    /* d === 0: Back was pressed on Home */
+    if ((typeof stack !== "undefined" && stack.length) || (view && view.name !== "home")) { _tab("home"); push(1); return; }
+    push(1);
     sheet(`<div style="text-align:center"><div style="font-size:42px;line-height:1">🤲</div><h2 style="font-size:21px;margin:10px 0 6px">Do you want to exit?</h2><p class="muted" style="margin:0 0 18px">Munajat will close.</p></div>
       <div class="row" style="gap:10px"><button class="ghost" id="exNo" style="flex:1;width:auto">No</button><button class="primary" id="exYes" style="flex:1;width:auto">Yes, exit</button></div>`,
-      L => { L.querySelector("#exNo").onclick = () => { close(); if (view.name !== "home") tab("home"); };
-             L.querySelector("#exYes").onclick = () => { close(); leaving = true; history.back(); }; });
+      L => { L.querySelector("#exNo").onclick = () => close();
+             L.querySelector("#exYes").onclick = () => { close(); leaving = true; history.go(-D()); }; });
   });
 })();
 </script>

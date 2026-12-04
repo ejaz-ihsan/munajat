@@ -34,5 +34,13 @@ service cloud.firestore {
         && request.resource.data.seen == true);
       allow delete: if isAdmin();
     }
+    // Challenges leaderboard: everyone signed in can read; each user writes only their own row
+    match /leaderboard/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','points','duaStreak','salahStreak','updated'])
+        && request.resource.data.points is int && request.resource.data.points >= 0 && request.resource.data.points < 100000
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20;
+    }
   }
 }

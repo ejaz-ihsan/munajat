@@ -1,6 +1,6 @@
 {
- "version": 16,
- "updated": "2026-12-04T07:40",
+ "version": 17,
+ "updated": "2026-12-06T21:30",
  "notes": "Built from Duas_Students_Jobs_Marriage_Content_Excel.xlsx",
  "daily": [],
  "verses": [
@@ -2516,6 +2516,7 @@
       "dailyduas-26",
       "dailyduas-27",
       "dailyduas-28",
+      "dailyduas-51",
       "dailyduas-29",
       "dailyduas-30",
       "dailyduas-31",
@@ -2585,6 +2586,7 @@
     "dailyduas-26",
     "dailyduas-27",
     "dailyduas-28",
+    "dailyduas-51",
     "dailyduas-29",
     "dailyduas-30",
     "dailyduas-31",
@@ -17202,13 +17204,50 @@
    ],
    "section": "During the Day",
    "reference": "Sahih Bukhari 5376; Sunan Abu Dawud 3767",
-   "arabic": "بِسْمِ اللَّهِ / بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",
-   "transliteration": "Bismillah. / Bismillahi awwalahu wa akhirah.",
-   "english": "In the name of Allah. In the name of Allah at its beginning and its end.",
+   "arabic": "بِسْمِ اللَّهِ",
+   "transliteration": "Bismillah.",
+   "english": "In the name of Allah.",
    "note": "Eat with the right hand, from what is nearest",
-   "how": "Say Bismillah before eating. If you forget, say the second one when you remember.",
-   "urdu": "اللہ کے نام سے۔ / اللہ کے نام سے، اس کے شروع میں بھی اور آخر میں بھی۔",
-   "hinglish": "Allah ke naam se. / Allah ke naam se, iske shuru mein bhi aur aakhir mein bhi.",
+   "how": "Say it before the first bite. If you forget, read the dua 'If you forgot Bismillah' when you remember.",
+   "urdu": "اللہ کے نام سے۔",
+   "hinglish": "Allah ke naam se.",
+   "words": [
+    {
+     "ar": "بِسْمِ",
+     "tl": "bismi",
+     "root": "س م و",
+     "en": "in the name of",
+     "hi": "ke naam se",
+     "note": {
+      "en": "",
+      "hi": ""
+     }
+    }
+   ],
+   "story": {
+    "en": "The Prophet ﷺ was raising a young boy, Umar ibn Abi Salamah, whose hand used to wander all over the plate. He gently taught him: 'Young boy, say Bismillah, eat with your right hand, and eat from what is in front of you.'",
+    "hi": "Nabi ﷺ ek bachche Umar bin Abi Salamah ki parwarish kar rahe the, jinka haath poori plate mein ghoomta tha. Aap ﷺ ne pyaar se sikhaya: 'Bete, Bismillah kaho, daayein haath se khao, aur apne saamne se khao.'"
+   }
+  },
+  {
+   "id": "dailyduas-51",
+   "title": "If you forgot Bismillah before eating",
+   "categories": [
+    "dailyduas"
+   ],
+   "section": "During the Day",
+   "reference": "Sunan Abu Dawud 3767; Jami' at-Tirmidhi 1858",
+   "arabic": "بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",
+   "transliteration": "Bismillahi awwalahu wa akhirah.",
+   "english": "In the name of Allah, at its beginning and at its end.",
+   "note": "Read it the moment you remember, even in the middle of the meal",
+   "how": "Only if you forgot to say Bismillah at the start. Say it as soon as you remember.",
+   "urdu": "اللہ کے نام سے، اس کے شروع میں بھی اور آخر میں بھی۔",
+   "hinglish": "Allah ke naam se, iske shuru mein bhi aur aakhir mein bhi.",
+   "story": {
+    "en": "Aishah (may Allah be pleased with her) narrated that the Prophet ﷺ said: when one of you eats, let him mention Allah's name. If he forgets at the beginning, let him say: Bismillahi awwalahu wa akhirahu. A forgotten start can still be covered with Allah's name.",
+    "hi": "Aisha (RA) bayan karti hain ki Nabi ﷺ ne farmaya: jab tum mein se koi khaaye to Allah ka naam le. Agar shuru mein bhool jaaye to kahe: Bismillahi awwalahu wa akhirahu. Bhoola hua aaghaaz bhi Allah ke naam se dhak jaata hai."
+   },
    "words": [
     {
      "ar": "أَوَّلَهُ",

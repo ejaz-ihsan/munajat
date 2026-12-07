@@ -24,7 +24,7 @@ h1{font-size:20px;margin:4px 0 2px;color:var(--gold2)}
 .card{background:linear-gradient(180deg,#153a32,#10292400);border:1px solid var(--line);border-radius:22px;padding:22px 18px;margin-top:14px;text-align:center}
 .lab{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .ar{font-family:"Amiri Quran",serif;direction:rtl;color:var(--tx);line-height:2.1;margin:14px 0 6px;word-wrap:break-word}
-.ar.w{font-size:56px}.ar.d{font-size:28px;text-align:center}
+.ar.w{font-size:56px}.ar.c{font-size:40px}.ar.d{font-size:28px;text-align:center}
 .tl{color:var(--mut);font-size:14px}
 .rec{width:96px;height:96px;border-radius:50%;border:0;margin:22px auto 6px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#ff7a70,var(--red));box-shadow:0 10px 30px #e5534b55;cursor:pointer;color:#fff;font-weight:700;font-size:14px}
 .rec.on{animation:pulse 1.1s infinite;background:radial-gradient(circle at 35% 30%,#fff,#ffd6d3);color:var(--red)}
@@ -63,7 +63,7 @@ details li{margin:6px 0;color:#d8e2dc}
   <div class="bar"><i id="prog"></i></div>
 
   <div class="toggle" id="flt">
-    <button data-f="all" class="on">All</button><button data-f="w">Words</button><button data-f="d">Duas</button><button data-f="todo">Not done</button>
+    <button data-f="all" class="on">All</button><button data-f="w">Words</button><button data-f="c">Pieces</button><button data-f="d">Duas</button><button data-f="todo">Not done</button>
   </div>
 
   <div class="err" id="err"></div>
@@ -88,7 +88,7 @@ details li{margin:6px 0;color:#d8e2dc}
     <ul>
       <li>Quiet room. Fan and AC off. Phone about one hand-span from the mouth.</li>
       <li>Recite each word with full makhraj and harakat, at teaching speed, the way you would teach a student.</li>
-      <li>For single words: say it <b>once</b>, clearly. For full duas: recite once, calmly, without rushing.</li>
+      <li>For single words: say it <b>once</b>, clearly. For pieces (2 to 5 words): say once, at teaching pace. For full duas: recite once, calmly, without rushing.</li>
       <li>Tap record, wait 1 second, recite, wait 1 second, tap stop. Silence at the start and end is trimmed automatically.</li>
       <li>Every clip is saved on this phone as you go. You can close the page and continue later, on the same phone and browser.</li>
       <li>At the end, tap <b>Download zip</b> and send the zip to the app owner.</li>
@@ -131,7 +131,7 @@ async function load() {
   setView(); const first = view.findIndex(x => !done[x.id]); idx = first < 0 ? 0 : first; show();
 }
 function setView() {
-  view = LIST.filter(x => filter === "all" || (filter === "w" && x.id[0] === "w") || (filter === "d" && x.id[0] === "d") || (filter === "todo" && !done[x.id]));
+  view = LIST.filter(x => filter === "all" || (filter === "w" && "wm".includes(x.id[0])) || (filter === "c" && x.id[0] === "c") || (filter === "d" && x.id[0] === "d") || (filter === "todo" && !done[x.id]));
   if (!view.length) view = LIST.slice();
 }
 function stats() {
@@ -143,11 +143,11 @@ function stats() {
 }
 async function show() {
   const x = view[idx]; if (!x) return;
-  const isW = x.id[0] === "w";
+  const isW = "wm".includes(x.id[0]), isC = x.id[0] === "c";
   $("lab").textContent = `${x.id} · ${x.label || ""}`;
-  $("ar").className = "ar " + (isW ? "w" : "d");
+  $("ar").className = "ar " + (isW ? "w" : isC ? "c" : "d");
   $("ar").textContent = String(x.text).replace(/\s*،\s*/g, " ، ");
-  $("tl").textContent = isW ? (/،/.test(x.text) ? "Say each word once, with a short pause between" : "Say this word once, clearly") : "Recite the whole dua once, calmly";
+  $("tl").textContent = isW ? (/،/.test(x.text) ? "Say each word once, with a short pause between" : "Say this word once, clearly") : isC ? "Say this piece once, at teaching pace" : "Recite the whole dua once, calmly";
   if (curUrl) { URL.revokeObjectURL(curUrl); curUrl = null; }
   const b = await get(x.id);
   if (b) { curUrl = URL.createObjectURL(b); setHint("✓ Recorded. Play to check, Redo to replace, or Next."); }

@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Munajat · Understand every dua</title>
-<meta name="description" content="Understand the Arabic of 400+ duas through the words you already know from Urdu. A 15-minute daily journey for you and your children.">
+<title>Munajat · Understand the Arabic you read</title>
+<meta name="description" content="You can read Arabic. Now understand it. Learn the Arabic of your duas through the words you already know from Urdu, 15 minutes a day.">
 <meta name="theme-color" content="#0b1d19">
 <link rel="icon" href="favicon.png">
-<meta property="og:title" content="Munajat · Understand every dua you make">
-<meta property="og:description" content="307 high-frequency words unlock 75% of the Arabic in 446 duas. If you know Urdu, you already know many of them.">
+<meta property="og:title" content="Munajat · You can read Arabic. Now understand it.">
+<meta property="og:description" content="Helping 1 million Muslims understand the Arabic they read. Start with your duas, through the Urdu words you already know.">
 <meta property="og:image" content="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@500;600;700;800&family=Shantell+Sans:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, reverent, sure of itself; a father talking to parents
+/* VOICE: warm, reverent, sure of itself; a founder speaking to the ummah
    IDEA: a bridge, the Urdu word you already say leading straight into the Arabic of your dua
-   PICTURE: the app on a phone, with Arabic words crossing over into familiar Urdu words
+   PICTURE: a night sky with a glowing heart over a masjid for the mission, then the app on a phone
    COLOUR and TYPE: Royal Night (deep emerald, gold, teal for "you already know this"); Cormorant + Manrope + Amiri
-   LAYOUT: one column on phones (Instagram traffic), hero split on wide screens, price card near the end */
+   LAYOUT: one column on phones (Instagram traffic), split sections on wide screens, two price boxes side by side */
 :root{color-scheme:dark;--bg:#0b1d19;--bg2:#0f2723;--card:#132e29;--line:rgba(227,183,104,.18);--ink:#f4efe2;--mut:#a7bab2;--gold:#e3b768;--gold2:#f4d98b;--teal:#7fd6c9}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -28,37 +28,97 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
 .wrap{max-width:1140px;margin:0 auto;padding:0 max(5vw,18px)}
 .band{padding:clamp(56px,8vw,96px) 0}
 .lead{color:var(--mut);font-size:17.5px;max-width:62ch}
+.eyebrow{display:inline-block;color:var(--teal);font-weight:800;font-size:14px;margin-bottom:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 26px;border-radius:16px;font:800 17px Manrope,sans-serif;text-decoration:none;color:#22180a;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 10px 30px rgba(227,183,104,.25)}
 .btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+.small{color:var(--mut);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.nav{position:sticky;top:0;z-index:10;background:rgba(11,29,25,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,rgba(38,92,78,.94),rgba(30,76,65,.94));box-shadow:0 6px 20px rgba(0,0,0,.25);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 18px Manrope}
-.brand img{width:34px;height:34px;border-radius:9px}
-.nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+.brand .bt{display:flex;flex-direction:column;line-height:1.1}.brand small{font:500 12.5px "Shantell Sans",cursive;color:var(--gold2);margin-top:3px;white-space:nowrap}
+.brand img{width:36px;height:36px;border-radius:9px;box-shadow:0 0 0 1px rgba(244,217,139,.35),0 4px 10px rgba(0,0,0,.35)}
+.nav .btn{min-height:42px;padding:0 16px;font-size:15px;white-space:nowrap;flex:none}@media(max-width:420px){.brand small{font-size:11px}.nav .btn{padding:0 13px;font-size:14px}}
 </style>
-<header class="nav"><div class="wrap"><a class="brand" href="#top"><img src="icon-192.png" alt="">Munajat</a><a class="btn buy" href="#price">Join now</a></div></header>
+<header class="nav"><div class="wrap"><a class="brand" href="#top"><img src="icon-192.png" alt=""><span class="bt">Munajat<small>A Private conversation with Allah</small></span></a><a class="btn" data-plan="single" href="#price">Join now</a></div></header>
 
 <style>
-.hero{padding:clamp(36px,6vw,80px) 0 clamp(48px,7vw,90px);background:radial-gradient(90% 70% at 80% 10%,#1a4a40 0%,transparent 60%),radial-gradient(70% 60% at 0% 100%,#132f2a,transparent 70%)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
-.eyebrow{display:inline-block;color:var(--teal);font-weight:800;font-size:14px;margin-bottom:14px}
+.mission{position:relative;overflow:hidden;min-height:min(78vh,640px);display:flex;align-items:center;text-align:center;isolation:isolate}
+.mission svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.mission .hb{transform-box:fill-box;transform-origin:center;animation:hb 2.4s ease-in-out infinite}@keyframes hb{0%,100%{transform:scale(1)}12%{transform:scale(1.08)}24%{transform:scale(.98)}36%{transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){.mission .hb{animation:none}}
+.mission .wrap{width:100%}
+.mheart{display:flex;justify-content:center;margin:0 auto 14px;width:140px;height:110px;align-items:center;background:radial-gradient(closest-side,rgba(244,217,139,.32),transparent);filter:drop-shadow(0 6px 18px rgba(244,217,139,.35))}
+.mission .k{color:var(--teal);font-weight:800;font-size:14px}
+.mission .lines{margin:14px auto 0;font:700 clamp(29px,6vw,62px)/1.12 "Cormorant Garamond",serif;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.mission .lines span{display:block}
+.mission .lines .g{color:var(--gold2)}
+.mission .goal{display:inline-flex;align-items:center;gap:18px;margin-top:28px;padding:16px 24px;border-radius:24px;max-width:760px;text-align:left;background:rgba(11,29,25,.72);border:1px solid rgba(227,183,104,.45);font-weight:700;font-size:clamp(15px,2vw,18px)}
+.mission .goal b{font:700 clamp(26px,4vw,34px)/1 "Cormorant Garamond",serif;color:var(--gold2)}
+.mission .goal>b{flex:none;padding-right:18px;border-right:1px solid rgba(227,183,104,.35)}
+.mission .goal .q{font-weight:700;line-height:1.45}.mission .goal small{display:block;margin-top:4px;color:var(--mut);font-weight:600;font-size:14px}
+.mission .step{margin:16px auto 0;color:#d9e3dd;font-size:clamp(15.5px,2vw,18px);max-width:52ch}.mission .step b{color:var(--teal)}
+@media(max-width:560px){.mission .goal{flex-direction:column;gap:6px;text-align:center;padding:14px 18px}.mission .goal>b{padding:0;border:0}}
+.tw{animation:tw 4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+</style>
+<section class="mission" id="top">
+ <svg class="sky" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+   <radialGradient id="glow" cx="50%" cy="28%" r="70%"><stop offset="0" stop-color="#1f5a4d"/><stop offset=".55" stop-color="#0f2b26"/><stop offset="1" stop-color="#081613"/></radialGradient>
+   <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c231f"/><stop offset="1" stop-color="#0b1d19"/></linearGradient>
+   <radialGradient id="moonG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f4d98b" stop-opacity=".35"/><stop offset="1" stop-color="#f4d98b" stop-opacity="0"/></radialGradient>
+   <path id="hrt" d="M0 62C-72 18 -84 -40 -46 -54c22-8 40 4 46 22c6-18 24-30 46-22c38 14 26 72-46 116z"/>
+  </defs>
+  <rect width="1200" height="700" fill="url(#glow)"/>
+  <g fill="#f4efe2"><circle class="tw" cx="120" cy="90" r="1.6"/><circle class="tw" cx="260" cy="170" r="1.2" style="animation-delay:-1s"/><circle class="tw" cx="420" cy="70" r="1.4" style="animation-delay:-2s"/><circle class="tw" cx="760" cy="120" r="1.3" style="animation-delay:-3s"/><circle class="tw" cx="1010" cy="60" r="1.7" style="animation-delay:-.5s"/><circle class="tw" cx="1120" cy="190" r="1.2" style="animation-delay:-1.5s"/><circle class="tw" cx="600" cy="40" r="1.1" style="animation-delay:-2.5s"/><circle class="tw" cx="340" cy="250" r="1" style="animation-delay:-3.5s"/><circle class="tw" cx="900" cy="230" r="1" style="animation-delay:-1.2s"/></g>
+  <g fill="#f4d98b"><use href="#hrt" transform="translate(250 170) scale(.14)" opacity=".28"/><use href="#hrt" transform="translate(1100 360) scale(.11)" opacity=".22"/><use href="#hrt" transform="translate(150 330) scale(.09)" opacity=".18"/><use href="#hrt" transform="translate(760 70) scale(.08)" opacity=".2"/></g>
+  <text x="600" y="360" text-anchor="middle" font-family="Amiri,serif" font-size="150" fill="#f4d98b" opacity=".05">لَعَلَّكُمْ تَعْقِلُونَ</text>
+  <g fill="url(#hill)">
+   <path d="M0 610 Q300 560 600 590 T1200 580 V700 H0Z"/>
+  </g>
+  <g fill="#081613" transform="translate(0 70)">
+   <rect x="470" y="470" width="260" height="140"/>
+   <path d="M600 330c-70 0-110 60-110 140h220c0-80-40-140-110-140z"/>
+   <rect x="596" y="300" width="8" height="36"/><circle cx="600" cy="296" r="7"/>
+   <rect x="420" y="380" width="22" height="230"/><path d="M431 345l-16 40h32z"/>
+   <rect x="758" y="380" width="22" height="230"/><path d="M769 345l-16 40h32z"/>
+   <path d="M0 640 Q300 610 600 630 T1200 625 V700 H0Z"/>
+  </g>
+   </svg>
+ <div class="wrap">
+  <div class="mheart" aria-hidden="true"><svg viewBox="-80 -70 160 140" width="72" height="63"><g class="hb"><path d="M0 62C-72 18 -84 -40 -46 -54c22-8 40 4 46 22c6-18 24-30 46-22c38 14 26 72-46 116z" fill="#f4d98b"/><path d="M-37 -34c8-8 20-8 26-2" stroke="#fff6dc" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g></svg></div>
+  <div class="k">Our mission</div>
+  <div class="lines"><span>Arabic carries feelings</span><span>like no other language.</span><span class="g">And Allah chose it</span><span class="g">to speak to you.</span></div>
+  <div class="goal"><b>1,000,000</b><span class="q">“I want to help one million Muslims learn Arabic in a way they truly understand it.”<small>Ejaz Ahamed, founder</small></span></div>
+  <div class="step">Learning the <b>high-frequency Arabic words of Qur'anic duas</b> is the foundational step.</div>
+ </div>
+</section>
+
+<style>
+.hero{padding:clamp(48px,7vw,90px) 0;background:radial-gradient(90% 70% at 80% 10%,#1a4a40 0%,transparent 60%),radial-gradient(70% 60% at 0% 100%,#132f2a,transparent 70%)}
+.shot{margin:0}.shot img{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 50px rgba(0,0,0,.35))}
+.hero .shot{margin:0 -4vw 0 0;transform:scale(1.14);transform-origin:left center}
+@media(max-width:860px){.hero .shot{margin:0 -14px;transform:none}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero h1{font-size:clamp(44px,7vw,72px);color:var(--ink)}
 .hero h1 em{font-style:normal;color:var(--gold2)}
-.hero .lead{margin:18px 0 26px}
+.gap{list-style:none;padding:0;margin:22px 0 24px;display:grid;gap:10px}
+.gap li{display:flex;gap:12px;align-items:flex-start;font-size:17px;color:#d9e3dd}
+.gap li b{color:var(--gold2)}
+.gap li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--teal)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.small{color:var(--mut);font-size:14px}
+.ayah{margin-top:26px;border-left:3px solid var(--gold);padding:4px 0 4px 16px}
+.ayah .ar{font-size:26px;line-height:1.7;color:#f6e7bd;text-align:right}
+.ayah p{margin:2px 0 0;font:600 19px/1.35 "Cormorant Garamond",serif}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-/* phone */
 .stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;padding:10px 0}
-.phone{width:min(330px,86vw);border-radius:42px;padding:12px;background:#050c0b;border:1px solid #2a4640;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 2px #0f1f1c;position:relative;z-index:1}
-.scr{border-radius:32px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#14403a,#0a1c1a 60%,#070e0f);padding:22px 18px 20px;min-height:560px;display:flex;flex-direction:column}
+.phone{width:min(330px,86vw);border-radius:42px;padding:12px;background:#050c0b;border:1px solid #2a4640;box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 2px #0f1f1c}
+.scr{border-radius:32px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#14403a,#0a1c1a 60%,#070e0f);padding:22px 18px 20px;min-height:540px;display:flex;flex-direction:column}
 .bar{display:flex;gap:4px;margin-bottom:16px}.bar i{flex:1;height:5px;border-radius:4px;background:#24423b}.bar i.on{background:var(--gold)}
 .scr .k{color:var(--mut);font-size:12px;font-weight:700}
 .scr .t{font:700 28px "Cormorant Garamond",serif;color:var(--gold2);margin:2px 0 12px}
@@ -72,60 +132,45 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
 .fam .i{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(127,214,201,.18);color:var(--teal);display:grid;place-items:center;font-weight:800}
 .fam b{color:var(--teal)}
 .scr .go{margin-top:auto;border-radius:16px;min-height:50px;display:grid;place-items:center;font-weight:800;color:#22180a;background:linear-gradient(180deg,var(--gold2),var(--gold))}
-/* floating bridges */
 .floats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.float{position:relative;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:rgba(15,39,35,.92);border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.4);font-size:14px;font-weight:700;white-space:nowrap;animation:bob 6s ease-in-out infinite}
-.float .ar{font-size:22px;color:#f6e7bd;line-height:1.2}
-.float span.u{color:var(--teal)}
-.f2{animation-delay:-2s}.f3{animation-delay:-4s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@media(max-width:520px){.float{font-size:13px;padding:7px 10px}.float .ar{font-size:19px}}
+.float{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:rgba(15,39,35,.92);border:1px solid var(--line);box-shadow:0 14px 30px rgba(0,0,0,.4);font-size:14px;font-weight:700;white-space:nowrap;animation:bob 6s ease-in-out infinite}
+.float .ar{font-size:22px;color:#f6e7bd;line-height:1.2}.float .u{color:var(--teal)}
+.float:nth-child(2){animation-delay:-2s}.float:nth-child(3){animation-delay:-4s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 </style>
-<section class="hero" id="top"><div class="wrap">
+<section class="hero"><div class="wrap">
  <div>
-  <span class="eyebrow">For parents who want their children to understand every dua</span>
-  <h1>Stop just reciting. <em>Understand</em> every dua you make.</h1>
-  <p class="lead">Munajat teaches the Arabic of 400+ duas through the most repeated words, and through the hundreds of words you already use in Urdu. Fifteen minutes a day, for you and your children.</p>
-  <div class="cta"><a class="btn buy" href="#price">Start the 50-day Safar</a><a class="btn ghost" href="#how">See how it works</a></div>
-  <p class="small" style="margin-top:14px">Works on any phone · English, Hinglish and Urdu · No ads</p>
+  <span class="eyebrow">For every Muslim who can read Arabic but doesn't understand it</span>
+  <h1>You can read Arabic. Now <em>understand</em> it.</h1>
+  <ul class="gap">
+   <li><span>You learned the letters as a child. <b>The same letters as Urdu.</b></span></li>
+   <li><span>No one taught you what the words mean.</span></li>
+   <li><span>But Urdu is full of Arabic words. <b>You already know hundreds.</b></span></li>
+   <li><span>The gap is small. <b>15 minutes a day</b> fills it.</span></li>
+  </ul>
+  <div class="cta"><a class="btn" href="#price">Start the 50-day Safar</a><a class="btn ghost" href="#how">See how it works</a></div>
+  <div class="ayah"><div class="ar">إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ</div><p>“We sent it down as an Arabic Qur'an so that you may understand.”</p><span class="small">Surah Yusuf 12:2</span></div>
  </div>
- <div class="stage" aria-hidden="true">
-  <div class="phone"><div class="scr">
-   <div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-   <div class="k">Safar · Learn the words</div>
-   <div class="t">Word 2 of 4</div>
-   <div class="wcard">
-    <div class="ar">الْوَكِيلُ</div>
-    <div class="tl">al-wakil</div>
-    <div class="mn">the Trustee, who takes care of all your affairs</div>
-    <div class="root">Root <b>و ك ل</b></div>
-   </div>
-   <div class="fam"><span class="i">≈</span><div><b>You already know this:</b> <b>vakeel</b>, the lawyer who handles your case</div></div>
-   <div class="go">Next word</div>
-  </div></div>
-  <div class="floats"><div class="float f1"><span class="ar">رِزْق</span>→<span class="u">rizq</span></div><div class="float f2"><span class="ar">صَبْر</span>→<span class="u">sabr</span></div><div class="float f3"><span class="ar">تَوْبَة</span>→<span class="u">tauba</span></div></div>
- </div>
+ <figure class="shot"><img src="img/path.webp" width="1400" height="942" alt="Safar in the Munajat app: understand your duas in 50 days, a graph of dua words you understand rising from 18% on Day 1 to 75% on Day 50, and how each day works"></figure>
 </div></section>
 
 <style>
-.prob{background:var(--bg2);border-block:1px solid var(--line)}
-.prob .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.quote{border-left:3px solid var(--gold);padding:6px 0 6px 20px}
-.quote .ar{font-size:clamp(30px,4vw,40px);color:#f6e7bd;line-height:1.7;text-align:right}
-.quote p{margin:6px 0 0;font:600 22px/1.35 "Cormorant Garamond",serif}
-.quote small{color:var(--mut);font-size:13.5px}
-@media(max-width:860px){.prob .wrap{grid-template-columns:minmax(0,1fr)}}
+.who{background:var(--bg2);border-block:1px solid var(--line)}
+.who .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.who .c{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--card)}
+.who .c b{display:block;font:700 24px/1.1 "Cormorant Garamond",serif;color:var(--gold2);margin-bottom:6px}
+.who .c span{color:var(--mut);font-size:15px}
+@media(max-width:860px){.who .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.who .cards{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band prob"><div class="wrap">
- <div>
-  <h2>We read Arabic every day. Very few of us understand it.</h2>
-  <p class="lead" style="margin-top:16px">Most of us learned to read Arabic as children, word by word, without ever being told what the words mean. So we make dua the same way: beautiful sounds, no conversation.</p>
-  <p class="lead">Our children are growing up the same way. Munajat exists to change that, one dua at a time, so the next generation talks to Allah and knows what it is saying.</p>
- </div>
- <div class="quote">
-  <div class="ar">الدُّعَاءُ هُوَ الْعِبَادَةُ</div>
-  <p>“Dua is worship.”</p>
-  <small>Sunan Abi Dawud 1479 · Jami' at-Tirmidhi 2969</small>
+<section class="band who" id="who"><div class="wrap">
+ <h2>Who Munajat is for</h2>
+ <p class="lead" style="margin-top:16px">You can already read Arabic, and you're ready to put in a little serious effort to understand it. This was made for you.</p>
+ <div class="cards">
+  <div class="c"><b>Busy 9-to-5 professionals</b><span>Long workdays, little time. 15 minutes a day, on the commute or before sleep, is enough.</span></div>
+  <div class="c"><b>Grandpa and Grandma</b><span>You have read the Qur'an and your duas all your life. Now feel every word you say, and pass the meaning on to your grandchildren.</span></div>
+  <div class="c"><b>Parents</b><span>You want your children to make dua with understanding, and to learn it alongside them.</span></div>
+  <div class="c"><b>Children and teens</b><span>They know their duas by heart. Safar's game shows them what each word means.</span></div>
  </div>
 </div></section>
 
@@ -157,9 +202,9 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
 .mrow{display:grid;grid-template-columns:110px minmax(0,1fr) 54px;gap:12px;align-items:center;margin:10px 0}
 .mrow .tr{height:14px;border-radius:9px;background:#1d3a34;overflow:hidden}
 .mrow .tr i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--teal),var(--gold))}
-.mrow .lb{font-weight:700;font-size:14.5px}.mrow .pc{text-align:right;font-weight:800;color:var(--gold2)}
+.mrow .lb{font-weight:700;font-size:14.5px;white-space:nowrap}.mrow .pct{text-align:right;font-weight:800;color:var(--gold2)}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.mrow{grid-template-columns:84px minmax(0,1fr) 46px}}
+@media(max-width:520px){.mrow{grid-template-columns:96px minmax(0,1fr) 44px;gap:10px}.mrow .lb{font-size:13.5px}}
 </style>
 <section class="band num" id="method"><div class="wrap">
  <h2>A few words unlock most duas.</h2>
@@ -167,20 +212,21 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
  <div class="stats">
   <div class="st"><b>446</b><span>duas in the app, in 14 categories</span></div>
   <div class="st"><b>307</b><span>high-frequency words taught, with roots</span></div>
-  <div class="st"><b>75%</b><span>of the words in all those duas understood</span></div>
+  <div class="st"><b>65</b><span>duas from the Qur'an and hadith mastered, word by word</span></div>
   <div class="st"><b>50</b><span>days over 2 levels, about 15 minutes a day</span></div>
  </div>
- <div class="meter" role="img" aria-label="Share of dua words you understand: 39% after Day 1, 59% after Day 30, 75% after Day 50">
-  <div class="mrow"><span class="lb">After Day 1</span><span class="tr"><i style="width:39%"></i></span><span class="pc">39%</span></div>
-  <div class="mrow"><span class="lb">After Day 30</span><span class="tr"><i style="width:59%"></i></span><span class="pc">59%</span></div>
-  <div class="mrow"><span class="lb">After Day 50</span><span class="tr"><i style="width:75%"></i></span><span class="pc">75%</span></div>
-  <p class="small" style="margin:8px 0 0">Share of all the words in Munajat's 446 duas that you understand, measured on the app's own word list.</p>
+ <div class="meter" role="img" aria-label="Share of all dua words you understand: 18% after Day 1, 44% after Day 7, 59% after Day 30, 75% after Day 50">
+  <div class="mrow"><span class="lb">After Day 1</span><span class="tr"><i style="width:18%"></i></span><span class="pct">18%</span></div>
+  <div class="mrow"><span class="lb">After Day 7</span><span class="tr"><i style="width:44%"></i></span><span class="pct">44%</span></div>
+  <div class="mrow"><span class="lb">After Day 30</span><span class="tr"><i style="width:59%"></i></span><span class="pct">59%</span></div>
+  <div class="mrow"><span class="lb">After Day 50</span><span class="tr"><i style="width:75%"></i></span><span class="pct">75%</span></div>
+  <p class="small" style="margin:8px 0 0">Share of all the words in Munajat's 446 duas that you understand, measured on the app's own word list. Day 30 ends Level 1; Day 50 ends Level 2.</p>
  </div>
 </div></section>
 
 <style>
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px;counter-reset:s}
-.sp{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--card);position:relative}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+.sp{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--card)}
 .sp h3{font-size:26px;color:var(--ink);margin-bottom:6px}
 .sp p{margin:0;color:var(--mut);font-size:15px}
 .sp .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(227,183,104,.14);color:var(--gold2);font-weight:800;margin-bottom:12px}
@@ -189,6 +235,7 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
 <section class="band" id="how"><div class="wrap">
  <h2>Safar: a 15-minute journey, every day</h2>
  <p class="lead" style="margin-top:16px">Safar is the game inside Munajat. One new station opens each day, like a path on a map. Each station takes you through the same six steps.</p>
+ <figure class="shot" style="margin-top:24px"><img src="img/safar.webp" width="1400" height="923" loading="lazy" alt="A Safar station: the 50-day map, a dua's three angles, a word with its root and the Urdu word you already know, Match It, and the station-complete reward with the gold medal and word cards"></figure>
  <div class="steps">
   <div class="sp"><span class="n">1</span><h3>Meet the dua</h3><p>Its meaning, when to say it, and the story behind it: three angles so it stays with you.</p></div>
   <div class="sp"><span class="n">2</span><h3>Learn its words</h3><p>Each word with its root letters, its family of related words, and the Urdu word you already know.</p></div>
@@ -205,52 +252,73 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
 .list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
 .list li{display:flex;gap:12px;align-items:flex-start}
 .list li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;background:radial-gradient(circle,var(--gold2) 0 35%,rgba(227,183,104,.18) 36%)}
-.kid{border:1px solid var(--line);border-radius:24px;padding:22px;background:var(--card)}
-.kid .ar{font-size:clamp(30px,4vw,38px);line-height:1.8;color:#f6e7bd;text-align:center}
-.kid .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
-.pill{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:700;color:var(--gold2)}
+.fajr{border:1px solid rgba(227,183,104,.45);border-radius:24px;padding:22px;background:radial-gradient(120% 90% at 100% 0%,#2b3f5c 0%,#13283a 35%,#0f2723 80%)}
+.fajr .sun{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 60%,#ffd98a,#e3b768 55%,rgba(227,183,104,0) 72%);margin-bottom:8px}
+.fajr h3{font-size:30px;color:var(--ink)}
+.fajr p{color:#d9e3dd;margin:8px 0 0}
+.board{margin-top:14px;display:grid;gap:8px}
+.board div{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:rgba(10,28,25,.55);font-weight:700;font-size:14.5px}
+.board i{font-style:normal;color:var(--gold2)}.board s{text-decoration:none;color:var(--teal)}
 @media(max-width:860px){.par .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band par" id="parents"><div class="wrap">
+<section class="band par" id="families"><div class="wrap">
  <div>
-  <h2>Teach your children to talk to Allah, not just recite.</h2>
+  <h2>For families: teach your children to talk to Allah, not just recite.</h2>
   <p class="lead" style="margin-top:16px">Safar is built like a game children want to come back to: points, streaks, treasure chests and a map to finish. And for parents, the words of every dua finally mean something.</p>
   <ul class="list">
    <li>Short daily stations a child can finish before bed</li>
    <li>Stories of the Prophets and Sahaba behind the duas</li>
    <li>Set a dua as phone wallpaper, so it stays in front of their eyes</li>
-   <li>Do it together: you learn the meaning, they learn the habit</li>
+   <li>Rijal al-Fajr: a family challenge to wake up for Fajr together</li>
+   <li>Rijal al-Fajr Global: see where your family ranks among Munajat users worldwide</li>
   </ul>
  </div>
- <div class="kid">
-  <div class="ar">بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ</div>
-  <p style="text-align:center;margin:4px 0 0;font:600 21px/1.35 'Cormorant Garamond',serif">“In the name of Allah, at its beginning and at its end.”</p>
-  <p class="small" style="text-align:center;margin:6px 0 0">The dua for when you forgot Bismillah before eating. <b style="color:var(--teal)">awwal</b> and <b style="color:var(--teal)">aakhir</b>: two words every Urdu speaker already knows.</p>
-  <div class="row"><span class="pill">Day 1</span><span class="pill">+120 XP</span><span class="pill">3-day streak</span></div>
+ <div class="fajr">
+  <div class="sun" aria-hidden="true"></div>
+  <span class="eyebrow" style="margin:0">Family challenge</span>
+  <h3>Rijal al-Fajr</h3>
+  <p>Who prays Fajr on time? Each family member earns points every morning, and the whole house climbs the board together. Then see your rank in the <b style="color:var(--gold2)">Global challenge</b> among Munajat users worldwide.</p>
+  <div class="board" aria-label="Sample family board">
+   <div><i>1</i><span>Aisha, 11</span><s>7-day streak</s></div>
+   <div><i>2</i><span>Abba</span><s>6-day streak</s></div>
+   <div><i>3</i><span>Yusuf, 8</span><s>5-day streak</s></div>
+  </div>
+  <p class="small" style="margin-top:8px">Sample board, for illustration.</p>
  </div>
 </div></section>
 
 <style>
+.qn{background:radial-gradient(80% 70% at 50% 0%,#174238,#0b1d19 70%)}
+.qn .head{text-align:center;max-width:760px;margin:0 auto}
+.qn .shot{margin-top:28px}
+.qn .pts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.qn .pts span{border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14.5px;color:var(--gold2);background:rgba(10,28,25,.6)}
+</style>
+<section class="band qn" id="quran"><div class="wrap">
+ <div class="head">
+  <h2>The Qur'an, the way you learned to read it.</h2>
+  <p class="lead" style="margin:16px auto 0">The 13-line IndoPak script familiar to readers in India, page by page like your printed mushaf, with every page exactly where you expect it. Or swipe through one ayah at a time, with its meaning in Urdu or English right below.</p>
+ </div>
+ <figure class="shot"><img src="img/quran.webp" width="1400" height="954" loading="lazy" alt="The IndoPak 13-line Qur'an in Munajat in night mode, and the single-ayah swipe view with Urdu and English meaning"></figure>
+ <div class="pts"><span>13-line IndoPak script</span><span>847 pages</span><span>Night mode</span><span>Single-ayah swipe</span><span>Bookmarks and audio</span></div>
+</div></section>
+
+<style>
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
-.ft{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--card)}
+.ft{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
+.ft .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,rgba(244,217,139,.22),rgba(127,214,201,.12));border:1px solid var(--line);color:var(--gold2)}
+.ft .ic svg{width:22px;height:22px}
 .ft b{display:block;color:var(--ink);font-size:16px}
 .ft span{color:var(--mut);font-size:14.5px}
+.ft.hl{grid-column:1/-1;align-items:center;border:1px solid rgba(127,214,201,.6);background:linear-gradient(90deg,rgba(127,214,201,.16),rgba(19,46,41,.8) 60%);padding:20px}
+.ft.hl b{font:700 clamp(26px,3.2vw,34px)/1.1 "Cormorant Garamond",serif;color:var(--teal)}
+.ft.hl .ic{width:56px;height:56px;color:var(--teal)}
 @media(max-width:860px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.feat{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="inside"><div class="wrap">
  <h2>Everything inside Munajat</h2>
- <div class="feat">
-  <div class="ft"><b>446 duas, 14 categories</b><span>Daily life, rizq, marriage, children, exams, hardship and more</span></div>
-  <div class="ft"><b>Word-by-word Arabic</b><span>Every dua broken into words with meaning and roots</span></div>
-  <div class="ft"><b>Stories behind the duas</b><span>Who said it, when, and why: so the dua touches the heart</span></div>
-  <div class="ft"><b>English, Hinglish and Urdu</b><span>Read meanings in the language you think in</span></div>
-  <div class="ft"><b>Safar: the 50-day game</b><span>Level 1 (30 days) is ready; Level 2 (20 days) is coming soon</span></div>
-  <div class="ft"><b>Prayer times and Qibla</b><span>Based on your location, plus a nearby masjid finder</span></div>
-  <div class="ft"><b>Complete Qur'an</b><span>Including the IndoPak script familiar to Indian readers</span></div>
-  <div class="ft"><b>Dua wallpapers</b><span>Keep today's dua on your phone screen</span></div>
-  <div class="ft"><b>No ads, ever</b><span>A quiet place for your private conversation with Allah</span></div>
- </div>
+ <div class="feat" id="feat"></div>
 </div></section>
 
 <style>
@@ -265,35 +333,60 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
 </div></section>
 
 <style>
-.price .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,5vw,64px);align-items:center}
-.pc{border:1px solid rgba(227,183,104,.45);border-radius:28px;padding:28px 24px;background:radial-gradient(120% 80% at 50% 0%,#1b4b41,#10291f 70%);box-shadow:0 30px 70px rgba(0,0,0,.45)}
-.pc .amt{display:flex;align-items:baseline;gap:10px;margin:8px 0 2px}
-.pc .amt b{font:700 64px/1 "Cormorant Garamond",serif;color:var(--gold2)}
-.pc .amt span{color:var(--mut);font-weight:700}
-.pc ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:9px}
-.pc li{display:flex;gap:10px;font-size:15px}.pc li::before{content:"✓";color:var(--teal);font-weight:800}
-.pc .btn{width:100%}
-@media(max-width:860px){.price .wrap{grid-template-columns:minmax(0,1fr)}}
+.price .top{text-align:center;max-width:720px;margin:0 auto}
+.offer{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 16px;border-radius:99px;background:rgba(255,122,102,.14);border:1px solid rgba(255,140,120,.55);color:#ffc9bd;font-weight:800;font-size:15px}
+.offer::before{content:"";width:9px;height:9px;border-radius:50%;background:#ff8a70;animation:tw 1.6s ease-in-out infinite}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px;margin:34px auto 0}
+.plan{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:28px;padding:26px 22px;background:linear-gradient(180deg,#153a32,#0f2723)}
+.plan.best{border-color:rgba(227,183,104,.6);background:radial-gradient(120% 80% at 50% 0%,#1d5246,#10291f 70%);box-shadow:0 30px 70px rgba(0,0,0,.45);position:relative}
+.plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 14px;border-radius:99px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#22180a;font-weight:800;font-size:13px}
+.plan h3{font-size:30px;color:var(--ink)}
+.plan .who2{color:var(--mut);font-size:14.5px;margin-top:2px}
+.plan .amt{display:flex;align-items:baseline;gap:10px;margin:16px 0 0;flex-wrap:wrap}
+.plan .amt b{font:700 60px/1 "Cormorant Garamond",serif;color:var(--gold2)}
+.plan .amt del{color:var(--mut);font-weight:700;font-size:20px}
+.plan .amt span{color:var(--mut);font-weight:700}
+.plan ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;flex:1}
+.plan li{display:flex;gap:10px;font-size:15px;line-height:1.45}.plan li::before{content:"✓";color:var(--teal);font-weight:800}
+.plan li b{color:var(--gold2)}
+.plan .btn{width:100%}
+.after{max-width:860px;margin:20px auto 0;text-align:center}
+@media(max-width:720px){.plans{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band price" id="price"><div class="wrap">
- <div>
+ <div class="top">
   <h2>Begin your Safar today.</h2>
-  <p class="lead" style="margin-top:16px">Pay once for the year. Right after payment you get the app link by email. Sign in with the same email and start Day 1 the same evening.</p>
-  <p class="lead">Use it on any phone, Android or iPhone, straight from the browser. Add it to your home screen and it opens like an app.</p>
+  <p class="lead" style="margin:16px auto 0">Join for 3 months. Finish the 50-day Safar and earn your certificate, and your access becomes lifetime.</p>
+  <span class="offer">Offer price for the first 20 purchases</span>
  </div>
- <div class="pc">
-  <span class="small">Munajat · full access</span>
-  <div class="amt"><b id="amt">₹699</b><span>/ year</span></div>
-  <ul>
-   <li>All 446 duas with word-by-word Arabic</li>
-   <li>Safar Level 1 now; Level 2 free when it launches, if you finish Level 1 within 40 days</li>
-   <li>English, Hinglish and Urdu</li>
-   <li>Prayer times, Qibla and the complete Qur'an</li>
-   <li>Every new dua and feature added during your year</li>
-  </ul>
-  <a class="btn buy" id="buy" href="#price">Get Munajat</a>
-  <p class="small" style="text-align:center;margin:12px 0 0">Secure payment through TagMango</p>
+ <div class="plans">
+  <div class="plan">
+   <h3>Single</h3>
+   <div class="who2">One person</div>
+   <div class="amt"><b>₹499</b><del>₹699</del><span>/ 3 months</span></div>
+   <ul>
+    <li><span>All <b id="nf1">12</b> features of Munajat</span></li>
+    <li><span><b>Certified within 50 days?</b> Lifetime access, free</span></li>
+    <li><span>Rijal al-Fajr family challenge for <b>1 adult + 2 kids</b></span></li>
+    <li><span>Rijal al-Fajr <b>Global challenge</b>: rank with Munajat users worldwide</span></li>
+   </ul>
+   <a class="btn" data-plan="single" href="#price">Choose Single</a>
+  </div>
+  <div class="plan best">
+   <span class="tag">Best for families</span>
+   <h3>Family of 4</h3>
+   <div class="who2">Parents + 2 kids</div>
+   <div class="amt"><b>₹799</b><del>₹999</del><span>/ 3 months</span></div>
+   <ul>
+    <li><span>All <b id="nf2">12</b> features of Munajat, for all 4</span></li>
+    <li><span><b>Everyone certified?</b> Lifetime access, free</span></li>
+    <li><span>Rijal al-Fajr family challenge for <b>2 adults + 6 kids</b></span></li>
+    <li><span>Rijal al-Fajr <b>Global challenge</b>: rank with Munajat users worldwide</span></li>
+   </ul>
+   <a class="btn" data-plan="family" href="#price">Choose Family</a>
+  </div>
  </div>
+ <p class="after small">Right after payment you will get the app link by email, within an hour. Sign in with the same email and start Day 1. Secure payment through TagMango.</p>
 </div></section>
 
 <style>
@@ -307,14 +400,15 @@ details[open] summary::after{content:"−"}
 details p{color:var(--mut);margin:10px 0 0}
 </style>
 <section class="band faq" id="faq"><div class="wrap">
- <h2>Questions parents ask</h2>
+ <h2>Questions people ask</h2>
  <div style="margin-top:20px">
-  <details><summary>Do I need to know Arabic?</summary><p>No. You only need to be able to read the Arabic letters, which most of us learned as children. Every word comes with its pronunciation in English letters and its meaning.</p></details>
-  <details><summary>I don't speak Urdu. Will it still work?</summary><p>Yes. The familiar-word bridges help Urdu and Hindi speakers most, but every word is taught on its own with its meaning, root and examples, in English, Hinglish or Urdu.</p></details>
+  <details><summary>Do I need to know Arabic?</summary><p>No. You only need to be able to read the Arabic letters, which most of us learned as children for the Qur'an or for Urdu. Every word comes with its pronunciation in English letters and its meaning.</p></details>
+  <details><summary>I don't speak Urdu. Will it still work?</summary><p>Yes. The familiar-word bridges help Urdu speakers most, but every word is taught on its own with its meaning, root and examples, in English, Hinglish or Urdu.</p></details>
+  <details><summary>What happens after 3 months?</summary><p>If you finish the 50-day Safar and earn your certificate, your access becomes lifetime at no extra cost. On the Family plan, all four members need their certificate. If not, you can renew for another 3 months.</p></details>
+  <details><summary>When does Level 2 open?</summary><p>Level 2 opens once you complete Level 1.</p></details>
   <details><summary>Is it suitable for children?</summary><p>Yes. Safar is built like a game, with short daily stations. Younger children do best with a parent beside them; older children can play on their own.</p></details>
   <details><summary>Which phones does it work on?</summary><p>Any Android phone or iPhone with a modern browser. There is nothing to download from an app store; open the link and add it to your home screen.</p></details>
-  <details><summary>How do I get access after paying?</summary><p>You receive the app link by email. Sign in with the same email address you paid with, and your progress is saved to your account.</p></details>
-  <details><summary>Can my whole family use it?</summary><p>Each purchase is for one account. Family members can learn together on the same phone; for separate progress, each person needs their own account.</p></details>
+  <details><summary>How do I get access after paying?</summary><p>You will get the app link by email within an hour of payment. Sign in with the same email address you paid with, and your progress is saved to your account.</p></details>
  </div>
 </div></section>
 
@@ -326,26 +420,46 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 footer a{color:var(--mut)}
 </style>
 <section class="band final"><div class="wrap">
- <h2>Your next dua can be a conversation.</h2>
- <p class="lead">Fifteen minutes a day. Fifty days. A lifetime of duas you understand, and children who understand theirs.</p>
- <a class="btn buy" href="#price">Start the Safar</a>
+ <h2>You can already read it. Now understand it.</h2>
+ <p class="lead">Fifteen minutes a day. Your duas, word by word. And a door that opens to the whole of Arabic.</p>
+ <a class="btn" href="#price">Start the Safar</a>
 </div></section>
 <footer><div class="wrap"><span>© 2026 Munajat · Instagram <a href="https://www.instagram.com/ejaz_ahamed7/">@ejaz_ahamed7</a></span><span><a href="privacy-policy.html">Privacy policy</a> · <a href="terms.html">Terms</a></span></div></footer>
 
 <script>
 {
- /* ---- change these two lines ---- */
- const BUY_URL = "https://tagmango.com/web/checkout/6b124bbee3e403c7f87771c2";      // paste your TagMango payment link here, e.g. "https://....tagmango.app/...."
- const PRICE = "₹699";     // price shown on the page
- /* -------------------------------- */
+ /* ---- payment links: one TagMango checkout per plan ---- */
+ const BUY = {
+  single: "https://tagmango.com/web/checkout/6b1994d8567fb2f1fef47a1f",
+  family: "https://tagmango.com/web/checkout/6b1996a514600cc0473fcd8e"
+ };
+ /* ------------------------------------------------------ */
  const WORDS = [
   ["رِزْق", "rizq", "provision"], ["صَبْر", "sabr", "patience"], ["رَحْمَة", "rahmat", "mercy"], ["تَوْبَة", "tauba", "repentance"],
   ["عِلْم", "ilm", "knowledge"], ["آخِرَة", "aakhirat", "the Hereafter"], ["نِعْمَة", "naimat", "blessing"], ["مَغْفِرَة", "maghfirat", "forgiveness"],
   ["الْوَكِيل", "vakeel", "the Trustee"], ["اكْفِنِي", "kaafi", "be enough for me"], ["زِدْنِي", "zyaada", "increase me"], ["مُقَلِّب", "inqilaab", "Turner of hearts"]
  ];
  document.getElementById("words").innerHTML = WORDS.map(w => `<div class="w"><div class="ar">${w[0]}</div><div class="u">${w[1]}</div><div class="m">${w[2]}</div></div>`).join("");
- document.getElementById("amt").textContent = PRICE;
- if (BUY_URL) document.querySelectorAll(".buy").forEach(a => { if (a.id === "buy" || a.closest(".final") || a.closest(".nav")) { a.href = BUY_URL; a.target = "_blank"; a.rel = "noopener"; } });
+ const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+ const FEAT = [
+  ["book-open", "446 duas, 14 categories", "Daily life, rizq, marriage, children, exams, hardship and more", '<path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>'],
+  ["split", "Word-by-word Arabic", "Every dua broken into words with meaning and roots", '<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>'],
+  ["scroll", "Stories behind the duas", "Who said it, when, and why: so the dua touches the heart", '<path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/>'],
+  ["languages", "English, Hinglish and Urdu", "Read meanings in the language you think in", '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'],
+  ["map", "Safar: the 50-day game", "Level 1 (30 days); Level 2 opens once Level 1 is completed", '<path d="M14.1 6.9 9 4 3 7v13l6-3 6 3 6-3V4z"/><path d="M9 4v13"/><path d="M15 7v13"/>'],
+  ["sunrise", "Rijal al-Fajr challenge", "Family board at home, plus a Global ranking with Munajat users worldwide", '<path d="M12 2v8"/><path d="m4.9 10.9 1.4 1.4"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.1 10.9-1.4 1.4"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/>'],
+  ["award", "Certificate", "Finish the Safar and earn your certificate", '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>'],
+  ["clock", "Prayer times and Qibla", "Based on your location", '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'],
+  ["calculator", "Zakat calculator", "Work out your zakat on gold, silver, cash and business stock", '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/>'],
+  ["book", "Complete Qur'an", "Including the IndoPak script familiar to Indian readers", '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'],
+  ["circle-dot", "Tasbih counter", "Count your dhikr with a tap", '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/>'],
+  ["image", "Dua wallpapers", "Keep today's dua on your phone screen", '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>']
+ ];
+ const ad = '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>';
+ document.getElementById("feat").innerHTML = `<div class="ft hl"><span class="ic">${I(ad)}</span><div><b>No ads, ever.</b><span>A quiet place for your private conversation with Allah. Nothing to scroll past, nothing to sell you.</span></div></div>`
+  + FEAT.map(f => `<div class="ft"><span class="ic">${I(f[3])}</span><div><b>${f[1]}</b><span>${f[2]}</span></div></div>`).join("");
+ document.getElementById("nf1").textContent = document.getElementById("nf2").textContent = FEAT.length;
+ document.querySelectorAll("[data-plan]").forEach(a => { const u = BUY[a.dataset.plan]; if (u) { a.href = u; a.target = "_blank"; a.rel = "noopener"; } });
 }
 </script>
 </body>

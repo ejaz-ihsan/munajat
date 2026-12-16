@@ -50,7 +50,8 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
 <header class="nav"><div class="wrap"><a class="brand" href="#top"><img src="icon-192.png" alt=""><span class="bt">Munajat<small>A Private conversation with Allah</small></span></a><a class="btn" data-plan="single" href="#price">Join now</a></div></header>
 
 <style>
-.mission{position:relative;overflow:hidden;min-height:min(78vh,640px);display:flex;align-items:center;text-align:center;isolation:isolate}
+.mission{position:relative;overflow:hidden;min-height:min(78vh,640px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;isolation:isolate;padding-bottom:22px}
+@media(min-width:900px){.mission{padding-bottom:64px}}
 .mission svg.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .mission .hb{transform-box:fill-box;transform-origin:center;animation:hb 2.4s ease-in-out infinite}@keyframes hb{0%,100%{transform:scale(1)}12%{transform:scale(1.08)}24%{transform:scale(.98)}36%{transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){.mission .hb{animation:none}}
 .mission .wrap{width:100%}
@@ -62,8 +63,31 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
 .mission .goal{display:inline-flex;align-items:center;gap:18px;margin-top:28px;padding:16px 24px;border-radius:24px;max-width:760px;text-align:left;background:rgba(11,29,25,.72);border:1px solid rgba(227,183,104,.45);font-weight:700;font-size:clamp(15px,2vw,18px)}
 .mission .goal b{font:700 clamp(26px,4vw,34px)/1 "Cormorant Garamond",serif;color:var(--gold2)}
 .mission .goal>b{flex:none;padding-right:18px;border-right:1px solid rgba(227,183,104,.35)}
-.mission .goal .q{font-weight:700;line-height:1.45}.mission .goal small{display:block;margin-top:4px;color:var(--mut);font-weight:600;font-size:14px}
+.mission .goal .q{font-weight:700;line-height:1.45}.mission .goal b small.br{display:block;margin-top:6px;font:800 11px Manrope,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--teal)}.mission .step .n335{color:var(--gold2);font-weight:800;font-size:1.12em}
+.mission .goal small{display:block;margin-top:4px;color:var(--mut);font-weight:600;font-size:14px}
 .mission .step{margin:16px auto 0;color:#d9e3dd;font-size:clamp(15.5px,2vw,18px);max-width:52ch}.mission .step b{color:var(--teal)}
+.mission .blks{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(100% - 32px,560px);margin:22px auto 0}
+.mission .wrap{position:relative;z-index:1}
+.mission .bt{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid rgba(227,183,104,.35);border-radius:14px;padding:8px 10px;background:rgba(11,29,25,.6)}
+.mission .bt .n{font:800 11px Manrope,sans-serif;color:var(--teal);flex:none}
+.mission .bt .a{font:700 20px/1.3 Amiri,serif;color:#f6e7bd;direction:rtl;flex:none;min-width:38px;text-align:center}
+.mission .bt .t{display:flex;flex-direction:column;min-width:0}
+.mission .bt b{font:700 12.5px/1.2 Manrope,sans-serif;color:#f4efe2}
+.mission .bt small{font:700 11.5px Manrope,sans-serif;color:var(--gold2)}
+@media(min-width:900px){.mission .blks{position:absolute;inset:0;z-index:0;display:block;width:auto;margin:0;pointer-events:none}
+.mission .bt{position:absolute;width:236px;opacity:.55;padding:12px 14px;gap:10px;background:rgba(11,29,25,.5);border-color:rgba(227,183,104,.45)}
+.mission .bt .a{font-size:28px;min-width:54px}.mission .bt b{font-size:14px}.mission .bt small{font-size:12.5px}
+.mission .bt:nth-child(1){left:3%;top:8%;transform:rotate(-4deg)}.mission .bt:nth-child(2){left:7%;top:26%;transform:rotate(2deg)}.mission .bt:nth-child(3){left:2%;top:44%;transform:rotate(-2deg)}.mission .bt:nth-child(4){left:6%;top:62%;transform:rotate(3deg)}.mission .bt:nth-child(5){left:2.5%;top:80%;transform:rotate(-3deg)}
+.mission .bt:nth-child(6){right:3%;top:8%;transform:rotate(4deg)}.mission .bt:nth-child(7){right:7%;top:26%;transform:rotate(-2deg)}.mission .bt:nth-child(8){right:2%;top:44%;transform:rotate(2deg)}.mission .bt:nth-child(9){right:6%;top:62%;transform:rotate(-3deg)}.mission .bt:nth-child(10){right:2.5%;top:80%;transform:rotate(3deg)}}
+@media(min-width:900px) and (max-width:1300px){.mission .bt{width:190px;padding:10px 12px}.mission .bt .a{font-size:22px;min-width:42px}.mission .bt b{font-size:12.5px}}
+.mission .bh{order:-1;grid-column:1/-1;display:flex;align-items:baseline;justify-content:center;gap:8px;margin-bottom:4px}
+.mission .bh b{font:700 34px/1 "Cormorant Garamond",serif;color:var(--gold2)}
+.mission .bh span{font:800 13px Manrope,sans-serif;color:#d9e3dd;letter-spacing:.3px}
+@media(min-width:900px){.mission .bh{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);gap:10px;margin:0;opacity:1;white-space:nowrap}
+.mission .bwm{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:700 clamp(280px,32vw,460px)/1 "Cormorant Garamond",serif;color:#f4d98b;opacity:.13;z-index:-1}
+.mission .bh b{font-size:30px}
+.mission .bh span{font-size:14px}.mission .bh{display:none}}
+.mission .bwm{display:none}@media(min-width:900px){.mission .bwm{display:block}}
 @media(max-width:560px){.mission .goal{flex-direction:column;gap:6px;text-align:center;padding:14px 18px}.mission .goal>b{padding:0;border:0}}
 .tw{animation:tw 4s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
 </style>
@@ -95,9 +119,10 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
   <div class="mheart" aria-hidden="true"><svg viewBox="-80 -70 160 140" width="72" height="63"><g class="hb"><path d="M0 62C-72 18 -84 -40 -46 -54c22-8 40 4 46 22c6-18 24-30 46-22c38 14 26 72-46 116z" fill="#f4d98b"/><path d="M-37 -34c8-8 20-8 26-2" stroke="#fff6dc" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/></g></svg></div>
   <div class="k">Our mission</div>
   <div class="lines"><span>Arabic carries feelings</span><span>like no other language.</span><span class="g">And Allah chose it</span><span class="g">to speak to you.</span></div>
-  <div class="goal"><b>1,000</b><span class="q">“I want to help 1,000 Muslims learn Arabic in a way they truly understand it.”<small>Ejaz Ahamed, founder</small></span></div>
-  <div class="step">Learning the <b>high-frequency Arabic words of Qur'anic duas</b> is the foundational step.</div>
+  <div class="goal"><b>1,000<small class="br">before Ramzan</small></b><span class="q">“I want to help 1,000 Muslims, before Ramzan, learn Arabic in a way they truly understand it.”<small>Ejaz Ahamed, founder</small></span></div>
+  <div class="step">Learning the <b><span class="n335">335</span> high-frequency Arabic words of Qur'anic duas</b> is the foundational step.</div>
  </div>
+ <div class="blks" aria-label="Safar's 10 word blocks"><div class="bt"><span class="n">01</span><span class="a">اللّٰه</span><span class="t"><b>Allah's names</b><small>50 words</small></span></div><div class="bt"><span class="n">02</span><span class="a">بِسْمِ</span><span class="t"><b>Worship</b><small>13 words</small></span></div><div class="bt"><span class="n">03</span><span class="a">الْهَمّ</span><span class="t"><b>Feelings</b><small>58 words</small></span></div><div class="bt"><span class="n">04</span><span class="a">النَّاس</span><span class="t"><b>People & family</b><small>26 words</small></span></div><div class="bt"><span class="n">05</span><span class="a">خَيْر</span><span class="t"><b>Good things we ask</b><small>33 words</small></span></div><div class="bt"><span class="n">06</span><span class="a">قَلْبِي</span><span class="t"><b>Body & creation</b><small>14 words</small></span></div><div class="bt"><span class="n">07</span><span class="a">اغْفِرْ</span><span class="t"><b>Asking words</b><small>36 words</small></span></div><div class="bt"><span class="n">08</span><span class="a">شَرّ</span><span class="t"><b>Harms we seek refuge from</b><small>26 words</small></span></div><div class="bt"><span class="n">09</span><span class="a">الدُّنْيَا</span><span class="t"><b>Life, time & Hereafter</b><small>27 words</small></span></div><div class="bt"><span class="n">10</span><span class="a">مِنْ</span><span class="t"><b>Connectors & pronouns</b><small>52 words</small></span></div><div class="bwm" aria-hidden="true">335</div><div class="bh"><b>10</b><span>word blocks</span></div></div>
 </section>
 
 <style>
@@ -178,10 +203,10 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
 <style>
 .bridge .head{max-width:760px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:32px}
-.w{border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;background:var(--card)}
-.w .ar{font-size:30px;line-height:1.5;color:#f6e7bd;text-align:right}
-.w .u{font-weight:800;color:var(--teal);font-size:17px}
-.w .m{color:var(--mut);font-size:13.5px}
+.w{border:1px solid var(--line);border-radius:16px;padding:9px 14px;background:var(--card);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"u ar" "m ar";column-gap:10px;align-items:center}
+.w .ar{grid-area:ar;font-size:28px;line-height:1.3;color:#f6e7bd;text-align:right}
+.w .u{grid-area:u;font-weight:800;color:var(--teal);font-size:16px;line-height:1.25}
+.w .m{grid-area:m;color:var(--mut);font-size:13px;line-height:1.3}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <section class="band bridge" id="urdu"><div class="wrap">
@@ -292,24 +317,25 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
 
 <style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
-.sp{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--card)}
-.sp h3{font-size:26px;color:var(--ink);margin-bottom:6px}
-.sp p{margin:0;color:var(--mut);font-size:15px}
-.sp .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(227,183,104,.14);color:var(--gold2);font-weight:800;margin-bottom:12px}
-@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.sp{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:var(--card);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+.sp h3{font-size:21px;line-height:1.1;color:var(--ink);margin:0;text-align:left;justify-self:start;text-wrap:wrap}
+.sp p{grid-column:1/-1;margin:6px 0 0;color:var(--mut);font-size:13.5px;line-height:1.4}
+.sp .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(227,183,104,.14);color:var(--gold2);font-weight:800;font-size:14px}
+.steps .sp:nth-child(7){grid-column:1/-1}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sp{padding:10px 12px}.sp h3{font-size:18px}.sp p{font-size:12.5px}}
 </style>
 <section class="band" id="how"><div class="wrap">
  <h2>Safar: a 10-minute journey, every day</h2>
  <p class="lead" style="margin-top:16px">Safar is the game inside Munajat. One new manzil opens each day, like a path on a map. The words come in 10 blocks: Allah's names, worship, feelings, people, the good things we ask for, and finally the small words and pronouns (in, what, I, You, He) that hold every dua together. Each manzil takes you through the same seven steps, and the last manzil of every block is a block test.</p>
  <figure class="shot" style="margin-top:24px"><img src="img/safar.webp" width="1400" height="923" loading="lazy" alt="A Safar manzil: the map in 10 word blocks, Try to remember, See them in duas, Match It, and the manzil-complete reward with the gold medal and word cards"></figure>
  <div class="steps">
-  <div class="sp"><span class="n">1</span><h3>Try to remember</h3><p>Today's high-frequency words, each with its meaning, its sound, and the Urdu word you already know.</p></div>
-  <div class="sp"><span class="n">2</span><h3>See them in duas</h3><p>Each word highlighted inside up to three real duas, with a link to every dua it appears in.</p></div>
-  <div class="sp"><span class="n">3</span><h3>Find the meaning</h3><p>See each word inside a real dua and tap what it means.</p></div>
-  <div class="sp"><span class="n">4</span><h3>What does it mean?</h3><p>The word on its own. Pick the right meaning from four.</p></div>
-  <div class="sp"><span class="n">5</span><h3>Match It</h3><p>Pair every Arabic word with its meaning, as fast as you can.</p></div>
+  <div class="sp"><span class="n">1</span><h3>Try to remember</h3><p>Today's words, with meaning, sound and the Urdu word you know.</p></div>
+  <div class="sp"><span class="n">2</span><h3>See them in duas</h3><p>Each word highlighted in real duas.</p></div>
+  <div class="sp"><span class="n">3</span><h3>Find the meaning</h3><p>Spot the word in a dua, tap its meaning.</p></div>
+  <div class="sp"><span class="n">4</span><h3>What does it mean?</h3><p>Pick the right meaning from four.</p></div>
+  <div class="sp"><span class="n">5</span><h3>Match It</h3><p>Pair each word with its meaning.</p></div>
   <div class="sp"><span class="n">6</span><h3>True or False</h3><p>A word and a meaning. Right or wrong?</p></div>
-  <div class="sp"><span class="n">7</span><h3>Missing Word</h3><p>Complete the dua with the word you just learned.</p></div>
+  <div class="sp"><span class="n">7</span><h3>Missing Word</h3><p>Complete the dua with the right word.</p></div>
  </div>
 </div></section>
 
@@ -477,12 +503,11 @@ footer a{color:var(--mut)}
   ["split", "Word-by-word Arabic", "Every dua broken into words with meaning and roots", '<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>'],
   ["scroll", "Stories behind the duas", "Who said it, when, and why: so the dua touches the heart", '<path d="M8 21h12a2 2 0 0 0 2-2v-2H10v2a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v3h4"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/>'],
   ["languages", "English, Hinglish and Urdu", "Read meanings in the language you think in", '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>'],
-  ["map", "Safar: the 10-block game", "Level 1 (Blocks 1–6); Level 2 (Blocks 7–10) opens once Level 1 is completed. 80% of dua words by the end", '<path d="M14.1 6.9 9 4 3 7v13l6-3 6 3 6-3V4z"/><path d="M9 4v13"/><path d="M15 7v13"/>'],
+  ["map", "Safar: the 10-block game", "2 levels, 335 words, 80% of dua words", '<path d="M14.1 6.9 9 4 3 7v13l6-3 6 3 6-3V4z"/><path d="M9 4v13"/><path d="M15 7v13"/>'],
   ["award", "Certificate", "Finish the Safar and earn your certificate", '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>'],
   ["clock", "Prayer times and Qibla", "Based on your location", '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'],
-  ["calculator", "Zakat calculator", "Work out your zakat on gold, silver, cash and business stock", '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/>'],
+  ["calculator", "Zakat calculator & Tasbih counter", "Zakat on gold, silver, cash and stock; count dhikr with a tap", '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/>'],
   ["book", "Complete Qur'an", "Including the IndoPak script familiar to Indian readers", '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>'],
-  ["circle-dot", "Tasbih counter", "Count your dhikr with a tap", '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/>'],
   ["image", "Dua wallpapers", "Keep today's dua on your phone screen", '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>']
  ];
  const ad = '<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>';

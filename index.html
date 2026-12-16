@@ -1067,7 +1067,7 @@ account(){const sw=(k)=>`<button class="switch ${S[k]?"on":""}" data-switch="${k
   <button class="item" data-sheet="tlFont">${ic("case-sensitive")}<div class="t">Transliteration Font</div><span class="v">${S.tlFont}</span>${ic("chevron-right","class='chev'")}</button>
   <button class="item danger" data-sheet="reset">${ic("trash-2")}<div class="t">Reset All Data</div></button>
  </div>
- ${USER?`<div class="card"><div class="item">${ic("circle-user")}<div class="t">Signed in<small style="word-break:break-all">${esc(USER.email)}</small></div></div>${IS_ADMIN?`<button class="item" data-auth="admin">${ic("users")}<div class="t">Manage buyers<small>Add or remove buyer emails</small></div>${ic("chevron-right","class='chev'")}</button><button class="item" data-auth="tickets">${ic("inbox")}<div class="t">Support tickets<small>Feedback, problems and dua ideas from buyers</small></div><span class="tbadge" id="tbadge"></span>${ic("chevron-right","class='chev'")}</button>`:""}<button class="item" data-auth="logout">${ic("log-out")}<div class="t">Log out</div></button></div>`:""}
+ ${USER?`<div class="card"><div class="item">${ic("circle-user")}<div class="t">Signed in<small style="word-break:break-all">${esc(USER.email)}</small></div></div>${IS_ADMIN?`<button class="item" data-auth="admin">${ic("users")}<div class="t">Manage buyers<small>Add or remove buyer emails</small></div>${ic("chevron-right","class='chev'")}</button><button class="item" data-go="leads">${ic("file-down")}<div class="t">Lead Magnet<small>Names and emails from the landing page</small></div>${ic("chevron-right","class='chev'")}</button><button class="item" data-auth="tickets">${ic("inbox")}<div class="t">Support tickets<small>Feedback, problems and dua ideas from buyers</small></div><span class="tbadge" id="tbadge"></span>${ic("chevron-right","class='chev'")}</button>`:""}<button class="item" data-auth="logout">${ic("log-out")}<div class="t">Log out</div></button></div>`:""}
  <div class="card">
   <button class="item" data-page="help">${ic("life-buoy")}<div class="t">Help &amp; Support</div>${ic("chevron-right","class='chev'")}</button>
   <button class="item" data-page="privacy">${ic("lock")}<div class="t">Privacy Policy</div>${ic("chevron-right","class='chev'")}</button>
@@ -2055,6 +2055,30 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-auth
   if (a === "admin") return go("buyers");
   if (a === "tickets") { TK.filter = "open"; return go("tickets"); }
   authMode = a; showGate(); });
+
+V.leads = function(){ return `<div class="stack" style="gap:20px"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button>
+ <div><h1 class="big">Lead Magnet</h1><p class="muted" style="margin:6px 0 0;line-height:1.5">People who entered their name and email on the landing page to get your lead magnet. Newest first.</p></div>
+ <div class="row" style="gap:10px;flex-wrap:wrap"><button class="primary" id="lcopy" style="flex:1">${ic("copy")} Copy all emails</button><button class="pill" id="lcsv">${ic("download")} Download CSV</button></div>
+ <p id="lmsg" class="muted" style="margin:0;min-height:20px;font-weight:600"></p>
+ <div class="row between"><h2 class="sec" style="font-size:19px">Signups</h2><span class="muted" id="lcount" style="font-weight:700"></span></div>
+ <input class="field" id="lsearch" type="search" placeholder="Search name or email" aria-label="Search signups">
+ <div class="card" id="llist" style="padding:4px 0"><p class="muted" style="padding:16px;margin:0">Loading…</p></div></div>`; };
+let PDFL = null;
+async function loadLeads(force){ const box = document.getElementById("llist"); if (!box) return;
+  try { if (!PDFL || force) { const q = await db.collection("leads").orderBy("ts", "desc").limit(2000).get(); PDFL = q.docs.map(d => { const x = d.data(); return {name: x.name || "", email: x.email || "", t: x.ts && x.ts.toDate ? x.ts.toDate() : null}; }); }
+    const s = lc((document.getElementById("lsearch") || {}).value), list = s ? PDFL.filter(x => lc(x.name + " " + x.email).includes(s)) : PDFL;
+    const uniq = new Set(PDFL.map(x => x.email)).size; document.getElementById("lcount").textContent = uniq + (uniq === 1 ? " person" : " people");
+    const bx = document.getElementById("llist"); if (!bx) return; bx.innerHTML = list.length ? list.map(x => `<div class="item"><div class="t" style="font-size:15px;word-break:break-all">${esc(x.name)}<small>${esc(x.email)}</small></div><span class="muted" style="font-size:12.5px;white-space:nowrap">${x.t ? x.t.toLocaleDateString("en-IN", {day: "numeric", month: "short"}) : ""}</span></div>`).join("") : `<p class="muted" style="padding:16px;margin:0">${s ? "No match." : "No signups yet."}</p>`;
+  } catch (e) { const bx2 = document.getElementById("llist"); if (bx2) bx2.innerHTML = `<p style="padding:16px;margin:0;color:var(--danger)">Couldn't load signups. Publish the new Firestore rules and check your internet.</p>`; } }
+{ const _r2 = render; render = function(){ _r2(); if (view.name !== "leads") return;
+  loadLeads(); const msg = () => document.getElementById("lmsg");
+  document.getElementById("lsearch").oninput = () => loadLeads();
+  document.getElementById("lcopy").onclick = async () => { const em = [...new Set((PDFL || []).map(x => x.email))]; if (!em.length) return;
+    try { await navigator.clipboard.writeText(em.join(", ")); msg().textContent = em.length + " emails copied."; } catch (e) { msg().textContent = "Couldn't copy. Use Download CSV."; } };
+  document.getElementById("lcsv").onclick = () => { const rows = [["Name", "Email", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.t ? x.t.toISOString().slice(0, 10) : ""])];
+    const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = "munajat-lead-magnet.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+}; }
 V.buyers = function(){ return `<div class="stack" style="gap:20px"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button>
  <div><h1 class="big">Buyers</h1><p class="muted" style="margin:6px 0 0;line-height:1.5">Only emails on this list can use Munajat. Paste buyers' emails from TagMango, one per line or separated by commas.</p></div>
  <textarea id="bemails" placeholder="aisha@gmail.com&#10;ahmed@yahoo.com" style="min-height:120px"></textarea>

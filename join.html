@@ -192,6 +192,71 @@ h2{font-size:clamp(32px,5vw,46px);color:var(--gold2)}
  <p class="small" style="margin-top:16px">A few of the 90+ familiar-word bridges inside the app.</p>
 </div></section>
 
+
+<section class="band lead-band" id="free"><div class="wrap"><div class="lm">
+ <div class="lm-doc"><img class="lm-cover" src="img/free-pdf-cover.webp" width="910" height="1287" loading="lazy" alt="Cover of the free PDF: 5 duas, har zaroorat ke liye"></div>
+ <div class="lm-body">
+  <div class="kick">Free download</div>
+  <h2>Free PDF: <span>5 duas, har zaroorat ke liye.</span></h2>
+  <p class="lead">Five short duas from the Qur'an and Sunnah for your low days. Keep them on your phone and open them whenever you need them.</p>
+  <ul class="lm-pts"><li>For every need, hard times, worry, sleepless nights and Jannah</li><li>Arabic, transliteration, Hinglish and English meaning</li><li>Every dua with its source from the Qur'an or hadith, plus the adab of dua</li></ul>
+  <form class="lm-form" id="lmform" novalidate>
+   <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
+   <input type="email" name="email" placeholder="Your email" autocomplete="email" required>
+   <button class="btn" type="submit">Send me the free PDF</button>
+  </form>
+  <p class="small lm-note">Your PDF opens straight away. We may email you occasional duas from Munajat. No spam.</p>
+  <div class="lm-done" id="lmdone" hidden><b>JazakAllahu khayran!</b><span>Your PDF is ready. If it didn't open, tap below.</span><a class="btn" href="#" target="_blank" rel="noopener" download>Download the PDF</a></div>
+ </div>
+</div></div></section>
+<style>
+.lead-band{background:radial-gradient(70% 90% at 20% 30%,#1c4b40 0%,#0f2a25 60%,#0b1d19 100%)}
+.lm{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.lm-doc{display:flex;justify-content:center}.lm-cover{width:min(320px,80%);height:auto;border-radius:14px;transform:rotate(-3deg);box-shadow:0 30px 60px rgba(0,0,0,.55),16px 16px 0 -4px rgba(244,217,139,.2)}
+.lm-page{position:relative;width:min(300px,78%);aspect-ratio:1/1.32;border-radius:14px;padding:26px 22px;background:linear-gradient(170deg,#fbf3dc,#ead8ad);color:#1d2a22;transform:rotate(-4deg);box-shadow:0 30px 60px rgba(0,0,0,.5),18px 18px 0 -6px rgba(244,217,139,.18);display:flex;flex-direction:column;gap:10px}
+.lm-tag{align-self:flex-start;padding:4px 10px;border-radius:8px;background:#123b33;color:#f4d98b;font:800 12px Manrope;letter-spacing:1.5px}
+.lm-page b{font:700 30px/1.05 "Cormorant Garamond",serif;color:#123b33}
+.lm-page i{font:700 26px/1.4 Amiri,serif;font-style:normal;direction:rtl;color:#8a5a12}
+.lm-page small{font-size:13px;color:#4b5a52;font-weight:600}
+.lm-page em{display:block;height:9px;border-radius:5px;background:rgba(18,59,51,.14)}.lm-page em.s{width:60%}
+.lm-body h2 span{color:var(--gold2)}
+.lm-pts{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.lm-pts li{padding-left:28px;position:relative;color:#dfe8e3}
+.lm-pts li:before{content:"✓";position:absolute;left:0;top:2px;width:20px;height:20px;border-radius:50%;background:rgba(127,214,201,.16);color:#7fd6c9;font-size:12px;font-weight:900;display:grid;place-items:center}
+.lm-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:24px}
+.lm-form input{min-height:54px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:rgba(7,18,15,.7);color:#f4efe2;font:600 16px Manrope,sans-serif}
+.lm-form input.bad{border-color:#ef5350;outline:2px solid rgba(239,83,80,.5)}
+.lm-form input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.lm-note{margin-top:10px}
+.lm-done{margin-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px;border-radius:18px;border:1px solid rgba(127,214,201,.35);background:rgba(127,214,201,.08)}
+.lm-done[hidden],.lm-form[hidden]{display:none}
+.lm-done b{font:700 24px "Cormorant Garamond",serif;color:var(--gold2)}
+@media(max-width:860px){.lm{grid-template-columns:1fr}.lm-form{grid-template-columns:1fr}.lm-page{width:min(250px,70%)}}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" defer></script>
+<script>
+(function(){
+ const PDF = "free/5-duas-har-zaroorat-ke-liye.pdf", CFG = {apiKey:"AIzaSyCrXi-jIHuZoYy7awz7XPgti2qzxCVPLJw",authDomain:"munajat-a80b4.firebaseapp.com",projectId:"munajat-a80b4",storageBucket:"munajat-a80b4.firebasestorage.app",messagingSenderId:"423224759802",appId:"1:423224759802:web:945a9eddb51c0bf6ed8043"};
+ const f = document.getElementById("lmform"), done = document.getElementById("lmdone");
+ if (!f) return;
+ done.querySelector("a").href = PDF;
+ f.addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = f.name.value.trim().slice(0, 80), email = f.email.value.trim().toLowerCase().slice(0, 120);
+  f.querySelectorAll("input").forEach(i => i.classList.remove("bad"));
+  if (!name) { f.name.classList.add("bad"); f.name.focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { f.email.classList.add("bad"); f.email.focus(); return; }
+  const b = f.querySelector("button"); b.disabled = true; b.textContent = "Please wait…";
+  try {
+   if (window.firebase) { const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(CFG);
+    await Promise.race([app.firestore().collection("leads").add({ name, email, src: "landing", ts: firebase.firestore.FieldValue.serverTimestamp() }), new Promise((_, r) => setTimeout(() => r(new Error("timeout")), 8000))]); }
+  } catch (x) { console.warn("lead save failed", x); }
+  f.hidden = true; document.querySelector(".lm-note").hidden = true; done.hidden = false;
+  try { window.open(PDF, "_blank"); } catch (x) {}
+ });
+})();
+</script>
 <style>
 .num{background:linear-gradient(180deg,#123029,#0b1d19)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}

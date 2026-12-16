@@ -34,6 +34,14 @@ service cloud.firestore {
         && request.resource.data.seen == true);
       allow delete: if isAdmin();
     }
+    // Lead magnet: anyone may add their name and email; only the admin can read the list
+    match /leads/{id} {
+      allow create: if request.resource.data.keys().hasOnly(["name", "email", "src", "ts"])
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80
+        && request.resource.data.email is string && request.resource.data.email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$") && request.resource.data.email.size() <= 120
+        && request.resource.data.src == "landing" && request.resource.data.ts == request.time;
+      allow read, update, delete: if isAdmin();
+    }
     // Setup check: lets the app confirm these rules are the ones published (rules version 4)
     match /meta/{id} {
       allow read: if true;

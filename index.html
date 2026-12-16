@@ -562,6 +562,10 @@ html.ui-ur body{font-family:var(--ui),"Noto Naskh Arabic","Noto Nastaliq Urdu",s
 .mushafcard{text-decoration:none;color:var(--fg)}.sltiles + .mushafcard,.tiles + .mushafcard{margin-top:12px}
 
 @supports (-webkit-touch-callout:none){.clay,#app .item > svg:first-child{animation:none!important}}
+
+.zkw{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0 12px}.zkl{font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;color:var(--muted);text-align:center}.zkl small{display:block;text-transform:none;letter-spacing:0;font-weight:600;margin-top:2px}
+.zkb{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:170px;padding:14px 30px;border-radius:999px;border:2.5px solid #ef5350;background:color-mix(in srgb,#ef5350 8%,var(--surface));color:#ef5350;font:inherit;font-size:24px;font-weight:800;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.zkb svg{width:24px;height:24px;fill:currentColor}.zkb.done{border-color:#22c55e;color:#22c55e;background:color-mix(in srgb,#22c55e 12%,var(--surface))}.zkb.done svg{fill:none}.zkb.bump{animation:zkbump .18s}@keyframes zkbump{50%{transform:scale(.94)}}
+.zkr{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:700}.zkr svg{width:14px;height:14px}
 </style>
 
 <script src="i18n.js"></script>
@@ -1236,6 +1240,19 @@ function render(){applyTheme();if(S.lang==="both")S.lang="en";
  ["morning","night"].forEach(k=>{const el=document.getElementById(k);if(el)el.addEventListener("change",e=>{S[k]=e.target.value;save();render();syncReminders()})});
  if(window.salahAfter)salahAfter();
 }
+function azkN(c) { if (!c) return 0; c = String(c).toLowerCase(); if (/^once/.test(c)) return 1; const m = c.match(/^(\d+)\s*times/); if (m) return +m[1]; if (/^33 \/ 33 \/ 34/.test(c)) return 100; return 0; }
+function azkGet(id) { const t = today(); if (!S.zk || S.zk.d !== t) S.zk = {d: t, c: {}}; return S.zk.c[id] || 0; }
+function azkBtn(d) { const n = azkN(d.count), v = Math.min(azkGet(d.id), n), done = v >= n;
+  return `<div class="zkw"><div class="zkl">${n === 1 ? "<span>Once</span>" : n + " <span>times</span>"}${String(d.count).toLowerCase() !== (n === 1 ? "once" : n + " times") ? `<small>${esc(d.count)}</small>` : ""}</div>
+  <button class="zkb${done ? " done" : ""}" data-zk="${d.id}" data-zkn="${n}" aria-label="Count">${done ? ic("check") : ic("heart")}<b>${v} / ${n}</b></button>${v ? `<button class="zkr" data-zkr="${d.id}">${ic("rotate-ccw")}<span>Reset</span></button>` : ""}</div>`; }
+document.addEventListener("click",e=>{const z=e.target.closest("[data-zk],[data-zkr]");if(!z)return;e.stopPropagation();const id=z.dataset.zk||z.dataset.zkr;azkGet(id);
+ if(z.dataset.zkr){S.zk.c[id]=0;save();render();return}
+ const n=+z.dataset.zkn,v=Math.min(n,(S.zk.c[id]||0)+1);S.zk.c[id]=v;save();
+ try{navigator.vibrate&&navigator.vibrate(v>=n?[30,40,60]:15)}catch(x){}
+ if(window.SFX)try{v>=n?SFX.win():SFX.tap()}catch(x){}
+ z.querySelector("b").textContent=v+" / "+n;if(v>=n&&!z.classList.contains("done")){z.classList.add("done");render()}
+ z.classList.remove("bump");void z.offsetWidth;z.classList.add("bump");
+},true);
 function openReader(cat,ids,i=0){go("reader",{cat,ids,i})}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("#layer"))return;const d=b.dataset;
  if(d.tab) return tab(d.tab);
@@ -1479,7 +1496,7 @@ V.reader = function () {
   ${S.translation && S.lang === "ur" && d.ur ? `<div class="label">Translation · اردو</div><p class="en urtr" lang="ur" dir="rtl" style="font-size:${Math.round(19 * fs)}px">${esc(d.ur)}</p>` : ""}
   ${S.translation && d.en && !(S.lang === "ur" && d.ur) ? langs.map(l => `<div class="label">Translation · ${LANGS[l]}</div><p class="en" lang="${l === "hi" ? "hi-Latn" : "en"}" style="font-family:${TX_FONTS[S.trFont]};font-size:${Math.round(17 * fs)}px">${esc(l === "hi" ? (HI[d.id] || d.en) : d.en)}</p>`).join("") : ""}`
   : `<div class="practice"><div class="label">${ic("hand-heart")}What to do</div>${S.lang === "ur" && d.ur ? `<p lang="ur" dir="rtl" class="urtr" style="font-size:${Math.round(19 * fs)}px">${esc(d.ur)}</p>` : `<p style="font-size:${Math.round(18 * fs)}px">${esc(S.lang !== "en" && HI[d.id] ? HI[d.id] : (d.tl || d.t))}</p>`}${d.en ? `<p class="muted">${esc(d.en)}</p>` : ""}</div>`}
-  ${d.count || d.virtue ? `<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px">${d.count ? `<span class="tag2">${ic("repeat")}${esc(d.count)}</span>` : ""}</div>${d.virtue ? `<div class="virtue">${ic("award")}<span>${esc(d.virtue)}</span></div>` : ""}` : ""}
+  ${d.count || d.virtue ? `${azkN(d.count) ? azkBtn(d) : `<div class="row" style="gap:8px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px">${d.count ? `<span class="tag2">${ic("repeat")}${esc(d.count)}</span>` : ""}</div>`}${d.virtue ? `<div class="virtue">${ic("award")}<span>${esc(d.virtue)}</span></div>` : ""}` : ""}
   <div class="src">${esc(d.ref)}</div>
   ${d.ar ? `<div style="text-align:center;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${typeof qRefOf === "function" && qRefOf(d.ref) ? `<button class="wallbtn" data-qdua="${qRefOf(d.ref).join(":")}">${ic("volume-2")} Listen</button>` : ""}<button class="wallbtn" data-wall="${d.id}">${ic("image")} Make wallpaper</button></div>` : ""}
   ${d.note ? `<p class="dnote">${esc(d.note)}</p>` : ""}

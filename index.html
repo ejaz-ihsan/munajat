@@ -560,6 +560,8 @@ html.ui-ur body{font-family:var(--ui),"Noto Naskh Arabic","Noto Nastaliq Urdu",s
 .zkin{display:flex;align-items:center;gap:6px;flex:none}.zkin input{width:110px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-weight:700;text-align:right;padding:0 10px}.zkin em{font-style:normal;font-size:12px;color:var(--muted);width:30px}
 .zkres{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;font-size:14px}.zkres small{display:block;color:var(--muted);font-weight:700}.zkbig{text-align:center;padding:12px;border-radius:16px;background:var(--surface2)}.zkbig b{font-size:28px;display:block}.zkres.due .zkbig{background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff}.zkres.due .zkbig small{color:#fffc}
 .mushafcard{text-decoration:none;color:var(--fg)}.sltiles + .mushafcard,.tiles + .mushafcard{margin-top:12px}
+
+@supports (-webkit-touch-callout:none){.clay,#app .item > svg:first-child{animation:none!important}}
 </style>
 
 <script src="i18n.js"></script>
@@ -1227,7 +1229,7 @@ function render(){applyTheme();if(S.lang==="both")S.lang="en";
  const tabs=["home","game","explore","account"];const active=view.name==="salah"||view.name==="fav"?"home":tabs.includes(view.name)?view.name:(view.name==="reader"?null:(stack.find(s=>tabs.includes(s.name))||{}).name);
  document.getElementById("tabbar").hidden = view.name==="reader"||view.name==="gplay";
  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===active));
- app.dataset.view=view.name;app.innerHTML=V[view.name]();icons();try{document.dispatchEvent(new Event("munajat:render"))}catch(e){}
+ app.dataset.view=view.name;app.innerHTML=V[view.name]();icons();if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){app.style.transform="translateZ(0)";requestAnimationFrame(()=>requestAnimationFrame(()=>{app.style.transform=""}))}try{document.dispatchEvent(new Event("munajat:render"))}catch(e){}
  const q=document.getElementById("q");if(q){q.addEventListener("input",e=>{view.q=e.target.value;const pos=e.target.selectionStart;render();const n=document.getElementById("q");n.focus();n.setSelectionRange(pos,pos)});if(view.focus){q.focus();view.focus=false}}
  const need=document.getElementById("need");if(need)need.addEventListener("input",e=>view.need=e.target.value);
  const pd=document.getElementById("perDay");if(pd){pd.addEventListener("input",e=>{S.perDay=+e.target.value;save();render()});pd.addEventListener("change",syncReminders)}

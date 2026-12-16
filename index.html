@@ -295,7 +295,7 @@ input[type=time]{background:var(--surface2);border:0;border-radius:8px;color:var
  animation:claytilt 4s ease-in-out infinite;animation-delay:calc(var(--k,0) * -.37s)}
 .clay svg{width:27px;height:27px;stroke-width:2.5;filter:drop-shadow(2px 3px 2px color-mix(in srgb,var(--c) 40%,transparent))}
 .clay.sm{width:48px;height:48px;border-radius:16px}.clay.sm svg{width:23px;height:23px}
-@keyframes claytilt{0%,100%{transform:perspective(300px) rotateY(-12deg) rotateX(6deg)}50%{transform:perspective(300px) rotateY(12deg) rotateX(-4deg) translateY(-3px)}}
+@keyframes claytilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-2px)}}
 .cat .clay{margin:2px 0 4px}
 .flow{display:flex;align-items:flex-start;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 8px 12px}
 .fstep{display:flex;flex-direction:column;align-items:center;gap:8px;width:68px;text-align:center;color:var(--fg)}
@@ -1071,7 +1071,7 @@ account(){const sw=(k)=>`<button class="switch ${S[k]?"on":""}" data-switch="${k
 };
 function catBtn(c){return `<button class="cat" data-cat="${c.id}"><div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}</span>${ic("chevron-right","class='chev'")}</button>`}
 const PAGES = {
- help:["Help & Support",`<h3>Dashboard</h3><p>Shows your Safar progress (how much of the dua words you now understand, XP, streak, word cards and duas memorized), the next prayer, <b>Describe it</b> to find duas for your situation, and your tools: Salah, Qur'an, Qibla, Tasbih, 99 Names, Zakat, Calendar, Challenges and Favorites.</p><h3>Library</h3><p>Pick a topic. Each topic has three tabs: <b>Allah's Names</b> to call on first, the <b>Duas</b> grouped by situation, and <b>Motivation</b> with ayahs and hadith. You can also search for any situation.</p><h3>Describe it</h3><p>On the Dashboard, write how you feel in your own words, in English or Hinglish, and Munajat finds the duas for it.</p><h3>Favorites</h3><p>Tap the heart on any dua to keep it in Favorites.</p><h3>Contact us</h3><p>Found a mistake in a dua, have an idea, or something isn't working? Send us a message below. We read every one and reply here in the app.</p>`],
+ help:["Help & Support",`<h3>Dashboard</h3><p>Shows your Safar progress (how much of the dua words you now understand, XP, streak, word cards and manzilein completed), the next prayer, <b>Describe it</b> to find duas for your situation, and your tools: Salah, Qur'an, Qibla, Tasbih, 99 Names, Zakat, Calendar, Challenges and Favorites.</p><h3>Library</h3><p>Pick a topic. Each topic has three tabs: <b>Allah's Names</b> to call on first, the <b>Duas</b> grouped by situation, and <b>Motivation</b> with ayahs and hadith. You can also search for any situation.</p><h3>Describe it</h3><p>On the Dashboard, write how you feel in your own words, in English or Hinglish, and Munajat finds the duas for it.</p><h3>Favorites</h3><p>Tap the heart on any dua to keep it in Favorites.</p><h3>Contact us</h3><p>Found a mistake in a dua, have an idea, or something isn't working? Send us a message below. We read every one and reply here in the app.</p>`],
  privacy:["Privacy Policy",`<p><b>Effective date:</b> 4 December 2026</p>
 <p>This Privacy Policy explains how Ejaz Ahamed, trading as <b>Islamic Ways / Munajat</b>, India (“<b>we</b>”, “<b>us</b>”, “<b>our</b>”), acting as the Data Fiduciary, collects, uses, stores, shares and protects personal data when you use the Munajat web application and its related pages (the “<b>App</b>”). It is issued in accordance with the Digital Personal Data Protection Act, 2023 (“<b>DPDP Act</b>”), the Information Technology Act, 2000 and the rules made under them. By using the App, you consent to the processing of your personal data as described here.</p>
 
@@ -1321,11 +1321,11 @@ function safarCard() {
   const doneToday = Object.values(g.done).some(x => x.date === today());
   const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); return [WKL[d.getDay()], (g.log || {})[k] || 0, i === 6]; });
   const mx = Math.max(1, ...days.map(d => d[1])), C = 2 * Math.PI * 38;
-  const cta = nd > 30 ? "<span>Level 1 complete · Review</span>" : doneToday ? "<span>Today's station done ✓</span>" : !dn.length ? "<span>Start Day 1</span>" : "<span>Play Day</span> " + nd;
-  return `<button class="sfc" data-tabgo="game"><div class="sfh"><span class="sfi">${ic("map")}</span><span><b>Safar</b><small><span>Level 1</span> · <span>Day</span> ${Math.min(nd, 30)} <span>of</span> 30</small></span><span class="sfp">${dn.length}/30</span></div>
+  const cta = nd > 30 ? "<span>Level 1 complete · Review</span>" : doneToday ? "<span>Today's manzil done ✓</span>" : !dn.length ? "<span>Start Manzil 1</span>" : "<span>Play Manzil</span> " + nd;
+  return `<button class="sfc" data-tabgo="game"><div class="sfh"><span class="sfi">${ic("map")}</span><span><b>Safar</b><small><span>Level 1</span> · <span>Manzil</span> ${Math.min(nd, 30)} <span>of</span> 30</small></span><span class="sfp">${dn.length}/30</span></div>
   <div class="sfm"><svg viewBox="0 0 92 92" class="sfr"><circle cx="46" cy="46" r="38" fill="none" stroke="rgba(244,217,139,.16)" stroke-width="9"/><circle cx="46" cy="46" r="38" fill="none" stroke="url(#sfg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 46 46)"/><defs><linearGradient id="sfg"><stop offset="0" stop-color="#fbe6a6"/><stop offset="1" stop-color="#d9a54a"/></linearGradient></defs><text x="46" y="51" text-anchor="middle">${pct}%</text></svg>
    <div class="sfrt"><b>of dua words</b><span>you now understand</span></div></div>
-  <div class="sfs"><div><b>${g.xp}</b><span>XP</span></div><div><b>${g.streak}🔥</b><span>Streak</span></div><div><b>${cards}</b><span>Word cards</span></div><div><b>${mem}</b><span>Duas memorized</span></div><div><b>${acc}%</b><span>Accuracy</span></div></div>
+  <div class="sfs"><div><b>${g.xp}</b><span>XP</span></div><div><b>${g.streak}🔥</b><span>Streak</span></div><div><b>${cards}</b><span>Word cards</span></div><div><b>${Object.keys(g.done).length}</b><span>Manzilein</span></div><div><b>${acc}%</b><span>Accuracy</span></div></div>
   <div class="sfbh">XP this week</div><div class="sfb">${days.map(([l, v, t]) => `<i class="${t ? "t" : ""}"><em style="height:${Math.max(6, v / mx * 100)}%;${v ? "" : "opacity:.25"}"></em><small>${l}</small></i>`).join("")}</div>
   <span class="sfc-go">${cta}${ic("chevron-right")}</span></button>`;
 }
@@ -3045,6 +3045,9 @@ body:has(#app[data-view="game"]),body:has(#app[data-view="gplay"]),body:has(#app
 .gfoot{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:10px}
 .gnote{font-size:14px;color:var(--mut);text-align:center;margin-top:10px;min-height:20px}
 .gwin{text-align:center;display:flex;flex-direction:column;align-items:center}
+.trl{display:flex;flex-direction:column;gap:12px;margin-top:14px}.trc{border:1.5px solid rgba(227,183,104,.35);border-radius:20px;padding:14px 14px 12px;background:rgba(0,0,0,.18)}.trt{display:flex;align-items:center;justify-content:center;gap:12px;position:relative}.trt .ar{font:700 40px/1.5 var(--gar,Amiri),serif;color:#f4efe2}.trt .gpb,.trt button{position:absolute;right:0;top:0}.trm{margin-top:8px;padding:11px;border-radius:14px;text-align:center;font-weight:800;font-size:17px;background:linear-gradient(180deg,rgba(244,217,139,.22),rgba(244,217,139,.1));color:#f6e7bd}.trc .mfam{margin-top:8px}
+.gm .gopts.gchips{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}.gm .gopts.gchips .gc{width:auto;min-width:0;min-height:50px;padding:10px 18px;border-radius:16px;justify-content:center}
+.gdtop{display:flex;align-items:center;gap:10px;margin-top:4px}.gddots{display:flex;gap:6px;flex:1}.gddots i{height:5px;flex:1;border-radius:9px;background:rgba(244,217,139,.18)}.gddots i.on,.gddots i.done{background:#f4d98b}.gdskip{border:1px solid var(--line);background:transparent;color:var(--mut);font:inherit;font-weight:800;font-size:14px;border-radius:99px;padding:7px 14px}.gdbody{display:flex;flex-direction:column;gap:14px;min-height:calc(100dvh - 300px)}.gdnav{display:flex;gap:10px;position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:3;margin:0 -16px;padding:26px 16px 8px;background:linear-gradient(180deg,rgba(7,18,15,0),#07120f 45%)}.gdnav .gbtn{flex:1}.gdnav .gbtn2{flex:none;width:auto;padding:0 20px}
 .gmedal{width:168px;height:168px;margin-top:4px;filter:drop-shadow(0 18px 30px rgba(233,196,106,.28));animation:gmed .7s cubic-bezier(.3,1.5,.6,1) both}
 @keyframes gmed{from{transform:scale(.3) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
 .gwin .ghl{font:700 34px/1.1 "Cormorant Garamond",Fraunces,Georgia,serif;color:#f4efe2;margin:2px 0 0;letter-spacing:.2px}
@@ -3197,8 +3200,8 @@ const HAD = [
 ];
 /* UI words for Hinglish / Urdu, read by the app's translator */
 Object.assign(window.I18N_D = window.I18N_D || {}, {
- "Safar": ["Safar", "سفر"], "Your 30-day dua journey": ["Aapka 30 din ka dua safar", "آپ کا ۳۰ دن کا دعا سفر"],
- "Play today's station": ["Aaj ka station khelein", "آج کا اسٹیشن کھیلیں"], "Next station unlocks tomorrow": ["Agla station kal khulega", "اگلا اسٹیشن کل کھلے گا"],
+ "Safar": ["Safar", "سفر"], "Your 30-manzil dua journey": ["Aapka 30 manzil ka dua safar", "آپ کا ۳۰ منزلوں کا دعا سفر"],
+ "Play today's manzil": ["Aaj ki manzil khelein", "آج کی منزل کھیلیں"], "Next manzil unlocks tomorrow": ["Agli manzil kal khulega", "اگلی منزل کل کھلے گا"],
  "Practice again": ["Dobara practice karein", "دوبارہ مشق کریں"], "My word cards": ["Mere lafz cards", "میرے الفاظ کارڈز"],
  "Match It": ["Jodi Milao", "جوڑی ملائیں"], "Tap the Arabic word, then its meaning": ["Pehle Arabic lafz, phir uska matlab tap karein", "پہلے عربی لفظ، پھر اس کا مطلب دبائیں"],
  "Speed Review": ["Tez Dohraai", "تیز دہرائی"], "Pick the meaning before time runs out": ["Waqt khatam hone se pehle matlab chuniye", "وقت ختم ہونے سے پہلے مطلب چنیں"],
@@ -3207,8 +3210,10 @@ Object.assign(window.I18N_D = window.I18N_D || {}, {
  "Boss Battle": ["Boss Muqabla", "باس مقابلہ"], "All of this week's words. 3 hearts only.": ["Is hafte ke saare lafz. Sirf 3 dil.", "اس ہفتے کے سب الفاظ۔ صرف ۳ دل۔"],
  "Continue": ["Aage badhein", "آگے بڑھیں"], "Try again": ["Dobara koshish", "دوبارہ کوشش"], "Out of hearts": ["Dil khatam", "دل ختم"],
  "Bismillah, you began": ["Bismillah, aap ne shuru kar diya", "بسم اللہ، آپ نے شروع کر دیا"], "One week, MashaAllah": ["Ek hafta, MashaAllah", "ایک ہفتہ، ماشاءاللہ"], "Two weeks strong": ["Do hafte, mazboot qadam", "دو ہفتے، مضبوط قدم"], "Three weeks, keep going": ["Teen hafte, chalte rahein", "تین ہفتے، چلتے رہیں"], "Alhamdulillah, Level 1 done": ["Alhamdulillah, Level 1 mukammal", "الحمدللہ، لیول ۱ مکمل"], "Alhamdulillah, another step": ["Alhamdulillah, ek aur qadam", "الحمدللہ، ایک اور قدم"], "MashaAllah, well done": ["MashaAllah, bahut khoob", "ماشاءاللہ، بہت خوب"], "Your heart is learning": ["Aap ka dil seekh raha hai", "آپ کا دل سیکھ رہا ہے"], "Small steps, loved by Allah": ["Chhote qadam, Allah ko pasand", "چھوٹے قدم، اللہ کو پسند"], "Keep walking, keep growing": ["Chalte rahein, badhte rahein", "چلتے رہیں، بڑھتے رہیں"], "word cards collected": ["word cards jama huye", "الفاظ کے کارڈ جمع ہوئے"], "Tap the chest for a surprise": ["Surprise ke liye sandooq tap karein", "سرپرائز کے لیے صندوق دبائیں"], "Your surprise": ["Aap ka surprise", "آپ کا سرپرائز"], "Gold": ["Gold", "گولڈ"],
- "Station complete": ["Station mukammal", "اسٹیشن مکمل"], "Level 1 complete. Alhamdulillah!": ["Level 1 mukammal. Alhamdulillah!", "لیول ۱ مکمل۔ الحمدللہ!"], "Finish the stations before this one first": ["Pehle is se pichhle stations poore karein", "پہلے اس سے پچھلے اسٹیشن مکمل کریں"], "Leave this station? Your progress in it will be lost.": ["Station chhodna hai? Is ki progress mit jaayegi.", "اسٹیشن چھوڑنا ہے؟ اس کی پیش رفت ضائع ہو جائے گی۔"], "Leave": ["Chhodein", "چھوڑیں"], "Top level": ["Sab se ooncha level", "سب سے اونچا لیول"], "Tap the chest": ["Sandooq tap karein", "صندوق دبائیں"],
- "XP earned": ["XP mila", "XP ملا"], "Day streak": ["Din ka streak", "دن کا سلسلہ"], "Accuracy": ["Sahi jawab", "درستگی"],
+ "Try to remember": ["Yaad rakhne ki koshish karein", "یاد رکھنے کی کوشش کریں"], "Read each word and its meaning": ["Har lafz aur uska matlab padhein", "ہر لفظ اور اس کا مطلب پڑھیں"], "words": ["alfaaz", "الفاظ"], "I'm ready": ["Main tayyar hoon", "میں تیار ہوں"], "Tap the meaning of the coloured word": ["Rangeen lafz ka matlab chuniye", "رنگین لفظ کا مطلب چنیں"], "What does it mean?": ["Iska matlab kya hai?", "اس کا مطلب کیا ہے؟"], "Pick the right meaning": ["Sahi matlab chuniye", "صحیح مطلب چنیں"], "True or False": ["Sahi ya Ghalat", "صحیح یا غلط"], "Does the word mean this?": ["Kya is lafz ka yahi matlab hai?", "کیا اس لفظ کا یہی مطلب ہے؟"], "Today's high-frequency words and their meanings": ["Aaj ke sabse zyada aane wale alfaaz aur unke matlab", "آج کے سب سے زیادہ آنے والے الفاظ اور ان کے مطلب"], "Spot each word inside a real dua": ["Har lafz ko asli dua mein pehchaniye", "ہر لفظ کو اصل دعا میں پہچانیں"], "Pair each Arabic word with its meaning": ["Har Arabic lafz ko uske matlab se milaiye", "ہر عربی لفظ کو اس کے مطلب سے ملائیں"], "Complete the dua with the right word": ["Sahi lafz se dua mukammal karein", "صحیح لفظ سے دعا مکمل کریں"],
+ "Skip": ["Skip", "چھوڑیں"], "Enter Challenge": ["Challenge mein daakhil hon", "چیلنج میں داخل ہوں"], "How each manzil works": ["Har manzil kaise chalti hai", "ہر منزل کیسے چلتی ہے"], "Two levels, one goal": ["Do level, ek maqsad", "دو لیول، ایک مقصد"], "Your 50-manzil path": ["Aapka 50 manzilon ka raasta", "آپ کا ۵۰ منزلوں کا راستہ"], "Your analytics": ["Aapki progress", "آپ کی پیش رفت"], "You are at": ["Aap pahunch gaye", "آپ پہنچ گئے"], "of dua words understood": ["dua ke alfaaz samajh mein aaye", "دعا کے الفاظ سمجھ آئے"], "done": ["mukammal", "مکمل"], "Watch your understanding grow, manzil by manzil": ["Manzil ba manzil apni samajh badhte dekhiye", "منزل بہ منزل اپنی سمجھ بڑھتی دیکھیں"],
+ "Manzil complete": ["Manzil mukammal", "منزل مکمل"], "Level 1 complete. Alhamdulillah!": ["Level 1 mukammal. Alhamdulillah!", "لیول ۱ مکمل۔ الحمدللہ!"], "Finish the manzilein before this one first": ["Pehle is se pichhle manzilein poore karein", "پہلے اس سے پچھلی منزلیں مکمل کریں"], "Leave this manzil? Your progress in it will be lost.": ["Manzil chhodna hai? Is ki progress mit jaayegi.", "منزل چھوڑنا ہے؟ اس کی پیش رفت ضائع ہو جائے گی۔"], "Leave": ["Chhodein", "چھوڑیں"], "Top level": ["Sab se ooncha level", "سب سے اونچا لیول"], "Tap the chest": ["Sandooq tap karein", "صندوق دبائیں"],
+ "XP earned": ["XP mila", "XP ملا"], "Streak": ["Streak", "تسلسل"], "Accuracy": ["Sahi jawab", "درستگی"],
  "Set as wallpaper": ["Wallpaper lagaayein", "وال پیپر لگائیں"], "Back to the map": ["Map par wapas", "نقشے پر واپس"],
  "Practice round, no XP": ["Practice round, XP nahi", "مشق کا راؤنڈ، XP نہیں"], "Streak Shield": ["Streak Dhaal", "سلسلہ ڈھال"],
  "Word cards collected": ["Lafz cards jama hue", "الفاظ کارڈز جمع ہوئے"], "Hint": ["Ishaara", "اشارہ"], "Perfect!": ["Zabardast!", "زبردست!"],
@@ -3223,15 +3228,15 @@ Object.assign(window.I18N_D = window.I18N_D || {}, {
  "Stay firm, step by step": ["Qadam qadam, mazbooti se", "قدم قدم، مضبوطی سے"],
  "Qur'an": ["Qur'an", "قرآن"], "Hadith": ["Hadith", "حدیث"],
  "Ready to make dua a daily habit?": ["Dua ko roz ki aadat banane ke liye tayyar?", "دعا کو روز کی عادت بنانے کے لیے تیار؟"],
- "Yes, I take up the challenge": ["Haan, challenge qubool hai", "ہاں، چیلنج قبول ہے"], "30 days, one station a day": ["30 din, roz ek station", "۳۰ دن، روز ایک اسٹیشن"],
- "Let me try it first": ["Pehle try karna hai", "پہلے آزمانا ہے"], "Play Day 1 as a trial": ["Day 1 trial ke taur par khelein", "دن ۱ آزمائش کے طور پر کھیلیں"],
+ "Yes, I take up the challenge": ["Haan, challenge qubool hai", "ہاں، چیلنج قبول ہے"], "30 manzilein, one at a time": ["30 manzil, ek ek karke", "۳۰ منزل، ایک ایک کر کے"],
+ "Let me try it first": ["Pehle try karna hai", "پہلے آزمانا ہے"], "Play Manzil 1 as a trial": ["Manzil 1 trial ke taur par khelein", "منزل ۱ آزمائش کے طور پر کھیلیں"],
  "Your challenge": ["Aapka challenge", "آپ کا چیلنج"], "Two levels, one goal: understand your duas": ["Do level, ek maqsad: apni duayein samajhna", "دو لیول، ایک مقصد: اپنی دعائیں سمجھنا"],
- "Level 1": ["Level 1", "لیول ۱"], "Level 2": ["Level 2", "لیول ۲"], "30-day challenge": ["30 din ka challenge", "۳۰ دن کا چیلنج"], "20-day challenge": ["20 din ka challenge", "۲۰ دن کا چیلنج"],
+ "Level 1": ["Level 1", "لیول ۱"], "Level 2": ["Level 2", "لیول ۲"], "30-manzil challenge": ["30 manzilon ka challenge", "۳۰ منزلوں کا چیلنج"], "20-manzil challenge": ["20 manzilon ka challenge", "۲۰ منزلوں کا چیلنج"],
  "of the words in all duas": ["sab duaon ke lafz samjhenge", "تمام دعاؤں کے الفاظ سمجھیں گے"],
  "Opens after Level 1": ["Level 1 ke baad khulega", "لیول ۱ کے بعد کھلے گا"], "Open now": ["Ab khula hai", "اب کھلا ہے"],
  "Start Level 1": ["Level 1 shuru karein", "لیول ۱ شروع کریں"], "Continue Level 1": ["Level 1 jaari rakhein", "لیول ۱ جاری رکھیں"],
  "Levels": ["Levels", "لیولز"], "Enjoyed the trial?": ["Trial pasand aaya?", "آزمائش پسند آئی؟"],
- "Take up the challenge to unlock Day 2": ["Day 2 kholne ke liye challenge qubool karein", "دن ۲ کھولنے کے لیے چیلنج قبول کریں"],
+ "Take up the challenge to unlock Manzil 2": ["Manzil 2 kholne ke liye challenge qubool karein", "منزل ۲ کھولنے کے لیے چیلنج قبول کریں"],
  "Take up the challenge": ["Challenge qubool karein", "چیلنج قبول کریں"],
  "From today's dua": ["Aaj ki dua se", "آج کی دعا سے"], "Core word": ["Core lafz", "بنیادی لفظ"], "duas": ["duaon mein", "دعاؤں میں"],
  "Not in today's dua. You will find it here:": ["Aaj ki dua mein nahi. Yeh yahan milega:", "آج کی دعا میں نہیں۔ یہ یہاں ملے گا:"],
@@ -3243,7 +3248,7 @@ Object.assign(window.I18N_D = window.I18N_D || {}, {
  "Ask yourself": ["Khud se poochhiye", "خود سے پوچھیں"], "Submit": ["Jama karein", "جمع کریں"], "Lesson": ["Sabaq", "سبق"], "One small action": ["Ek chhota amal", "ایک چھوٹا عمل"],
  "You now understand": ["Ab aap samajhte hain", "اب آپ سمجھتے ہیں"], "Total words learned": ["Kul seekhe lafz", "کل سیکھے گئے الفاظ"], "XP performance": ["XP karkardagi", "XP کارکردگی"],
  "Total XP": ["Kul XP", "کل XP"], "Best week": ["Behtareen hafta", "بہترین ہفتہ"], "This week": ["Is hafte", "اس ہفتے"], "Keep the momentum going!": ["Raftaar banaye rakhiye!", "رفتار بنائے رکھیں!"],
- "Chasing excellence": ["Behtareen ki taraf", "بہترین کی طرف"], "Day streak": ["Din ka streak", "دن کا سلسلہ"],
+ "Chasing excellence": ["Behtareen ki taraf", "بہترین کی طرف"], "Streak": ["Streak", "تسلسل"],
  "Listen and pick the meaning": ["Suniye aur matlab chuniye", "سنیں اور مطلب چنیں"], "Can't listen now": ["Abhi nahi sun sakte", "ابھی نہیں سن سکتے"], "Week 1 · Core words + daily duas": ["Hafta 1 · Bunyaadi lafz + roz ki duayein", "ہفتہ ۱ · بنیادی الفاظ + روز کی دعائیں"],
  "Week 2 · Grammar keys": ["Hafta 2 · Grammar ki chaabiyan", "ہفتہ ۲ · گرامر کی کنجیاں"],
  "Week 3 · Duas of the Prophets": ["Hafta 3 · Anbiya ki duayein", "ہفتہ ۳ · انبیاء کی دعائیں"],
@@ -3296,7 +3301,7 @@ const AY = {ar: "وَنَحْنُ أَقْرَبُ إِلَيْهِ مِنْ ح�
  t: ["…and We are closer to him than his jugular vein.", "…aur Hum us ki shah-rag se bhi zyada us ke qareeb hain.", "…اور ہم اس کی رگِ جان سے بھی زیادہ اس سے قریب ہیں۔"], src: "Surah Qaf 50:16"};
 const HD = {ar: "أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ",
  t: ["The most beloved deeds to Allah are those done regularly, even if they are small.", "Allah ko sab se pyaare amal woh hain jo pabandi se kiye jaayein, chaahe thode hon.", "اللہ کو سب سے محبوب عمل وہ ہیں جو پابندی سے کیے جائیں، چاہے تھوڑے ہوں۔"], src: "Sahih al-Bukhari 6464 · Sahih Muslim 783"};
-const LVL = [{n: "Level 1", days: 30, sub: "30-day challenge", duas: 39, words: 133, prev: 0, pct: 59}, {n: "Level 2", days: 20, sub: "20-day challenge", duas: 26, words: 174, prev: 59, pct: 75}];
+const LVL = [{n: "Level 1", days: 30, sub: "30-manzil challenge", duas: 39, words: 133, prev: 0, pct: 59}, {n: "Level 2", days: 20, sub: "20-manzil challenge", duas: 26, words: 174, prev: 59, pct: 75}];
 function pie(prev, pct) { const r = 44, C = 2 * Math.PI * r, seg = (a, b, col, w) => `<circle cx="56" cy="56" r="${r}" fill="none" stroke="${col}" stroke-width="${w}" stroke-dasharray="${C * (b - a) / 100} ${C}" stroke-dashoffset="${-C * a / 100}" transform="rotate(-90 56 56)"/>`;
  return `<svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="${pct}%">${seg(0, 100, "#1c2b27", 16)}${prev ? seg(0, prev, "#8a7a4a", 16) : ""}${seg(prev, pct, prev ? "#7fd6c9" : "#f4d98b", 16)}
  <text x="56" y="62" text-anchor="middle" font-family="Manrope,sans-serif" font-size="20" font-weight="800" fill="#f6e7bd">${pct}%</text></svg>`; }
@@ -3337,48 +3342,55 @@ function heroView() { const li = S.ui === "hi" ? 1 : S.ui === "ur" ? 2 : 0;
  </g>
  <text class="prbeam" x="160" y="158" text-anchor="middle" font-size="16" font-weight="800" fill="#fff3c4" font-family="Manrope,sans-serif">Dua</text>
  </g></svg>`;
- return `<div class="gm" style="--gar:${ARF()}"><div class="iwrap" style="position:relative;min-height:calc(100dvh - 170px);justify-content:center">
- <div style="text-align:center;margin-top:6px"><div class="gsub">Safar</div></div>
- ${art}
- <div class="icard"><div class="ilab">Hadith</div><div class="ar" style="font-size:32px">لَا يَرُدُّ الْقَضَاءَ إِلَّا الدُّعَاءُ</div><div class="tr" style="font-size:18px">${e(T[li])}</div><div class="src">Jami' at-Tirmidhi 2139</div></div>
- <button class="gbtn" data-g="intro2">Next</button></div></div>`; }
-function introView() { const li = S.ui === "hi" ? 1 : S.ui === "ur" ? 2 : 0;
+ return {art, card: `<div class="icard"><div class="ilab">Hadith</div><div class="ar" style="font-size:32px">لَا يَرُدُّ الْقَضَاءَ إِلَّا الدُّعَاءُ</div><div class="tr" style="font-size:18px">${e(T[li])}</div><div class="src">Jami' at-Tirmidhi 2139</div></div>`}; }
+function introView() { const li = S.ui === "hi" ? 1 : S.ui === "ur" ? 2 : 0, dn = Object.keys(G().done).map(Number).filter(d => d <= 50), me = dn.length ? Math.max(...dn) : 0;
  const pts = [0, 18, 31, 34, 37, 41, 43, 44, 44, 45, 45, 47, 47, 48, 48, 51, 51, 51, 52, 52, 53, 53, 53, 54, 54, 54, 56, 56, 57, 59, 59, 60, 61, 61, 62, 63, 64, 66, 67, 68, 69, 69, 70, 71, 71, 72, 73, 73, 74, 75, 75];
  const W = 340, H = 170, x = d => 30 + d / 50 * (W - 44), y = v => H - 22 - v / 80 * (H - 40);
  const line = pts.map((v, d) => `${d ? "L" : "M"}${x(d).toFixed(1)} ${y(v).toFixed(1)}`).join("");
  const l1 = pts.slice(0, 31).map((v, d) => `${d ? "L" : "M"}${x(d).toFixed(1)} ${y(v).toFixed(1)}`).join("") + `L${x(30)} ${y(0)}L${x(0)} ${y(0)}Z`;
  const l2 = pts.slice(30).map((v, i) => `${i ? "L" : "M"}${x(30 + i).toFixed(1)} ${y(v).toFixed(1)}`).join("") + `L${x(50)} ${y(0)}L${x(30)} ${y(0)}Z`;
  const dot = (d, v, lab, anchor) => `<circle cx="${x(d)}" cy="${y(v)}" r="4.5" fill="#f4d98b" stroke="#0a1c1a" stroke-width="2"/><text x="${x(d) + (anchor === "end" ? -8 : 8)}" y="${y(v) - 8}" text-anchor="${anchor}" font-size="12" font-weight="800" fill="#f6e7bd">${lab}</text>`;
- const chart = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Dua words understood grows from 0% to 75% in 50 days">
+ const chart = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Dua words understood grows from 0% to 75% in 50 manzilein">
   ${[0, 25, 50, 75].map(v => `<line x1="30" x2="${W - 14}" y1="${y(v)}" y2="${y(v)}" stroke="#1f3530" stroke-width="1"/><text x="24" y="${y(v) + 4}" text-anchor="end" font-size="10" fill="#8f8670">${v}%</text>`).join("")}
   <path d="${l1}" fill="rgba(244,217,139,.18)"/><path d="${l2}" fill="rgba(127,214,201,.18)"/>
   <path d="${line}" fill="none" stroke="#f4d98b" stroke-width="2.5" stroke-linejoin="round"/>
   <line x1="${x(30)}" x2="${x(30)}" y1="${y(80)}" y2="${y(0)}" stroke="#4b5d53" stroke-dasharray="3 4"/>
-  <text x="${x(15)}" y="${y(0) + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#e8c46a">Level 1 · 30 days</text>
-  <text x="${x(40)}" y="${y(0) + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#7fd6c9">Level 2 · 20 days</text>
-  <circle cx="${x(1)}" cy="${y(18)}" r="4.5" fill="#f4d98b" stroke="#0a1c1a" stroke-width="2"/><text x="${x(1) + 8}" y="${y(18) - 10}" font-size="12" font-weight="800" fill="#f6e7bd">Day 1 · 18%</text>${dot(30, 59, "Day 30 · 59%", "end")}${dot(50, 75, "Day 50 · 75%", "end")}</svg>`;
+  <text x="${x(15)}" y="${y(0) + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#e8c46a">Level 1 · 30 manzilein</text>
+  <text x="${x(40)}" y="${y(0) + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#7fd6c9">Level 2 · 20 manzilein</text>
+  ${me ? `<line x1="${x(me)}" x2="${x(me)}" y1="${y(pts[me]) + 6}" y2="${y(0)}" stroke="#7fd6c9" stroke-dasharray="2 3"/><circle cx="${x(me)}" cy="${y(pts[me])}" r="7" fill="#7fd6c9" stroke="#0a1c1a" stroke-width="2.5"/><text x="${x(me) + (me > 24 ? -10 : 10)}" y="${y(pts[me]) - 10}" text-anchor="${me > 24 ? "end" : "start"}" font-size="12.5" font-weight="800" fill="#7fd6c9">You · ${pts[me]}%</text>` : ""}<circle cx="${x(1)}" cy="${y(18)}" r="4.5" fill="#f4d98b" stroke="#0a1c1a" stroke-width="2"/><text x="${x(1) + 8}" y="${y(18) - 10}" font-size="12" font-weight="800" fill="#f6e7bd">Manzil 1 · 18%</text>${dot(30, 59, "Manzil 30 · 59%", "end")}${dot(50, 75, "Manzil 50 · 75%", "end")}</svg>`;
  const stat = (n, l) => `<div class="ist"><b>${n}</b><span>${l}</span></div>`;
  const step = (n, t, d) => `<div class="istep"><i>${n}</i><div><b>${t}</b><span>${d}</span></div></div>`;
- return `<div class="gm" style="--gar:${ARF()}"><div class="gstar">${ICO.star}</div><div class="iwrap" style="position:relative">
- <div style="margin-top:10px;text-align:center"><div class="gsub">Safar</div><h1 class="gh1" style="margin-top:2px">Understand your duas in 50 days</h1><div class="gsub" style="margin-top:6px">15 minutes a day · 2 levels · 65 duas</div></div>
- <div class="icard"><div class="ilab">Qur'an</div><div class="ar">${AY.ar}</div><div class="tr">${e(AY.t[li])}</div><div class="src">${AY.src}</div></div>
+ return {
+  title: `<div style="text-align:center"><div class="gsub">Safar</div><h1 class="gh1" style="margin-top:2px">Understand your duas in 50 manzilein</h1><div class="gsub" style="margin-top:6px">15 minutes per manzil · 2 levels · 65 duas</div></div>`,
+  cards: `<div class="icard"><div class="ilab">Qur'an</div><div class="ar">${AY.ar}</div><div class="tr">${e(AY.t[li])}</div><div class="src">${AY.src}</div></div>
  <div class="icard"><div class="ilab">Hadith</div><div class="ar">${HD.ar}</div><div class="tr">${e(HD.t[li])}</div><div class="src">${HD.src}</div></div>
- <div class="isec">Your 50-day path</div>
- <div class="istats">${stat("50", "days")}${stat("65", "Duas")}${stat("307", "words")}${stat("75%", "of dua words")}</div>
- <div class="icard" style="padding:14px 10px 6px;text-align:left"><div class="ilab" style="padding-left:6px">Dua words you understand</div>${chart}</div>
- ${LVL.map((L, i) => `<div class="ilv ${i ? "off" : "on"}">${pie(L.prev, L.pct)}<div><h2>${L.n}</h2><div class="gsub">${L.sub}</div>
-  <ul><li>${L.days} days · ${L.duas} duas · ${L.words} words</li><li><b style="color:var(--gold)">${L.pct}%</b> <span>of the words in all duas</span></li></ul>
+ <div class="icard"><div class="ilab">Hadith</div><div class="ar">${KH.ar}</div><div class="tr">${e(KH.t[li])}</div><div class="src">${KH.src}</div></div>`,
+  stats: `<div class="istats">${stat("50", "manzilein")}${stat("65", "Duas")}${stat("307", "words")}${stat("75%", "of dua words")}</div>`,
+  chart: `<div class="icard" style="padding:14px 10px 6px;text-align:left"><div class="ilab" style="padding-left:6px">Dua words you understand</div>${chart}</div>`, me, pct: pts[me] || 0,
+  levels: ` ${LVL.map((L, i) => `<div class="ilv ${i ? "off" : "on"}">${pie(L.prev, L.pct)}<div><h2>${L.n}</h2><div class="gsub">${L.sub}</div>
+  <ul><li>${L.days} manzilein · ${L.duas} duas · ${L.words} words</li><li><b style="color:var(--gold)">${L.pct}%</b> <span>of the words in all duas</span></li></ul>
   <span class="ilock">${i ? "Opens after Level 1" : "Starts today"}</span></div></div>`).join("")}
- <div class="isec">How each day works</div>
- <div class="isteps">${step(1, "Learn today's dua", "Meaning, when to say it, and its story")}${step(2, "Learn its words", "Root letters and the same root in other duas")}${step(3, "Memorize it", "Small pieces, fading words, recall from meaning")}${step(4, "Play 3-4 short games", "Match It, Missing Word, Speed Review, Dua Builder")}${step(5, "Review at the right time", "Old duas come back after 1, 3, 7, 14 and 30 days")}</div>
- <button class="gbtn" data-g="startL1" style="margin-top:6px">Enter Challenge</button>
- </div></div>`; }
+`,
+  steps: `<div class="isteps">${step(1, "Try to remember", "Today's high-frequency words and their meanings")}${step(2, "Find the meaning", "Spot each word inside a real dua")}${step(3, "What does it mean?", "Pick the right meaning")}${step(4, "Match It", "Pair each Arabic word with its meaning")}${step(5, "True or False", "Does the word mean this?")}${step(6, "Missing Word", "Complete the dua with the right word")}</div>
+` }; }
+function deckView() { const h = heroView(), I = introView(), g = G(), isNew = !g.mode, n = 5, i = Math.min(view.gsl || 0, n - 1);
+ const S0 = [
+  `${h.art}${h.card}`,
+  `${I.title}${I.cards}`,
+  `<div style="text-align:center"><div class="gsub">Your analytics</div><h1 class="gh1" style="margin-top:2px">${I.me ? `<span>You are at</span> ${I.pct}%` : "Your 50-manzil path"}</h1><div class="gsub" style="margin-top:6px">${I.me ? `<span>of dua words understood</span> · <span>Manzil</span> ${I.me} <span>done</span>` : "Watch your understanding grow, manzil by manzil"}</div></div>${I.stats}${I.chart}`,
+  `<div style="text-align:center"><div class="gsub">Safar</div><h1 class="gh1" style="margin-top:2px">Two levels, one goal</h1></div>${I.levels}`,
+  `<div style="text-align:center"><div class="gsub">Safar</div><h1 class="gh1" style="margin-top:2px">How each manzil works</h1></div>${I.steps}`];
+ const last = i === n - 1, main = last ? (isNew ? `<button class="gbtn" data-g="startL1">Enter Challenge</button>` : `<button class="gbtn" data-g="ddone">Continue my Safar</button>`) : `<button class="gbtn" data-g="dnext">Next</button>`;
+ return `<div class="gm" style="--gar:${ARF()}"><div class="gstar">${ICO.star}</div><div class="iwrap gdeckw" style="position:relative">
+ <div class="gdtop"><div class="gddots">${Array.from({length: n}, (_, k) => `<i class="${k === i ? "on" : k < i ? "done" : ""}"></i>`).join("")}</div>${last && isNew ? "" : `<button class="gdskip" data-g="dskip">Skip</button>`}</div>
+ <div class="gdbody">${S0[i]}</div>
+ <div class="gdnav">${i > 0 ? `<button class="gbtn2" data-g="dprev">Back</button>` : ""}${main}</div></div></div>`; }
 function levelsView() { const g = G(), l1done = !!g.done[30];
  return `<div class="gm" style="--gar:${ARF()}"><div class="iwrap">
  <div class="gtop"><button class="gx" data-g="${g.mode === "challenge" ? "map" : "intro"}" aria-label="Back">${ICO.close}</button><div><h1 class="gh1" style="font-size:32px">Your challenge</h1></div></div>
  <div class="gsub">Two levels, one goal: understand your duas</div>
  ${LVL.map((L, i) => { const open = i === 0 || l1done; return `<div class="ilv ${open ? "on" : "off"}">${pie(L.prev, L.pct)}<div><h2>${L.n}</h2><div class="gsub">${L.sub}</div>
-  <ul><li>${L.days} days · ${L.duas} duas · ${L.words} words</li><li><b style="color:var(--gold)">${L.pct}%</b> <span>of the words in all duas</span></li></ul>
+  <ul><li>${L.days} manzilein · ${L.duas} duas · ${L.words} words</li><li><b style="color:var(--gold)">${L.pct}%</b> <span>of the words in all duas</span></li></ul>
   <span class="ilock">${open ? "Open now" : "Opens after Level 1"}</span></div></div>`; }).join("")}
  <button class="gbtn" data-g="startL1">${g.mode === "challenge" ? "Continue Level 1" : "Start Level 1"}</button>
  </div></div>`; }
@@ -3386,17 +3398,14 @@ function levelsView() { const g = G(), l1done = !!g.done[30];
 V.game = function () {
  if (view.gstep === "levels") return levelsView();
  if (G().mode === "trial") { G().mode = "challenge"; save(); }
- if (!G().mode) return view.gstep === "intro2" ? introView() : heroView();
+ if (!G().mode || view.gstep === "deck" || (!view.gstep && !["game", "gplay", "gcards", "wall"].includes(lastV))) { if (view.gstep !== "deck") { view.gstep = "deck"; view.gsl = 0; } return deckView(); }
  const g = G(), L = lvl(g.xp), nd = nextDay(), ok = canPlayNew(), cards = Object.keys(g.cards).length;
  let html = `<div class="gm" style="--gar:${ARF()}"><div class="gstar">${ICO.star}</div>
  <div class="ghud" style="position:relative"><span class="gpill" title="Streak">${ICO.fire}${g.streak}</span><span class="gpill" title="Streak Shields">${ICO.shield}${g.shields}</span><span style="flex:1"></span><button class="gpill" data-g="levels">Levels</button><span class="gpill">${g.xp} XP</span></div>
- <div style="position:relative;margin-top:18px"><h1 class="gh1">Safar</h1><div class="gsub">Your 30-day dua journey</div></div>
+ <div style="position:relative;margin-top:18px"><h1 class="gh1">Safar</h1><div class="gsub">Your 30-manzil dua journey</div></div>
  <div class="glv"><div class="row between" style="margin-bottom:8px"><b style="color:var(--gold)">${L.i + 1} · ${e(L.name)}</b><span class="gsub" style="font-size:12.5px">${L.next ? L.need + " XP → " + e(L.next) : "Top level"}</span></div><div class="gbar"><div style="width:${L.p}%"></div></div></div>`;
- { const [mm, rr] = memSummary(); if (mm + rr) html += `<div class="gsub" style="margin-top:10px;text-align:center"><span>Duas memorized</span>: <b style="color:var(--gold)">${mm}</b> <span>mastered</span> · <b style="color:#9fe3c3">${rr}</b> <span>recited</span></div>`;
-  const tdd = Object.keys(g.done).find(k => g.done[k].date === today());
-  if (tdd && g.bed !== false && g.bedDone !== today() && new Date().getHours() >= 19) html += `<div class="mcard" style="margin-top:14px"><b style="color:#f6e7bd">Before sleeping tonight</b><div class="gsub" style="margin:4px 0 8px">Recite today's duas once.</div>${GD[tdd - 1].duas.map(d => `<div class="ar mline" style="font-size:24px">${e(d.ar).replace(/ \/ /g, " ")}</div>`).join("")}<button class="gbtn" data-g="bed" style="margin-top:10px">Done</button></div>`; }
- if (g.mode === "trial" && g.done[1]) html += `<div class="itrial"><b>Enjoyed the trial?</b><div class="gsub" style="margin:4px 0 10px">Take up the challenge to unlock Day 2</div><button class="gbtn" data-g="levels">Take up the challenge</button></div>`;
- else if (nd <= 30) html += `<div style="margin-top:16px"><button class="gbtn" data-g="play" data-day="${nd}" ${ok ? "" : "disabled"}>${ok ? "Play today's station" : "Next station unlocks tomorrow"}</button></div>`;
+ if (g.mode === "trial" && g.done[1]) html += `<div class="itrial"><b>Enjoyed the trial?</b><div class="gsub" style="margin:4px 0 10px">Take up the challenge to unlock Manzil 2</div><button class="gbtn" data-g="levels">Take up the challenge</button></div>`;
+ else if (nd <= 30) html += `<div style="margin-top:16px"><button class="gbtn" data-g="play" data-day="${nd}" ${ok ? "" : "disabled"}>${ok ? "Play today's manzil" : "Next manzil unlocks tomorrow"}</button></div>`;
  html += `<div style="margin-top:10px"><button class="gbtn2" data-g="cards">My word cards · ${cards}/133</button></div>`;
  for (let w = 0; w < 4; w++) {
   html += `<div class="gwk">${WEEKS[w]}</div><div class="gpath">`;
@@ -3405,7 +3414,7 @@ V.game = function () {
    const cls = ["gnode", done ? "gdone" : "", now ? "gnow" : "", lock ? "glock" : "", boss ? "gboss" : ""].join(" ");
    const mark = done ? "✓" : boss ? "♛" : d;
    const sub = done ? `${g.done[d].xp} XP · ${g.done[d].acc}%` : boss ? "Boss Battle" : `${x.words.length} new words`;
-   html += `<button class="${cls}" data-g="${lock ? "locked" : "play"}" data-day="${d}"><span class="gdot">${mark}</span><span><span class="gnt" style="display:block">Day ${d}</span><span class="gns" style="display:block;color:#e8dcbc">${e(DAYT(x))}</span><span class="gns">${sub}</span></span></button>`;
+   html += `<button class="${cls}" data-g="${lock ? "locked" : "play"}" data-day="${d}"><span class="gdot">${mark}</span><span><span class="gnt" style="display:block"><span>Manzil</span> ${d}</span><span class="gns" style="display:block;color:#e8dcbc">${e(DAYT(x))}</span><span class="gns">${sub}</span></span></button>`;
   }
   html += `</div>`;
  }
@@ -3417,10 +3426,10 @@ V.gcards = function () {
  const g = G(), all = []; GD.forEach(x => x.words.forEach(w => all.push([x.d, w])));
  return `<div class="gm" style="--gar:${ARF()}"><div class="gtop"><button class="gx" data-g="map" aria-label="Back">${ICO.close}</button><h1 class="gh1" style="font-size:30px">My word cards</h1></div>
  <p class="gsub" style="margin:10px 0 0">Gold = in 10+ duas · Silver 5-9 · Bronze 2-4 · Green 1</p>
- <div class="gdeck">${all.map(([d, w]) => g.cards[w[0]] ? `<div class="gcard show ${rar(w[5])}" ${AUOK && w[13] ? `data-au="${w[13]}" role="button" tabindex="0"` : ""}><span class="ar">${w[0]}</span><span>${e(w[1])}</span><span class="m">${e(WM(w))}</span><span>${w[5]}×</span></div>` : `<div class="gcard show none"><span style="font-size:20px">?</span><span>Day ${d}</span></div>`).join("")}</div></div>`;
+ <div class="gdeck">${all.map(([d, w]) => g.cards[w[0]] ? `<div class="gcard show ${rar(w[5])}" ${AUOK && w[13] ? `data-au="${w[13]}" role="button" tabindex="0"` : ""}><span class="ar">${w[0]}</span><span>${e(w[1])}</span><span class="m">${e(WM(w))}</span><span>${w[5]}×</span></div>` : `<div class="gcard show none"><span style="font-size:20px">?</span><span><span>Manzil</span> ${d}</span></div>`).join("")}</div></div>`;
 };
 
-/* ---------- Playing a station ---------- */
+/* ---------- Playing a manzil ---------- */
 V.gplay = function () { return `<div class="gm" id="gplay" style="--gar:${ARF()}"></div>`; };
 let R = null;
 function segs(ar) { return String(ar).split(/\n\s*\n|\s\/\s|۝/).map(s => s.replace(/\s+/g, " ").trim()).filter(s => s.split(" ").length >= 2); }
@@ -3429,28 +3438,23 @@ function quiz(words, n, distract) { return shuf(words).slice(0, n).map(w => { co
  return {w, opts: shuf([w, ...others])}; }); }
 function build(day) {
  const x = GD[day - 1], steps = [], allPrev = pool(1, day - 1), mine = x.words.slice();
- const due = G().done[day] ? [] : dueDuas(); if (due.length) steps.push({t: "rev", list: due});
- if (x.words.length && x.duas.length) steps.push({t: "learn"});
- if (x.duas.some(d => d.ch && d.ch.length)) steps.push({t: "mem"});
- for (let i = 0; i < mine.length; i += 6) { let grp = mine.slice(i, i + 6); if (grp.length < 3) grp = grp.concat(shuf(allPrev).slice(0, 4 - grp.length)); if (grp.length >= 2) steps.push({t: "match", w: grp}); }
- if (mine.length) { const pl = pool(1, 30), types = AUOK ? ["ctx", "listen", "m2ar", "tf", "ar2m", "listen"] : ["ctx", "m2ar", "ar2m", "tf"], words = shuf(mine.length >= 4 ? mine : mine.concat(shuf(allPrev).slice(0, 4 - mine.length))).slice(0, 6);
-  steps.push({t: "mix", q: words.map((w, i) => { let t = types[i % 4], ctx = "";
-   if (t === "listen" && !w[13]) t = "ar2m";
-   if (t === "ctx") { for (const d of x.duas) { ctx = hlW(d.ar.replace(/ \/ /g, " "), w); if (ctx) break; } if (!ctx && w[12]) ctx = hlW(w[12][0], w); if (!ctx) t = "ar2m"; }
-   const others = shuf(pl.filter(o => o[0] !== w[0] && WM(o) !== WM(w))).slice(0, 3), yes = Math.random() < .5;
-   return {t, w, ctx, opts: shuf([w, ...others]), show: yes ? w : others[0], yes}; })}); }
+ if (mine.length) steps.push({t: "remember", w: mine});
+ const pl = pool(1, 30), fill = n => shuf(allPrev).slice(0, n), others = w => shuf(pl.filter(o => o[0] !== w[0] && WM(o) !== WM(w))).slice(0, 3);
+ const cq = []; shuf(mine).forEach(w => { let ctx = ""; for (const d of x.duas) { ctx = hlW(d.ar.replace(/ \/ /g, " "), w); if (ctx) break; } if (!ctx && w[12]) ctx = hlW(w[12][0], w); if (!ctx) return;
+  const bank = shuf([w, ...shuf(mine.filter(o => o[0] !== w[0] && WM(o) !== WM(w))).slice(0, 4)]); const bk = bank.length >= 3 ? bank : shuf(bank.concat(others(w))).slice(0, 4); cq.push({t: "ctx", w, ctx, opts: bk}); });
+ if (cq.length) steps.push({t: "mix", title: "Find the meaning", sub: "Tap the meaning of the coloured word", q: cq});
+ const qw = mine.length >= 3 ? mine : mine.concat(fill(3 - mine.length));
+ if (qw.length) steps.push({t: "mix", title: "What does it mean?", sub: "Pick the right meaning", q: shuf(qw).map(w => ({t: "ar2m", w, opts: shuf([w, ...others(w)])}))});
+ for (let i = 0; i < mine.length; i += 6) { let grp = mine.slice(i, i + 6); if (grp.length < 3) grp = grp.concat(fill(4 - grp.length)); if (grp.length >= 2) steps.push({t: "match", w: grp}); }
+ if (qw.length) steps.push({t: "mix", title: "True or False", sub: "Does the word mean this?", q: shuf(qw).map(w => { const o = others(w), yes = Math.random() < .5; return {t: "tf", w, show: yes ? w : o[0], yes}; })});
  const sg = segs(x.ar), mq = [];
- shuf(sg).forEach(s => { if (mq.length >= 2) return; const toks = s.split(" ");
+ shuf(sg).forEach(s => { if (mq.length >= 3) return; const toks = s.split(" ");
   let idx = -1, ans = null; for (const w of shuf(mine)) { const nw = norm(w[0]); if (nw.length < 2) continue; const k = toks.findIndex(t => norm(t).includes(nw)); if (k >= 0) { idx = k; ans = w; break; } }
-  if (idx < 0) { const k = toks.map((t, i) => [norm(t).length, i]).sort((a, b) => b[0] - a[0])[0][1]; idx = k; }
+  if (idx < 0) return;
   const right = toks[idx], wrong = shuf(pool(1, 30).map(w => w[0]).filter(a => norm(a) !== norm(right) && !norm(right).includes(norm(a)))).slice(0, 2);
   mq.push({toks, idx, right, opts: shuf([right, ...wrong]), hint: ans ? WM(ans) : ""}); });
  if (mq.length) steps.push({t: "miss", q: mq});
- if (allPrev.length >= 4) steps.push({t: "speed", q: quiz(allPrev, 6, pool(1, 30))});
  if (isBoss(day)) { const wk = day === 30 ? pool(1, 29) : pool(day - 6, day); steps.push({t: "boss", q: quiz(wk, day === 30 ? 12 : 8, pool(1, 30))}); }
- let bs = (day === 30 ? segs(GD[Math.floor(Math.random() * 29)].ar) : sg).filter(s => s.split(" ").length >= 3).sort((a, b) => a.split(" ").length - b.split(" ").length)[0];
- if (bs) { const t = bs.split(" ").slice(0, 8); steps.push({t: "build", toks: t}); }
- if (x.duas.some(d => d.rf)) steps.push({t: "reflect"});
  return steps;
 }
 window.__safarR = () => R;
@@ -3458,7 +3462,7 @@ function play(day) { R = {day, steps: build(day), i: 0, xp: 0, right: 0, total: 
 function shell(title, sub, inner) {
  const p = $("gplay"); if (!p) return;
  p.innerHTML = `<div class="gtop"><button class="gx" data-g="quit" aria-label="Close">${ICO.close}</button><div class="gprog">${R.steps.map((s, i) => `<i class="${i < R.i ? "on" : ""}"></i>`).join("")}</div><span class="ghearts">${ICO.heart.replace("<svg", '<svg width="16" height="15"')}<span id="ghe">${R.hearts}</span></span></div>
- <div class="gbody" id="gbody"><div class="row between" style="align-items:flex-end"><div><div class="gsub">Day ${R.day}</div><h1 class="gh1" style="margin-top:2px">${title}</h1></div><span class="gcombo" id="gco">Combo ×2</span></div>
+ <div class="gbody" id="gbody"><div class="row between" style="align-items:flex-end"><div><div class="gsub"><span>Manzil</span> ${R.day}</div><h1 class="gh1" style="margin-top:2px">${title}</h1></div><span class="gcombo" id="gco">Combo ×2</span></div>
  <div class="gsub" style="margin-top:4px">${sub}</div>${inner}<div class="gnote" id="gnote"></div><div class="gfoot" id="gfoot"></div></div>`;
  if (typeof icons === "function") try { icons(); } catch (x) {}
  if (window.i18nApply) i18nApply();
@@ -3476,12 +3480,12 @@ function next() { if (R.i >= R.steps.length) return finish(); const s = R.steps[
 const SHOW = {
  mix(s, k = 0) {
   const q = s.q[k], w = q.w; let top = "", opts = "";
-  if (q.t === "ctx") { top = `<div class="gbig"><div class="gsub" style="margin-bottom:4px">Find the meaning</div><div class="ar">${q.ctx}</div></div>`; opts = `<div class="gopts">${q.opts.map(o => `<button class="gc" data-gk="${e(o[0])}">${e(WM(o))}</button>`).join("")}</div>`; }
+  if (q.t === "ctx") { top = `<div class="gbig"><div class="ar">${q.ctx}</div></div>`; opts = `<div class="gopts gchips">${q.opts.map(o => `<button class="gc" data-gk="${e(o[0])}">${e(WM(o))}</button>`).join("")}</div>`; }
   else if (q.t === "listen") { top = `<div class="gbig"><div class="gsub" style="margin-bottom:12px">Listen and pick the meaning</div>${PB(w[13], true)}<div><button class="gskip" data-gskip="1">Can't listen now</button></div></div>`; opts = `<div class="gopts">${q.opts.map(o => `<button class="gc" data-gk="${e(o[0])}">${e(WM(o))}</button>`).join("")}</div>`; }
   else if (q.t === "m2ar") { top = `<div class="gbig"><div class="gsub">Pick the Arabic word</div><div class="lmean" style="font-size:30px;margin-top:8px">“${e(WM(w))}”</div></div>`; opts = `<div class="gq4">${q.opts.map(o => `<button class="gc" data-gk="${e(o[0])}"><span class="ar">${o[0]}</span></button>`).join("")}</div>`; }
-  else if (q.t === "ar2m") { top = `<div class="gbig"><div class="gsub">What does this mean?</div><div class="ar" style="font-size:46px;line-height:1.5">${w[0]}</div><div class="gsub">${e(w[1])}</div></div>`; opts = `<div class="gopts">${q.opts.map(o => `<button class="gc" data-gk="${e(o[0])}">${e(WM(o))}</button>`).join("")}</div>`; }
-  else { top = `<div class="gbig"><div class="gsub">Does it mean this?</div><div class="ar" style="font-size:44px;line-height:1.5">${w[0]}</div><div class="gswap">⇅</div><div class="lmean" style="font-size:26px">“${e(WM(q.show))}”</div></div>`; opts = `<div class="gtf"><button class="gc" data-gt="1">True</button><button class="gc" data-gt="0">False</button></div>`; }
-  shell("Quick Quiz", `<span>Answer, then see why</span> · ${k + 1} / ${s.q.length}`, top + opts);
+  else if (q.t === "ar2m") { top = `<div class="gbig"><div class="ar" style="font-size:46px;line-height:1.5">${w[0]}</div><div class="gsub">${e(w[1])}</div></div>`; opts = `<div class="gopts">${q.opts.map(o => `<button class="gc" data-gk="${e(o[0])}">${e(WM(o))}</button>`).join("")}</div>`; }
+  else { top = `<div class="gbig"><div class="ar" style="font-size:44px;line-height:1.5">${w[0]}</div><div class="gswap">⇅</div><div class="lmean" style="font-size:26px">“${e(WM(q.show))}”</div></div>`; opts = `<div class="gtf"><button class="gc" data-gt="1">True</button><button class="gc" data-gt="0">False</button></div>`; }
+  shell(s.title || "Quick Quiz", `<span>${s.sub || "Answer, then see why"}</span> · ${k + 1} / ${s.q.length}`, top + opts);
   if (q.t === "listen") { say(w[13]); const sk = document.querySelector("[data-gskip]"); if (sk) sk.onclick = ev => { ev.stopPropagation(); q.t = "ar2m"; SHOW.mix(s, k); }; }
   $("gbody").onclick = ev => { if (R.doneTok === R.tok || R.lock) return; const b = ev.target.closest("button.gc"); if (!b || R.hearts <= 0) return;
    if (w[13]) say(w[13]);
@@ -3560,6 +3564,12 @@ const SHOW = {
   };
   draw();
  },
+ remember(s) {
+  const en = S.ui !== "hi" && S.ui !== "ur";
+  shell("Try to remember", `<span>Read each word and its meaning</span> · ${s.w.length} <span>words</span>`, `<div class="trl">${s.w.map((w, k) => `<div class="trc"><div class="trt"><span class="ar">${w[0]}</span>${w[13] && AUOK ? PB(w[13]) : ""}</div><div class="trm">${e(WM(w))}</div>${w[14] != null ? famLine(w[14]) : ""}</div>`).join("")}</div>`);
+  const f = $("gfoot"); f.classList.add("stick"); f.innerHTML = `<button class="gbtn" data-trn="1">I'm ready</button>`; if (window.i18nApply) i18nApply(); window.scrollTo(0, 0);
+  $("gplay").onclick = ev => { const b = ev.target.closest("button"); if (!b || !R || R.cur.t !== "remember" || !b.dataset.trn) return; $("gplay").onclick = null; window.scrollTo(0, 0); next(); };
+ },
  match(s) {
   const L = shuf(s.w), M = shuf(s.w);
   shell("Match It", "Tap the Arabic word, then its meaning", `<div class="gq">${L.map((w, k) => `<button class="gc" data-ga="${e(w[0])}"><span class="ar">${w[0]}</span></button><button class="gc" data-gm="${e(M[k][0])}">${e(WM(M[k]))}</button>`).join("")}</div>`);
@@ -3632,7 +3642,7 @@ Object.assign(window.I18N_D = window.I18N_D || {}, {
  "duas recited": ["duayein padh li", "دعائیں پڑھ لیں"], "They're in your review plan now": ["Ab yeh aapke review plan mein hain", "اب یہ آپ کے دہرائی کے پلان میں ہیں"],
  "Learned": ["Seekhi", "سیکھی"], "Recited": ["Padhi", "پڑھی"], "Mastered": ["Pakki", "پکی"],
  "Comes back for a 30-second review:": ["30 second ke review ke liye wapas aayegi:", "۳۰ سیکنڈ کی دہرائی کے لیے واپس آئے گی:"],
- "Tomorrow": ["Kal", "کل"], "Day": ["Din", "دن"],
+ "Tomorrow": ["Kal", "کل"], "Day": ["Din", "دن"], "Manzil": ["Manzil", "منزل"],
  "Mastered = recalled from memory 3 times on different days.": ["Pakki = 3 alag dinon par yaad se sunayi.", "پکی = ۳ الگ دنوں میں یاد سے سنائی۔"],
  "Bedtime recite": ["Sone se pehle", "سونے سے پہلے"],
  "Say today's duas once before sleeping. Quick recall tomorrow morning.": ["Sone se pehle aaj ki duayein ek baar padhiye. Kal subah jaldi se yaad kijiye.", "سونے سے پہلے آج کی دعائیں ایک بار پڑھیں۔ کل صبح جلدی سے یاد کریں۔"],
@@ -3721,7 +3731,7 @@ SHOW.mem = function (s) {
    title = `${list.length} <span>duas recited</span>`; st = sub("They're in your review plan now");
    inner = list.map(d => { const sg = stage(d.id); return `<div class="mcard"><div class="row between" style="gap:8px">${chip(d.id, d.title)}</div>
      <div class="mbd">${["Learned", "Recited", "Mastered"].map((l, k) => `<span class="${sg > k ? "on" : ""}">${l}</span>`).join("")}</div></div>`; }).join("")
-    + `<div class="mcard"><div class="gsub" style="margin-bottom:8px">Comes back for a 30-second review:</div><div class="mchips">${sched.map(v => typeof v === "string" ? `<span>${v}</span>` : `<span><span>Day</span> ${R.day + v}</span>`).join("")}</div>
+    + `<div class="mcard"><div class="gsub" style="margin-bottom:8px">Comes back for a 30-second review:</div><div class="mchips">${sched.map(v => typeof v === "string" ? `<span>${v}</span>` : `<span><span>Manzil</span> ${R.day + v}</span>`).join("")}</div>
      <div class="gsub" style="font-size:12.5px;margin-top:8px">Mastered = recalled from memory 3 times on different days.</div></div>
      <div class="mcard mtog"><div><b>Bedtime recite</b><div class="gsub">Say today's duas once before sleeping. Quick recall tomorrow morning.</div></div><button class="msw ${g.bed !== false ? "on" : ""}" data-mbed="1" aria-label="Bedtime recite" aria-pressed="${g.bed !== false}"></button></div>`;
    foot = `<button class="gbtn" data-mend="1">Continue</button>`; }
@@ -3745,7 +3755,7 @@ SHOW.mem = function (s) {
 SHOW.rev = function (s) {
  let k = 0, shown = false;
  const draw = () => { const [dd, d] = s.list[k];
-  const inner = `<div style="display:flex;justify-content:center;margin-top:12px">${chip(d.id, d.title)}</div><div class="gsub" style="text-align:center;margin-top:4px"><span>Day</span> ${dd} · ${k + 1} / ${s.list.length}</div>
+  const inner = `<div style="display:flex;justify-content:center;margin-top:12px">${chip(d.id, d.title)}</div><div class="gsub" style="text-align:center;margin-top:4px"><span>Manzil</span> ${dd} · ${k + 1} / ${s.list.length}</div>
    <div class="mcard" style="padding:22px 16px"><div class="lmean" style="text-align:center">“${e(d.m[ML()] || d.m[2])}”</div></div>
    ${shown ? `<div class="mcard"><div class="ar mline" style="font-size:${d.tk.length > 10 ? 24 : 30}px">${d.tk.join(" ")}</div>${MPB(d.au, 1)}<div class="ltl" style="text-align:center">${e(d.tl)}</div></div>
     <div class="gsub" style="text-align:center;margin-top:10px">How did you do?</div>
@@ -3764,7 +3774,7 @@ function memSummary() { const g = G(); let m = 0, r = 0; Object.keys(g.mem || {}
 function finish() {
  const g = G(), x = GD[R.day - 1], t = today();
  if (!R.fin) { R.fin = 1; R.acc = R.total ? Math.round(R.right / R.total * 100) : 100; const acc = R.acc;
- /* streak: any finished station counts as a day of play */
+ /* streak: any finished manzil counts as a day of play */
  if (g.last !== t) { const gap = g.last ? dayDiff(g.last, t) : 99;
   if (gap === 1) g.streak++; else if (gap === 2 && g.shields > 0) { g.shields--; g.streak++; } else g.streak = 1;
   g.last = t; if (g.streak % 7 === 0) g.shields++; }
@@ -3777,15 +3787,15 @@ function finish() {
  const hl = R.day === 1 ? "Bismillah, you began" : R.day === 7 ? "One week, MashaAllah" : R.day === 14 ? "Two weeks strong" : R.day === 21 ? "Three weeks, keep going" : R.day === 30 ? "Alhamdulillah, Level 1 done" : HL[R.day % HL.length];
  const top3 = [...x.words].sort((a, b) => b[5] - a[5]).slice(0, 3), fanOrd = [[top3[1], "l", .15], [top3[0], "c", .3], [top3[2], "r", .45]].filter(f => f[0]);
  const nGold = x.words.filter(w => rar(w[5]) === "Gold").length;
- const medal = `<svg class="gmedal" viewBox="0 0 200 200" role="img" aria-label="Day ${R.day} medal"><defs><linearGradient id="gmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf0c4"/><stop offset=".5" stop-color="#e3b768"/><stop offset="1" stop-color="#a8741f"/></linearGradient></defs><g fill="none" stroke="#e9c46a" opacity=".18"><circle cx="100" cy="100" r="97"/><circle cx="100" cy="100" r="86"/></g><rect x="44" y="44" width="112" height="112" rx="14" fill="url(#gmg)" transform="rotate(45 100 100)"/><rect x="44" y="44" width="112" height="112" rx="14" fill="url(#gmg)"/><circle cx="100" cy="100" r="45" fill="#0b1d19" stroke="#fbe6a6" stroke-width="3"/><circle cx="100" cy="100" r="37" fill="none" stroke="#e9c46a" stroke-opacity=".35"/><text x="100" y="114" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="${R.day > 9 ? 38 : 44}" fill="#f4d98b">${R.day}</text></svg>`;
+ const medal = `<svg class="gmedal" viewBox="0 0 200 200" role="img" aria-label="Manzil ${R.day} medal"><defs><linearGradient id="gmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf0c4"/><stop offset=".5" stop-color="#e3b768"/><stop offset="1" stop-color="#a8741f"/></linearGradient></defs><g fill="none" stroke="#e9c46a" opacity=".18"><circle cx="100" cy="100" r="97"/><circle cx="100" cy="100" r="86"/></g><rect x="44" y="44" width="112" height="112" rx="14" fill="url(#gmg)" transform="rotate(45 100 100)"/><rect x="44" y="44" width="112" height="112" rx="14" fill="url(#gmg)"/><circle cx="100" cy="100" r="45" fill="#0b1d19" stroke="#fbe6a6" stroke-width="3"/><circle cx="100" cy="100" r="37" fill="none" stroke="#e9c46a" stroke-opacity=".35"/><text x="100" y="114" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="600" font-size="${R.day > 9 ? 38 : 44}" fill="#f4d98b">${R.day}</text></svg>`;
  p.innerHTML = `<div class="gwin" id="gbody" style="position:relative">${medal}
- <div class="gsub" style="margin-top:10px">${R.day === 30 ? "Level 1 complete. Alhamdulillah!" : "Station complete"}</div><h1 class="ghl">${hl}</h1>
- <div class="gstats"><div><b>${R.practice ? 0 : gained}</b><span>XP earned</span></div><div><b>${g.streak}</b><span>Day streak</span></div><div><b>${acc}%</b><span>Accuracy</span></div></div>
+ <div class="gsub" style="margin-top:10px">${R.day === 30 ? "Level 1 complete. Alhamdulillah!" : "Manzil complete"}</div><h1 class="ghl">${hl}</h1>
+ <div class="gstats"><div><b>${R.practice ? 0 : gained}</b><span>XP earned</span></div><div><b>${g.streak}</b><span>Streak</span></div><div><b>${acc}%</b><span>Accuracy</span></div></div>
  ${R.practice ? `<div class="gsub" style="margin-top:8px">Practice round, no XP</div>` : ""}
  <div class="gfan" aria-label="Today's word cards">${fanOrd.map(([w, c, d]) => `<div class="gfc ${c} ${rar(w[5])}" style="animation-delay:${d}s"><span class="ar" style="${w[0].split(' · ')[0].length > 7 ? 'font-size:22px' : ''}">${w[0].split(" · ")[0]}</span><small>${w[5]}×</small></div>`).join("")}</div>
  <div class="gcol"><b>${x.words.length}</b> <span>word cards collected</span>${nGold ? ` · <b>${nGold}</b> <span>Gold</span>` : ""}</div>
  <div class="gsurp"><svg class="gchest" id="gchest" viewBox="0 0 140 120" role="img" aria-label="Treasure chest"><ellipse cx="70" cy="112" rx="50" ry="6" fill="#000" opacity=".35"/><path d="M18 58h104v42a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10z" fill="#7a4a16"/><path d="M18 58h104v10H18z" fill="#5e3610"/><rect x="60" y="58" width="20" height="52" fill="#e9c46a"/><rect x="65" y="66" width="10" height="13" rx="2" fill="#5e3610"/><g class="lid"><path d="M18 60V40a14 14 0 0 1 14-14h76a14 14 0 0 1 14 14v20z" fill="#9b5f1e"/><rect x="60" y="26" width="20" height="34" fill="#f4d98b"/></g></svg><div><div class="gsub" id="gtap">Tap the chest for a surprise</div><div class="greward" id="grw"></div></div></div>
- ${G().mode === "trial" ? `<div class="itrial"><b>Enjoyed the trial?</b><div class="gsub" style="margin:4px 0 10px">Take up the challenge to unlock Day 2</div><button class="gbtn" data-g="levels">Take up the challenge</button></div>` : ""}
+ ${G().mode === "trial" ? `<div class="itrial"><b>Enjoyed the trial?</b><div class="gsub" style="margin:4px 0 10px">Take up the challenge to unlock Manzil 2</div><button class="gbtn" data-g="levels">Take up the challenge</button></div>` : ""}
  <div class="gfoot" style="width:100%;margin-top:18px;padding-top:0"><button class="gbtn" data-g="wall">Set as wallpaper</button><button class="gbtn2" data-g="perf" data-n="1">Continue</button></div></div>`;
  if (typeof icons === "function") try { icons(); } catch (x) {}
  if (window.i18nApply) i18nApply();
@@ -3806,7 +3816,7 @@ function perf(n) { const p = $("gplay"); if (!p || !R) return; const g = G(), L 
  const thisW = wk[wkKey(today())] || 0, best = Math.max(0, ...Object.values(wk));
  let inner = "";
  if (n === 1) inner = `<div style="position:relative;margin-top:30px">${pie(0, pct)}</div><div class="pbig"><span>You now understand</span> ${pct}%<br><span>of the words in all duas</span></div>
-  <div class="prow" style="width:100%"><span>Total words learned</span><b>${words}</b></div><div class="prow" style="width:100%;margin-top:8px"><span>Day streak</span><b>${g.streak}</b></div>`;
+  <div class="prow" style="width:100%"><span>Total words learned</span><b>${words}</b></div><div class="prow" style="width:100%;margin-top:8px"><span>Streak</span><b>${g.streak}</b></div>`;
  else if (n === 2) inner = `<h1 class="gh1" style="margin-top:40px">XP performance</h1>
   <div class="prow" style="width:100%;margin-top:22px;border-color:#7fd6c9"><span>Total XP</span><b>⚡ ${g.xp}</b></div><div class="prow" style="width:100%;border-color:#2c7a62"><span>Best week</span><b>⚡ ${best}</b></div><div class="prow" style="width:100%"><span>This week</span><b>⚡ ${thisW}</b></div>`;
  else inner = `<div style="margin-top:30px">${ICO.star.replace('width="330" height="330"', 'width="170" height="170"')}</div><h1 class="gh1" style="margin-top:6px">${L.i + 1} · ${e(L.name)}</h1><div class="gsub"><span>${L.next ? "Chasing excellence" : "Top level"}</span></div>
@@ -3831,12 +3841,14 @@ function wall(i) { const x = GD[R.day - 1], d = x.duas[i || 0] || x.duas[0] || G
 document.addEventListener("click", ev => { const au = ev.target.closest("[data-au]"); if (au) { say(au.dataset.au); if (au.tagName === "BUTTON") return; }
  const b = ev.target.closest("[data-g]"); if (!b) return; const a = b.dataset.g;
  if (a === "accept" || a === "levels") { R = null; if (view.name !== "game") tab("game"); view.gstep = "levels"; render(); return window.scrollTo(0, 0); }
+ if (a === "dnext" || a === "dprev") { view.gsl = Math.max(0, (view.gsl || 0) + (a === "dnext" ? 1 : -1)); render(); return window.scrollTo(0, 0); }
+ if (a === "dskip" || a === "ddone") { if (!G().mode) { view.gsl = 4; render(); return window.scrollTo(0, 0); } view.gstep = null; lastV = "game"; render(); return window.scrollTo(0, 0); }
  if (a === "intro2") { view.gstep = "intro2"; render(); return window.scrollTo(0, 0); }
  if (a === "intro") { view.gstep = null; render(); return window.scrollTo(0, 0); }
  if (a === "startL1") { G().mode = "challenge"; save(); view.gstep = null; render(); return window.scrollTo(0, 0); }
  if (a === "trial") { G().mode = "trial"; save(); return play(1); }
- if (a === "play") { const d = +b.dataset.day; if (G().mode === "trial" && d > 1 && !G().done[d]) { view.gstep = "levels"; render(); window.scrollTo(0, 0); return toast("Take up the challenge to unlock Day 2"); } if (!G().done[d] && !canPlayNew()) return toast("Next station unlocks tomorrow"); return play(d); }
- if (a === "locked") return toast("Finish the stations before this one first");
+ if (a === "play") { const d = +b.dataset.day; if (G().mode === "trial" && d > 1 && !G().done[d]) { view.gstep = "levels"; render(); window.scrollTo(0, 0); return toast("Take up the challenge to unlock Manzil 2"); } if (!G().done[d] && !canPlayNew()) return toast("Next manzil unlocks tomorrow"); return play(d); }
+ if (a === "locked") return toast("Finish the manzilein before this one first");
  if (a === "cards") return go("gcards");
  if (a === "map") { R = null; tab("game"); view.gstep = null; return; }
  if (a === "quit") return quitAsk();
@@ -3845,7 +3857,7 @@ document.addEventListener("click", ev => { const au = ev.target.closest("[data-a
  if (a === "perf") return perf(+b.dataset.n);
  if (a === "bed") { G().bedDone = today(); save(); return render(); }
 });
-function quitAsk() { if (!R || R.fin) { R = null; return tab("game"); } confirmSheet("Leave this station? Your progress in it will be lost.", "Leave", () => { R = null; tab("game"); }); }
+function quitAsk() { if (!R || R.fin) { R = null; return tab("game"); } confirmSheet("Leave this manzil? Your progress in it will be lost.", "Leave", () => { R = null; tab("game"); }); }
 /* the phone's Back button works like the close button while playing */
 window.__gameBack = () => { if (typeof view === "undefined" || view.name !== "gplay") return false;
  const L = document.getElementById("layer"); if (L && L.innerHTML.trim()) return false;
@@ -3860,7 +3872,7 @@ function openHadith() { const li = S.ui === "hi" ? 1 : S.ui === "ur" ? 2 : 0;
   <div class="icard" style="position:relative"><div class="ilab">Hadith</div><div class="ar">${KH.ar}</div><div class="tr">${e(KH.t[li])}</div><div class="src">${KH.src}</div></div>
   <button class="gbtn" data-gpx="1" style="width:100%;flex:none;margin-top:16px;position:relative">Continue my Safar</button>`, "gpopmid"); }
 document.addEventListener("munajat:render", () => { const was = lastV; lastV = view.name;
- if (view.name === "game" && G().mode && !view.gstep && !["game", "gplay", "gcards", "wall"].includes(was)) setTimeout(openHadith, 60);
+ 
  if (view.name !== "game") gpopClose(); });
 document.addEventListener("munajat:render", () => { if (view.name !== "gplay") return; if (!R) return tab("game"); const p = $("gplay"); if (p && !p.childElementCount) { if (R.fin || R.i >= R.steps.length) return R.perf ? perf(R.perf) : finish(); R.i = Math.max(0, R.i - 1); next(); } });
 })();

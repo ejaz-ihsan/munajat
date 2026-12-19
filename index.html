@@ -1611,7 +1611,7 @@ function authShell(inner){ window.__locked = true; document.getElementById("tabb
 let authMode = "login";
 function showGate(msg){
   const m = authMode, create = m === "create", forgot = m === "forgot";
-  authShell(`<p class="muted" style="margin:-8px 0 0;line-height:1.5;max-width:340px">${create ? "Create your account with the email you used to buy Munajat." : forgot ? "Enter your email and we'll send you a link to reset your password." : "Log in with the email you used to buy Munajat."}</p>
+  authShell(`<p class="muted" style="margin:-8px 0 0;line-height:1.5;max-width:340px">${create ? "Create your free account. Safar Manzil 1 and 2 are free; unlock the rest anytime." : forgot ? "Enter your email and we'll send you a link to reset your password." : "Log in with your email."}</p>
   <form id="gate" class="stack" style="gap:12px;width:100%;max-width:340px;text-align:left">
    ${create ? `<input class="field" id="bname" autocomplete="given-name" maxlength="30" placeholder="Your name" aria-label="Your name">` : ""}
    <input class="field" id="em" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
@@ -1655,23 +1655,23 @@ function showNotBuyer(user){
   document.getElementById("nbretry").onclick = () => afterLogin(user);
 }
 /* Access is live: if the admin removes a buyer's email, that person is locked out at once (or the moment the app reconnects / is reopened). */
-let BUYER_UNSUB = null;
+let BUYER_UNSUB = null; let TRIAL = false; window.mjTrial = () => TRIAL;
 function lockOut(user) { if (BUYER_UNSUB) { try { BUYER_UNSUB(); } catch (_) {} BUYER_UNSUB = null; }
   USER = null; clearTimeout(syncT); try { localStorage.removeItem("munajat-ok"); localStorage.removeItem("munajat-okt"); } catch (_) {}
   try { close(); } catch (_) {} stack = []; showNotBuyer(user); }
 function watchBuyer(user, email) { if (BUYER_UNSUB) { try { BUYER_UNSUB(); } catch (_) {} }
-  BUYER_UNSUB = db.collection("buyers").doc(email).onSnapshot({includeMetadataChanges:false}, d => { if (!d.exists && !d.metadata.fromCache) lockOut(user); }, e => { if (e && e.code === "permission-denied") lockOut(user); }); }
+  BUYER_UNSUB = db.collection("buyers").doc(email).onSnapshot({includeMetadataChanges:false}, d => { if (d.metadata.fromCache) return; const was = TRIAL; TRIAL = !d.exists; if (was !== TRIAL) { if (!TRIAL) toast("Full access unlocked. JazakAllah khair!"); render(); } }, e => {}); }
 document.addEventListener("visibilitychange", async () => { if (document.visibilityState !== "visible" || !USER || IS_ADMIN) return; const u = USER;
-  try { const d = await db.collection("buyers").doc(lc(u.email)).get({source:"server"}); if (!d.exists) lockOut(u); else try { localStorage.setItem("munajat-okt", String(Date.now())); } catch (_) {} }
-  catch (e) { if (e && e.code === "permission-denied") lockOut(u); } });
+  try { const d = await db.collection("buyers").doc(lc(u.email)).get({source:"server"}); const was = TRIAL; TRIAL = !d.exists; if (was !== TRIAL) render(); if (d.exists) try { localStorage.setItem("munajat-okt", String(Date.now())); } catch (_) {} }
+  catch (e) {} });
 async function afterLogin(user){
   if (!user.emailVerified) return showVerify(user);
   const email = lc(user.email); IS_ADMIN = email === ADMIN_EMAIL;
   try {
-    if (!IS_ADMIN) { const b = await db.collection("buyers").doc(email).get(); if (!b.exists) return showNotBuyer(user); }
+    TRIAL = false; if (!IS_ADMIN) { const b = await db.collection("buyers").doc(email).get(); if (!b.exists) { TRIAL = true; try { db.collection("trials").doc(email).set({email, name: (user.displayName || S.name || "").slice(0, 40), ts: firebase.firestore.FieldValue.serverTimestamp()}, {merge: true}).catch(() => {}); } catch (_) {} } }
     USER = user;
-    const snap = await db.collection("users").doc(user.uid).get();
-    if (snap.exists && snap.data().state) { const nm = S.name; const lc = S.loc; S = Object.assign(structuredClone(DEF), JSON.parse(snap.data().state)); if (!S.name && nm) S.name = nm; if (lc) S.loc = lc; S.checks = S.checks || {}; S.learned = S.learned || []; _save(); }
+    let snap = null; try { snap = await db.collection("users").doc(user.uid).get(); } catch (e) { if (!TRIAL) throw e; }
+    if (snap && snap.exists && snap.data().state) { const nm = S.name; const lc = S.loc; S = Object.assign(structuredClone(DEF), JSON.parse(snap.data().state)); if (!S.name && nm) S.name = nm; if (lc) S.loc = lc; S.checks = S.checks || {}; S.learned = S.learned || []; _save(); }
     else { if (!S.name && user.displayName) S.name = user.displayName.split(" ")[0]; save(); }
     try { localStorage.setItem("munajat-ok", user.uid); localStorage.setItem("munajat-okt", String(Date.now())); } catch (_) {}
     if (!IS_ADMIN) try { watchBuyer(user, email); } catch (e) { console.warn("Buyer watch", e); }
@@ -2057,27 +2057,29 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-auth
   authMode = a; showGate(); });
 
 V.leads = function(){ return `<div class="stack" style="gap:20px"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button>
- <div><h1 class="big">Lead Magnet</h1><p class="muted" style="margin:6px 0 0;line-height:1.5">People who entered their name and email on the landing page to get your lead magnet. Newest first.</p></div>
+ <div><h1 class="big">Lead Magnet</h1><p class="muted" style="margin:6px 0 0;line-height:1.5">${LSRC === "trials" ? "People who made a free account in the app. Paid shows who later bought." : "People who entered their name and email on the landing page to get your lead magnet."} Newest first.</p></div>
+ <div class="row" style="gap:8px"><button class="pill ${LSRC === "leads" ? "on" : ""}" data-lsrc="leads">Free PDF</button><button class="pill ${LSRC === "trials" ? "on" : ""}" data-lsrc="trials">Free app users</button></div>
  <div class="row" style="gap:10px;flex-wrap:wrap"><button class="primary" id="lcopy" style="flex:1">${ic("copy")} Copy all emails</button><button class="pill" id="lcsv">${ic("download")} Download CSV</button></div>
  <p id="lmsg" class="muted" style="margin:0;min-height:20px;font-weight:600"></p>
  <div class="row between"><h2 class="sec" style="font-size:19px">Signups</h2><span class="muted" id="lcount" style="font-weight:700"></span></div>
  <input class="field" id="lsearch" type="search" placeholder="Search name or email" aria-label="Search signups">
  <div class="card" id="llist" style="padding:4px 0"><p class="muted" style="padding:16px;margin:0">Loading…</p></div></div>`; };
-let PDFL = null;
+let PDFL = null, LSRC = "leads";
 async function loadLeads(force){ const box = document.getElementById("llist"); if (!box) return;
-  try { if (!PDFL || force) { const q = await db.collection("leads").orderBy("ts", "desc").limit(2000).get(); PDFL = q.docs.map(d => { const x = d.data(); return {name: x.name || "", email: x.email || "", t: x.ts && x.ts.toDate ? x.ts.toDate() : null}; }); }
+  try { if (!PDFL || force) { const q = await db.collection(LSRC).orderBy("ts", "desc").limit(2000).get(); let paid = new Set(); if (LSRC === "trials") { try { paid = new Set((await db.collection("buyers").get()).docs.map(d => d.id)); } catch (_) {} } PDFL = q.docs.map(d => { const x = d.data(); return {name: x.name || "", email: x.email || d.id, t: x.ts && x.ts.toDate ? x.ts.toDate() : null, paid: paid.has(lc(x.email || d.id))}; }); }
     const s = lc((document.getElementById("lsearch") || {}).value), list = s ? PDFL.filter(x => lc(x.name + " " + x.email).includes(s)) : PDFL;
     const uniq = new Set(PDFL.map(x => x.email)).size; document.getElementById("lcount").textContent = uniq + (uniq === 1 ? " person" : " people");
-    const bx = document.getElementById("llist"); if (!bx) return; bx.innerHTML = list.length ? list.map(x => `<div class="item"><div class="t" style="font-size:15px;word-break:break-all">${esc(x.name)}<small>${esc(x.email)}</small></div><span class="muted" style="font-size:12.5px;white-space:nowrap">${x.t ? x.t.toLocaleDateString("en-IN", {day: "numeric", month: "short"}) : ""}</span></div>`).join("") : `<p class="muted" style="padding:16px;margin:0">${s ? "No match." : "No signups yet."}</p>`;
+    const bx = document.getElementById("llist"); if (!bx) return; bx.innerHTML = list.length ? list.map(x => `<div class="item"><div class="t" style="font-size:15px;word-break:break-all">${esc(x.name || x.email)}${x.paid ? ` <span style="color:var(--teal);font-size:12px;font-weight:800">✓ Paid</span>` : ""}<small>${esc(x.email)}</small></div><span class="muted" style="font-size:12.5px;white-space:nowrap">${x.t ? x.t.toLocaleDateString("en-IN", {day: "numeric", month: "short"}) : ""}</span></div>`).join("") : `<p class="muted" style="padding:16px;margin:0">${s ? "No match." : "No signups yet."}</p>`;
   } catch (e) { const bx2 = document.getElementById("llist"); if (bx2) bx2.innerHTML = `<p style="padding:16px;margin:0;color:var(--danger)">Couldn't load signups. Publish the new Firestore rules and check your internet.</p>`; } }
 { const _r2 = render; render = function(){ _r2(); if (view.name !== "leads") return;
   loadLeads(); const msg = () => document.getElementById("lmsg");
   document.getElementById("lsearch").oninput = () => loadLeads();
+  document.querySelectorAll("[data-lsrc]").forEach(b => b.onclick = () => { if (LSRC === b.dataset.lsrc) return; LSRC = b.dataset.lsrc; PDFL = null; render(); });
   document.getElementById("lcopy").onclick = async () => { const em = [...new Set((PDFL || []).map(x => x.email))]; if (!em.length) return;
     try { await navigator.clipboard.writeText(em.join(", ")); msg().textContent = em.length + " emails copied."; } catch (e) { msg().textContent = "Couldn't copy. Use Download CSV."; } };
   document.getElementById("lcsv").onclick = () => { const rows = [["Name", "Email", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.t ? x.t.toISOString().slice(0, 10) : ""])];
     const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = "munajat-lead-magnet.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = (LSRC === "trials" ? "munajat-free-users.csv" : "munajat-lead-magnet.csv"); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 }; }
 V.buyers = function(){ return `<div class="stack" style="gap:20px"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button>
  <div><h1 class="big">Buyers</h1><p class="muted" style="margin:6px 0 0;line-height:1.5">Only emails on this list can use Munajat. Paste buyers' emails from TagMango, one per line or separated by commas.</p></div>
@@ -3263,6 +3265,7 @@ Object.assign(window.I18N_D = window.I18N_D || {}, {
  "Skip": ["Skip", "چھوڑیں"], "Enter Challenge": ["Challenge mein daakhil hon", "چیلنج میں داخل ہوں"], "How each manzil works": ["Har manzil kaise chalti hai", "ہر منزل کیسے چلتی ہے"], "Two levels, one goal": ["Do level, ek maqsad", "دو لیول، ایک مقصد"], "Your path to 80%": ["80% tak aapka raasta", "۸۰٪ تک آپ کا راستہ"], "Your analytics": ["Aapki progress", "آپ کی پیش رفت"], "You are at": ["Aap pahunch gaye", "آپ پہنچ گئے"], "of dua words understood": ["dua ke alfaaz samajh mein aaye", "دعا کے الفاظ سمجھ آئے"], "done": ["mukammal", "مکمل"], "Watch your understanding grow, manzil by manzil": ["Manzil ba manzil apni samajh badhte dekhiye", "منزل بہ منزل اپنی سمجھ بڑھتی دیکھیں"],
  "See them in duas": ["Duaon mein dekhiye", "دعاؤں میں دیکھیں"], "Each word inside the duas it comes from": ["Har lafz un duaon mein jahan woh aata hai", "ہر لفظ ان دعاؤں میں جہاں وہ آتا ہے"], "See all": ["Sab dekhiye", "سب دیکھیں"], "Block": ["Block", "حصہ"], "Block test": ["Block test", "حصے کا امتحان"], "Block complete, MashaAllah": ["Block mukammal, MashaAllah", "حصہ مکمل، ماشاءاللہ"], "Alhamdulillah, Safar complete": ["Alhamdulillah, Safar mukammal", "الحمدللہ، سفر مکمل"], "word blocks": ["lafzon ke block", "الفاظ کے حصے"], "Understand 80% of your duas in 10 blocks": ["10 block mein apni duaon ka 80% samjhiye", "۱۰ حصوں میں اپنی دعاؤں کا ۸۰٪ سمجھیں"], "10 minutes per manzil · 10 word blocks · 2 levels": ["Har manzil 10 minute · 10 block · 2 level", "ہر منزل ۱۰ منٹ · ۱۰ حصے · ۲ لیول"], "Your dua journey · 10 word blocks · 80% of dua words": ["Aapka dua safar · 10 block · duaon ke 80% alfaaz", "آپ کا دعا سفر · ۱۰ حصے · دعاؤں کے ۸۰٪ الفاظ"], "36-manzil challenge": ["36 manzilon ka challenge", "۳۶ منزلوں کا چیلنج"], "25-manzil challenge": ["25 manzilon ka challenge", "۲۵ منزلوں کا چیلنج"], "new words": ["naye alfaaz", "نئے الفاظ"],
  "Word": ["Lafz", "لفظ"], "of": ["mein se", "میں سے"],
+ "MashaAllah, you've finished the free manzilein.": ["MashaAllah, aapne free manzilein poori kar leen.", "ماشاءاللہ، آپ نے مفت منزلیں مکمل کر لیں۔"], "Unlock all 10 blocks, 335 words and 80% of dua words.": ["Saare 10 block, 335 alfaaz aur duaon ke 80% alfaaz kholiye.", "تمام ۱۰ حصے، ۳۳۵ الفاظ اور دعاؤں کے ۸۰٪ الفاظ کھولیں۔"], "Lifetime access if you get certified within 3 months": ["3 mahine mein certificate le lein toh hamesha ke liye", "۳ مہینوں میں سرٹیفکیٹ لیں تو ہمیشہ کے لیے"], "Unlock now for ₹299": ["Abhi ₹299 mein kholiye", "ابھی ₹299 میں کھولیں"], "Founding price · first 20 members only": ["Founding price · sirf pehle 20 members", "بانی قیمت · صرف پہلے ۲۰ ممبرز"], "Pay with the same email you signed in with. Safar opens here by itself once your payment is confirmed.": ["Usi email se pay karein jisse login kiya hai. Payment confirm hote hi Safar yahin khud khul jaayega.", "اسی ای میل سے ادائیگی کریں جس سے لاگ ان کیا ہے۔ ادائیگی کی تصدیق ہوتے ہی سفر یہیں خود کھل جائے گا۔"], "Not now": ["Abhi nahi", "ابھی نہیں"],
  "Manzil complete": ["Manzil mukammal", "منزل مکمل"], "Level 1 complete. Alhamdulillah!": ["Level 1 mukammal. Alhamdulillah!", "لیول ۱ مکمل۔ الحمدللہ!"], "Finish the manzilein before this one first": ["Pehle is se pichhle manzilein poore karein", "پہلے اس سے پچھلی منزلیں مکمل کریں"], "Leave this manzil? Your progress in it will be lost.": ["Manzil chhodna hai? Is ki progress mit jaayegi.", "منزل چھوڑنا ہے؟ اس کی پیش رفت ضائع ہو جائے گی۔"], "Leave": ["Chhodein", "چھوڑیں"], "Top level": ["Sab se ooncha level", "سب سے اونچا لیول"], "Tap the chest": ["Sandooq tap karein", "صندوق دبائیں"],
  "XP earned": ["XP mila", "XP ملا"], "Streak": ["Streak", "تسلسل"], "Accuracy": ["Sahi jawab", "درستگی"],
  "Set as wallpaper": ["Wallpaper lagaayein", "وال پیپر لگائیں"], "Back to the map": ["Map par wapas", "نقشے پر واپس"],
@@ -3477,7 +3480,7 @@ V.game = function () {
   html += `<div class="gwk"><span>Block</span> ${bk + 1} · ${e(ds[0].w[li])}</div><div class="gpath">`;
   ds.forEach(x => { const d = +x.d, done = !!g.done[d], now = d === nd, lock = !done && !now, boss = isBoss(d);
    const cls = ["gnode", done ? "gdone" : "", now ? "gnow" : "", lock ? "glock" : "", boss ? "gboss" : ""].join(" ");
-   const mark = done ? "✓" : boss ? "♛" : d;
+   const mark = done ? "✓" : (d > 2 && isTrial()) ? "🔒" : boss ? "♛" : d;
    const sub = done ? `${g.done[d].xp} XP · ${g.done[d].acc}%` : `${x.words.length} <span>new words</span>${boss ? " · <span>Block test</span>" : ""}`;
    html += `<button class="${cls}" data-g="${lock ? "locked" : "play"}" data-day="${d}"><span class="gdot">${mark}</span><span><span class="gnt" style="display:block"><span>Manzil</span> ${d}</span><span class="gns" style="display:block;color:#e8dcbc">${x.words.slice(0, 3).map(w => w[0]).join(" · ")}</span><span class="gns">${sub}</span></span></button>`;
   });
@@ -3523,7 +3526,20 @@ function build(day) {
  return steps;
 }
 window.__safarR = () => R;
-function play(day) { R = {day, steps: build(day), i: 0, xp: 0, right: 0, total: 0, practice: !!G().done[day]}; go("gplay", {day}); }
+const PAYURL = "https://tagmango.com/web/checkout/6b124bbee3e403c7f87771c2";
+const isTrial = () => !!(window.mjTrial && window.mjTrial());
+function payPop(day) {
+ gpop(`<div style="text-align:center"><div style="font-size:44px;line-height:1">🔓</div><h2 class="gh1" style="font-size:28px;margin:8px 0 6px">Manzil ${day} is waiting</h2>
+ <p class="gsub" style="font-size:15px;line-height:1.5;margin:0 0 14px"><span>MashaAllah, you've finished the free manzilein.</span> <span>Unlock all 10 blocks, 335 words and 80% of dua words.</span></p>
+ <div style="font:800 34px Manrope,sans-serif;color:#f4d98b">₹299 <s style="font-size:16px;color:var(--mut);font-weight:700">₹499</s></div>
+ <div style="color:#7fd6c9;font:800 13px Manrope,sans-serif;margin-top:2px"><span>Founding price · first 20 members only</span></div>
+ <div class="gsub" style="margin:2px 0 16px"><span>Lifetime access if you get certified within 3 months</span></div>
+ <a class="gbtn" href="${PAYURL}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Unlock now for ₹299</a>
+ <p class="gsub" style="font-size:13px;line-height:1.5;margin:12px 0 0"><span>Pay with the same email you signed in with. Safar opens here by itself once your payment is confirmed.</span></p>
+ <button class="gbtn2" data-gpx="1" style="margin:10px auto 0;width:100%">Not now</button></div>`, "paypop");
+ if (window.i18nApply) i18nApply(); }
+window.safarPay = () => payPop(3);
+function play(day) { if (day > 2 && !G().done[day] && isTrial()) return payPop(day); R = {day, steps: build(day), i: 0, xp: 0, right: 0, total: 0, practice: !!G().done[day]}; go("gplay", {day}); }
 function shell(title, sub, inner) {
  const p = $("gplay"); if (!p) return;
  p.innerHTML = `<div class="gtop"><button class="gx" data-g="quit" aria-label="Close">${ICO.close}</button><div class="gprog">${R.steps.map((s, i) => `<i class="${i < R.i ? "on" : ""}"></i>`).join("")}</div><span class="ghearts">${ICO.heart.replace("<svg", '<svg width="16" height="15"')}<span id="ghe">${R.hearts}</span></span></div>

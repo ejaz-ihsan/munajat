@@ -12,11 +12,11 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
     match /users/{uid} {
-      allow read, write: if signedIn() && request.auth.uid == uid && (isBuyer() || isAdmin());
+      allow read, write: if verified() && request.auth.uid == uid;
     }
-    // Support tickets: buyers send and read their own; only the admin can reply, change status or delete.
+    // Support tickets: signed-in users send and read their own; only the admin can reply, change status or delete.
     match /tickets/{id} {
-      allow create: if (isBuyer() || isAdmin())
+      allow create: if verified()
         && request.resource.data.keys().hasOnly(['uid','email','name','type','message','status','reply','seen','created','app'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.email == myEmail()
@@ -42,6 +42,15 @@ service cloud.firestore {
         && request.resource.data.src == "landing" && request.resource.data.ts == request.time;
       allow read, update, delete: if isAdmin();
     }
+    // Free app users: each person adds or updates only their own row; only the admin can read the list
+    match /trials/{email} {
+      allow create, update: if verified() && email == myEmail()
+        && request.resource.data.keys().hasOnly(['email','name','ts'])
+        && request.resource.data.email == myEmail()
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.ts == request.time;
+      allow read, delete: if isAdmin();
+    }
     // Setup check: lets the app confirm these rules are the ones published (rules version 4)
     match /meta/{id} {
       allow read: if true;
@@ -50,7 +59,7 @@ service cloud.firestore {
     // Challenges leaderboard: everyone signed in can read; each user writes only their own row
     match /leaderboard/{uid} {
       allow read: if signedIn();
-      allow write: if (isBuyer() || isAdmin()) && request.auth.uid == uid
+      allow write: if verified() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['name','points','duaStreak','salahStreak','updated'])
         && request.resource.data.points is int && request.resource.data.points >= 0 && request.resource.data.points < 100000
         && request.resource.data.name is string && request.resource.data.name.size() <= 20;

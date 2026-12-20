@@ -99,7 +99,7 @@ h1,h2{font-family:var(--display);margin:0;text-wrap:balance;font-weight:600;lett
 .cat .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
 .cat .ic svg{width:22px;height:22px}
 .cat span{font-weight:700;font-size:13px;line-height:1.25}
-.cat .chev{display:none}
+.cat .chev{display:none} [data-cat]{position:relative} .catlock{position:absolute;top:8px;right:10px;font-size:15px;line-height:1;opacity:.9}
 .find{width:100%;padding:15px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:16px;display:flex;gap:10px;align-items:center;justify-content:center}
 .find svg{width:20px;height:20px}
 textarea{width:100%;min-height:130px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--fg);font:500 16px/1.5 var(--ui);padding:14px;resize:vertical}
@@ -566,6 +566,8 @@ html.ui-ur body{font-family:var(--ui),"Noto Naskh Arabic","Noto Nastaliq Urdu",s
 .zkw{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px 0 12px}.zkl{font-weight:800;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;color:var(--muted);text-align:center}.zkl small{display:block;text-transform:none;letter-spacing:0;font-weight:600;margin-top:2px}
 .zkb{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:170px;padding:14px 30px;border-radius:999px;border:2.5px solid #ef5350;background:color-mix(in srgb,#ef5350 8%,var(--surface));color:#ef5350;font:inherit;font-size:24px;font-weight:800;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.zkb svg{width:24px;height:24px;fill:currentColor}.zkb.done{border-color:#22c55e;color:#22c55e;background:color-mix(in srgb,#22c55e 12%,var(--surface))}.zkb.done svg{fill:none}.zkb.bump{animation:zkbump .18s}@keyframes zkbump{50%{transform:scale(.94)}}
 .zkr{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:700}.zkr svg{width:14px;height:14px}
+.newask{position:fixed;inset:0;z-index:9999;background:rgba(4,10,9,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}.newask-card{width:min(100%,360px);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 22px 20px;text-align:center;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.45)}.newask-ic{font-size:40px;line-height:1}.newask-card h2{margin:4px 0 0;font:600 26px var(--display);color:var(--fg)}.newask-card p{margin:0 0 8px;color:var(--muted);font-size:16px}.newask-card .primary{width:100%}.newask-no{border:1px solid var(--line)!important;padding:13px!important;width:100%;font-weight:700}
+.commitq{display:flex;flex-direction:column;gap:8px;margin:2px 0}.commitl{font-weight:700;font-size:15px;color:var(--fg)}.commitr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.commitb{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:800 17px var(--ui);cursor:pointer}.commitb.on{background:var(--accent);color:var(--accent-ink,#1a1406);border-color:var(--accent)}.commitk{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600}.cbadge{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--accent);font-size:11.5px;font-weight:800;vertical-align:middle}
 </style>
 
 <script src="i18n.js"></script>
@@ -885,7 +887,10 @@ const icons = () => { if(window.lucide) lucide.createIcons(); };
 
 function applyTheme(){const r=document.documentElement;S.appearance==="system"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",S.appearance)}
 
-function go(name,params={},push=true){ if(push) stack.push(view); view={name,...params}; render(); window.scrollTo(0,0) }
+const LOCKCATS = new Set(["rizq", "marriage", "prophets", "purity"]);
+const catLocked = id => LOCKCATS.has(id) && !!(window.mjTrial && window.mjTrial());
+const lockMark = id => catLocked(id) ? `<span class="catlock" aria-label="Locked">🔒</span>` : "";
+function go(name,params={},push=true){ if (params && params.cat && catLocked(params.cat) && window.mjPay) { const c = CAT[params.cat]; return window.mjPay(c ? c.name : "This category"); } if(push) stack.push(view); view={name,...params}; render(); window.scrollTo(0,0) }
 function back(){ view = stack.pop()||{name:"home"}; render(); }
 function tab(name){ stack=[]; view={name}; render(); window.scrollTo(0,0) }
 
@@ -1075,7 +1080,7 @@ account(){const sw=(k)=>`<button class="switch ${S[k]?"on":""}" data-switch="${k
  </div>
  <p class="muted" style="text-align:center;font-size:13px">Munajat · version 1.0</p></div>`}
 };
-function catBtn(c){return `<button class="cat" data-cat="${c.id}"><div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}</span>${ic("chevron-right","class='chev'")}</button>`}
+function catBtn(c){return `<button class="cat" data-cat="${c.id}">${lockMark(c.id)}<div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}</span>${ic("chevron-right","class='chev'")}</button>`}
 const PAGES = {
  help:["Help & Support",`<h3>Dashboard</h3><p>Shows your Safar progress (how much of the dua words you now understand, XP, streak, word cards and manzilein completed), the next prayer, <b>Describe it</b> to find duas for your situation, and your tools: Salah, Qur'an, Qibla, Tasbih, 99 Names, Zakat, Calendar, Challenges and Favorites.</p><h3>Library</h3><p>Pick a topic. Each topic has three tabs: <b>Allah's Names</b> to call on first, the <b>Duas</b> grouped by situation, and <b>Motivation</b> with ayahs and hadith. You can also search for any situation.</p><h3>Describe it</h3><p>On the Dashboard, write how you feel in your own words, in English or Hinglish, and Munajat finds the duas for it.</p><h3>Favorites</h3><p>Tap the heart on any dua to keep it in Favorites.</p><h3>Contact us</h3><p>Found a mistake in a dua, have an idea, or something isn't working? Send us a message below. We read every one and reply here in the app.</p>`],
  privacy:["Privacy Policy",`<p><b>Effective date:</b> 4 December 2026</p>
@@ -1300,7 +1305,7 @@ function groupBtn(g){return `<button class="cat" data-group="${g.id}"><div class
 V.group=function(){const g=GROUPS.find(x=>x.id===view.group);if(!g)return `<div class="empty">This topic isn't available.</div>`;
  return `<div class="stack" style="gap:20px"><div class="row between"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button></div>
  <div class="row">${tile(g)}<div><div class="eyebrow">${g.children.length} topics</div><h1 class="sec">${esc(g.name)}</h1></div></div>
- <div class="grid">${g.children.map(id=>CAT[id]).filter(Boolean).map(c=>`<button class="cat" data-cat="${c.id}">${clay(c)}<span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${duasFor(c.id).length} duas</small></span>${ic("chevron-right","class='chev'")}</button>`).join("")}</div></div>`};
+ <div class="grid">${g.children.map(id=>CAT[id]).filter(Boolean).map(c=>`<button class="cat" data-cat="${c.id}">${lockMark(c.id)}${clay(c)}<span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${duasFor(c.id).length} duas</small></span>${ic("chevron-right","class='chev'")}</button>`).join("")}</div></div>`};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-group]");if(b){e.stopPropagation();go("group",{group:b.dataset.group})}},true);
 
 /* ---------- v10: Dashboard, Favorites, Library sections, category tabs ---------- */
@@ -1310,7 +1315,7 @@ const catPct = cid => { const n = duasFor(cid).length; return n ? Math.round(cat
 const LNG = () => [S.lang === "en" ? "en" : "hi"];
 const subNames = c => [...new Set((c.sections || []).map(s => s.title.split(" · ").pop()).filter(Boolean))];
 function catBtn(c) { const n = duasFor(c.id).length, p = catPct(c.id), subs = subNames(c);
-  return `<button class="cat" data-cat="${c.id}">${clay(c)}<span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${n} duas</small>${subs.length ? `<small class="subs">${subs.slice(0, 4).map(esc).join(" · ")}${subs.length > 4 ? ` +${subs.length - 4} more` : ""}</small>` : ""}</span>${ic("chevron-right", "class='chev'")}</button>`; }
+  return `<button class="cat" data-cat="${c.id}">${lockMark(c.id)}${clay(c)}<span>${esc(c.name)}<small style="display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px">${n} duas</small>${subs.length ? `<small class="subs">${subs.slice(0, 4).map(esc).join(" · ")}${subs.length > 4 ? ` +${subs.length - 4} more` : ""}</small>` : ""}</span>${ic("chevron-right", "class='chev'")}</button>`; }
 function progRow(c) { const n = duasFor(c.id).length, r = catRead(c.id), p = catPct(c.id);
   return `<button class="goal" data-cat="${c.id}">${tile(c)}<div class="info"><h3>${esc(c.name)}</h3>
   <div class="meta"><span>${r} / ${n} duas</span><span style="color:${c.color}">${p}%</span></div>
@@ -1609,6 +1614,15 @@ function authShell(inner){ window.__locked = true; document.getElementById("tabb
   <img src="icon-192.png" alt="Munajat" width="92" height="92" style="width:92px;height:92px;border-radius:22px;border:1px solid rgba(227,183,104,.35);box-shadow:0 6px 20px rgba(0,0,0,.18)">
   <div><h1 class="big" style="margin:0">Munajat</h1><p style="margin:6px 0 0;font-family:'Shantell Sans',cursive;font-size:17px;font-weight:500;color:var(--accent)">A Private conversation with Allah</p></div>${inner}</div>`; icons(); }
 let authMode = "login";
+function newUserAsk(){
+  let done = false; try { done = localStorage.getItem("mj_newask") === "1"; } catch (_) {}
+  if (done || document.getElementById("newask")) return;
+  const d = document.createElement("div"); d.id = "newask"; d.className = "newask";
+  d.innerHTML = `<div class="newask-card" role="dialog" aria-modal="true" aria-labelledby="newaskt"><div class="newask-ic">🌙</div><h2 id="newaskt">Assalamu Alaikum!</h2><p>Are you new to Munajat?</p><button class="primary" data-newask="create">Yes, I'm new</button><button class="pill newask-no" data-newask="login">No, I have an account</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener("click", e => { const b = e.target.closest("[data-newask]"); if (!b) return; try { localStorage.setItem("mj_newask", "1"); } catch (_) {} d.remove(); authMode = b.dataset.newask; showGate(); });
+  if (window.i18nApply) i18nApply();
+}
 function showGate(msg){
   const m = authMode, create = m === "create", forgot = m === "forgot";
   authShell(`<p class="muted" style="margin:-8px 0 0;line-height:1.5;max-width:340px">${create ? "Create your free account. Safar Manzil 1 and 2 are free; unlock the rest anytime." : forgot ? "Enter your email and we'll send you a link to reset your password." : "Log in with your email."}</p>
@@ -1616,6 +1630,7 @@ function showGate(msg){
    ${create ? `<input class="field" id="bname" autocomplete="given-name" maxlength="30" placeholder="Your name" aria-label="Your name">` : ""}
    <input class="field" id="em" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
    ${forgot ? "" : `<input class="field" id="pw" type="password" autocomplete="${create ? "new-password" : "current-password"}" placeholder="Password${create ? " (6+ characters)" : ""}" aria-label="Password" required minlength="6">`}
+   ${create ? `<div class="commitq"><div class="commitl">How committed are you to learning Arabic?</div><div class="commitr" role="radiogroup" aria-label="Arabic learning commitment">${[0, 1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="false" class="commitb" data-commit="${n}">${n}</button>`).join("")}</div><div class="commitk"><span>0 · Not at all</span><span>5 · Fully committed</span></div></div>` : ""}
    <button class="primary" type="submit">${create ? "Create account" : forgot ? "Send reset link" : "Log in"}</button>
    <p id="gerr" role="alert" style="margin:0;min-height:20px;font-weight:600;font-size:14px;line-height:1.45;color:${msg && msg.ok ? "var(--teal)" : "var(--danger)"}">${msg ? esc(msg.text) : ""}</p>
   </form>
@@ -1624,6 +1639,9 @@ function showGate(msg){
    ${m !== "create" ? `<button class="pill" style="border:0" data-auth="create">New here? Create account</button>` : ""}
    ${m === "login" ? `<button class="pill" style="border:0;color:var(--muted)" data-auth="forgot">Forgot password?</button>` : ""}
   </div>`);
+  if (!msg) newUserAsk();
+  let commitV = null;
+  document.querySelectorAll(".commitb").forEach(b => b.onclick = () => { commitV = +b.dataset.commit; document.querySelectorAll(".commitb").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on ? "true" : "false"); }); const o = document.getElementById("gerr"); if (o && o.dataset.commit) { o.textContent = ""; delete o.dataset.commit; } });
   const f = document.getElementById("gate"), out = document.getElementById("gerr");
   f.addEventListener("submit", async e => { e.preventDefault();
     const email = lc(document.getElementById("em").value), btn = f.querySelector("button[type=submit]");
@@ -1631,8 +1649,8 @@ function showGate(msg){
     try {
       if (forgot) { await auth.sendPasswordResetEmail(email); authMode = "login"; return showGate({ ok: 1, text: "Reset link sent. Check your inbox (and spam), then log in with your new password." }); }
       const pw = document.getElementById("pw").value;
-      if (create) { const nm = document.getElementById("bname").value.trim(); if (nm) { S.name = nm; _save(); }
-        const cred = await auth.createUserWithEmailAndPassword(email, pw); await cred.user.sendEmailVerification(); }
+      if (create) { if (commitV === null) { btn.disabled = false; out.dataset.commit = "1"; out.textContent = "Please choose how committed you are (0 to 5)."; return; } S.commit = commitV; const nm = document.getElementById("bname").value.trim(); if (nm) { S.name = nm; } _save();
+        const cred = await auth.createUserWithEmailAndPassword(email, pw); if (nm) { try { await cred.user.updateProfile({displayName: nm.slice(0, 40)}); } catch (_) {} } await cred.user.sendEmailVerification(); }
       else await auth.signInWithEmailAndPassword(email, pw);
     } catch (err) { out.textContent = errMsg(err); btn.disabled = false; }
   });
@@ -1668,7 +1686,7 @@ async function afterLogin(user){
   if (!user.emailVerified) return showVerify(user);
   const email = lc(user.email); IS_ADMIN = email === ADMIN_EMAIL;
   try {
-    TRIAL = false; if (!IS_ADMIN) { const b = await db.collection("buyers").doc(email).get(); if (!b.exists) { TRIAL = true; try { db.collection("trials").doc(email).set({email, name: (user.displayName || S.name || "").slice(0, 40), ts: firebase.firestore.FieldValue.serverTimestamp()}, {merge: true}).catch(() => {}); } catch (_) {} } }
+    TRIAL = false; if (!IS_ADMIN) { const b = await db.collection("buyers").doc(email).get(); if (!b.exists) { TRIAL = true; try { if (!user.displayName && S.name) { try { user.updateProfile({displayName: String(S.name).slice(0, 40)}).catch(() => {}); } catch (_) {} } const tnm = (user.displayName || S.name || "").trim().slice(0, 40), tref = db.collection("trials").doc(email), tts = firebase.firestore.FieldValue.serverTimestamp(); const trow = {email, ts: tts}; if (tnm) trow.name = tnm; if (Number.isInteger(S.commit) && S.commit >= 0 && S.commit <= 5) trow.commit = S.commit; tref.set(trow, {merge: true}).catch(() => tref.set({...trow, name: trow.name || ""}, {merge: true})).catch(() => {}); } catch (_) {} } }
     USER = user;
     let snap = null; try { snap = await db.collection("users").doc(user.uid).get(); } catch (e) { if (!TRIAL) throw e; }
     if (snap && snap.exists && snap.data().state) { const nm = S.name; const lc = S.loc; S = Object.assign(structuredClone(DEF), JSON.parse(snap.data().state)); if (!S.name && nm) S.name = nm; if (lc) S.loc = lc; S.checks = S.checks || {}; S.learned = S.learned || []; _save(); }
@@ -2066,10 +2084,10 @@ V.leads = function(){ return `<div class="stack" style="gap:20px"><button class=
  <div class="card" id="llist" style="padding:4px 0"><p class="muted" style="padding:16px;margin:0">Loading…</p></div></div>`; };
 let PDFL = null, LSRC = "leads";
 async function loadLeads(force){ const box = document.getElementById("llist"); if (!box) return;
-  try { if (!PDFL || force) { const q = await db.collection(LSRC).orderBy("ts", "desc").limit(2000).get(); let paid = new Set(); if (LSRC === "trials") { try { paid = new Set((await db.collection("buyers").get()).docs.map(d => d.id)); } catch (_) {} } PDFL = q.docs.map(d => { const x = d.data(); return {name: x.name || "", email: x.email || d.id, t: x.ts && x.ts.toDate ? x.ts.toDate() : null, paid: paid.has(lc(x.email || d.id))}; }); }
+  try { if (!PDFL || force) { const q = await db.collection(LSRC).orderBy("ts", "desc").limit(2000).get(); let paid = new Set(); if (LSRC === "trials") { try { paid = new Set((await db.collection("buyers").get()).docs.map(d => d.id)); } catch (_) {} } PDFL = q.docs.map(d => { const x = d.data(); return {name: x.name || "", email: x.email || d.id, t: x.ts && x.ts.toDate ? x.ts.toDate() : null, paid: paid.has(lc(x.email || d.id)), commit: Number.isInteger(x.commit) ? x.commit : null}; }); }
     const s = lc((document.getElementById("lsearch") || {}).value), list = s ? PDFL.filter(x => lc(x.name + " " + x.email).includes(s)) : PDFL;
     const uniq = new Set(PDFL.map(x => x.email)).size; document.getElementById("lcount").textContent = uniq + (uniq === 1 ? " person" : " people");
-    const bx = document.getElementById("llist"); if (!bx) return; bx.innerHTML = list.length ? list.map(x => `<div class="item"><div class="t" style="font-size:15px;word-break:break-all">${esc(x.name || x.email)}${x.paid ? ` <span style="color:var(--teal);font-size:12px;font-weight:800">✓ Paid</span>` : ""}<small>${esc(x.email)}</small></div><span class="muted" style="font-size:12.5px;white-space:nowrap">${x.t ? x.t.toLocaleDateString("en-IN", {day: "numeric", month: "short"}) : ""}</span></div>`).join("") : `<p class="muted" style="padding:16px;margin:0">${s ? "No match." : "No signups yet."}</p>`;
+    const bx = document.getElementById("llist"); if (!bx) return; bx.innerHTML = list.length ? list.map(x => `<div class="item"><div class="t" style="font-size:15px;word-break:break-all">${x.name ? esc(x.name) : `<span style="color:var(--muted);font-weight:600">No name given</span>`}${x.paid ? ` <span style="color:var(--teal);font-size:12px;font-weight:800">✓ Paid</span>` : ""}${x.commit !== null && x.commit !== undefined ? ` <span class="cbadge">Commitment ${x.commit}/5</span>` : ""}<small>${esc(x.email)}</small></div><span class="muted" style="font-size:12.5px;white-space:nowrap">${x.t ? x.t.toLocaleDateString("en-IN", {day: "numeric", month: "short"}) : ""}</span></div>`).join("") : `<p class="muted" style="padding:16px;margin:0">${s ? "No match." : "No signups yet."}</p>`;
   } catch (e) { const bx2 = document.getElementById("llist"); if (bx2) bx2.innerHTML = `<p style="padding:16px;margin:0;color:var(--danger)">Couldn't load signups. Publish the new Firestore rules and check your internet.</p>`; } }
 { const _r2 = render; render = function(){ _r2(); if (view.name !== "leads") return;
   loadLeads(); const msg = () => document.getElementById("lmsg");
@@ -2077,7 +2095,7 @@ async function loadLeads(force){ const box = document.getElementById("llist"); i
   document.querySelectorAll("[data-lsrc]").forEach(b => b.onclick = () => { if (LSRC === b.dataset.lsrc) return; LSRC = b.dataset.lsrc; PDFL = null; render(); });
   document.getElementById("lcopy").onclick = async () => { const em = [...new Set((PDFL || []).map(x => x.email))]; if (!em.length) return;
     try { await navigator.clipboard.writeText(em.join(", ")); msg().textContent = em.length + " emails copied."; } catch (e) { msg().textContent = "Couldn't copy. Use Download CSV."; } };
-  document.getElementById("lcsv").onclick = () => { const rows = [["Name", "Email", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.t ? x.t.toISOString().slice(0, 10) : ""])];
+  document.getElementById("lcsv").onclick = () => { const rows = LSRC === "trials" ? [["Name", "Email", "Commitment (0-5)", "Paid", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.commit === null || x.commit === undefined ? "" : x.commit, x.paid ? "Yes" : "No", x.t ? x.t.toISOString().slice(0, 10) : ""])] : [["Name", "Email", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.t ? x.t.toISOString().slice(0, 10) : ""])];
     const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = (LSRC === "trials" ? "munajat-free-users.csv" : "munajat-lead-magnet.csv"); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 }; }
@@ -3265,7 +3283,8 @@ Object.assign(window.I18N_D = window.I18N_D || {}, {
  "Skip": ["Skip", "چھوڑیں"], "Enter Challenge": ["Challenge mein daakhil hon", "چیلنج میں داخل ہوں"], "How each manzil works": ["Har manzil kaise chalti hai", "ہر منزل کیسے چلتی ہے"], "Two levels, one goal": ["Do level, ek maqsad", "دو لیول، ایک مقصد"], "Your path to 80%": ["80% tak aapka raasta", "۸۰٪ تک آپ کا راستہ"], "Your analytics": ["Aapki progress", "آپ کی پیش رفت"], "You are at": ["Aap pahunch gaye", "آپ پہنچ گئے"], "of dua words understood": ["dua ke alfaaz samajh mein aaye", "دعا کے الفاظ سمجھ آئے"], "done": ["mukammal", "مکمل"], "Watch your understanding grow, manzil by manzil": ["Manzil ba manzil apni samajh badhte dekhiye", "منزل بہ منزل اپنی سمجھ بڑھتی دیکھیں"],
  "See them in duas": ["Duaon mein dekhiye", "دعاؤں میں دیکھیں"], "Each word inside the duas it comes from": ["Har lafz un duaon mein jahan woh aata hai", "ہر لفظ ان دعاؤں میں جہاں وہ آتا ہے"], "See all": ["Sab dekhiye", "سب دیکھیں"], "Block": ["Block", "حصہ"], "Block test": ["Block test", "حصے کا امتحان"], "Block complete, MashaAllah": ["Block mukammal, MashaAllah", "حصہ مکمل، ماشاءاللہ"], "Alhamdulillah, Safar complete": ["Alhamdulillah, Safar mukammal", "الحمدللہ، سفر مکمل"], "word blocks": ["lafzon ke block", "الفاظ کے حصے"], "Understand 80% of your duas in 10 blocks": ["10 block mein apni duaon ka 80% samjhiye", "۱۰ حصوں میں اپنی دعاؤں کا ۸۰٪ سمجھیں"], "10 minutes per manzil · 10 word blocks · 2 levels": ["Har manzil 10 minute · 10 block · 2 level", "ہر منزل ۱۰ منٹ · ۱۰ حصے · ۲ لیول"], "Your dua journey · 10 word blocks · 80% of dua words": ["Aapka dua safar · 10 block · duaon ke 80% alfaaz", "آپ کا دعا سفر · ۱۰ حصے · دعاؤں کے ۸۰٪ الفاظ"], "36-manzil challenge": ["36 manzilon ka challenge", "۳۶ منزلوں کا چیلنج"], "25-manzil challenge": ["25 manzilon ka challenge", "۲۵ منزلوں کا چیلنج"], "new words": ["naye alfaaz", "نئے الفاظ"],
  "Word": ["Lafz", "لفظ"], "of": ["mein se", "میں سے"],
- "MashaAllah, you've finished the free manzilein.": ["MashaAllah, aapne free manzilein poori kar leen.", "ماشاءاللہ، آپ نے مفت منزلیں مکمل کر لیں۔"], "Unlock all 10 blocks, 335 words and 80% of dua words.": ["Saare 10 block, 335 alfaaz aur duaon ke 80% alfaaz kholiye.", "تمام ۱۰ حصے، ۳۳۵ الفاظ اور دعاؤں کے ۸۰٪ الفاظ کھولیں۔"], "Lifetime access if you get certified within 3 months": ["3 mahine mein certificate le lein toh hamesha ke liye", "۳ مہینوں میں سرٹیفکیٹ لیں تو ہمیشہ کے لیے"], "Unlock now for ₹299": ["Abhi ₹299 mein kholiye", "ابھی ₹299 میں کھولیں"], "Founding price · first 20 members only": ["Founding price · sirf pehle 20 members", "بانی قیمت · صرف پہلے ۲۰ ممبرز"], "Pay with the same email you signed in with. Safar opens here by itself once your payment is confirmed.": ["Usi email se pay karein jisse login kiya hai. Payment confirm hote hi Safar yahin khud khul jaayega.", "اسی ای میل سے ادائیگی کریں جس سے لاگ ان کیا ہے۔ ادائیگی کی تصدیق ہوتے ہی سفر یہیں خود کھل جائے گا۔"], "Not now": ["Abhi nahi", "ابھی نہیں"],
+ "MashaAllah, you've finished the free manzilein.": ["MashaAllah, aapne free manzilein poori kar leen.", "ماشاءاللہ، آپ نے مفت منزلیں مکمل کر لیں۔"], "Unlock all 10 blocks, 335 words and 80% of dua words.": ["Saare 10 block, 335 alfaaz aur duaon ke 80% alfaaz kholiye.", "تمام ۱۰ حصے، ۳۳۵ الفاظ اور دعاؤں کے ۸۰٪ الفاظ کھولیں۔"], "Lifetime access if you get certified within 3 months": ["3 mahine mein certificate le lein toh hamesha ke liye", "۳ مہینوں میں سرٹیفکیٹ لیں تو ہمیشہ کے لیے"], "Unlock now for ₹299": ["Abhi ₹299 mein kholiye", "ابھی ₹299 میں کھولیں"], "Founding price · first 20 members only": ["Founding price · sirf pehle 20 members", "بانی قیمت · صرف پہلے ۲۰ ممبرز"], "Pay with the same email you signed in with. Everything opens here by itself once your payment is confirmed.": ["Usi email se pay karein jisse login kiya hai. Payment confirm hote hi sab kuch yahin khud khul jaayega.", "اسی ای میل سے ادائیگی کریں جس سے لاگ ان کیا ہے۔ ادائیگی کی تصدیق ہوتے ہی سب کچھ یہیں خود کھل جائے گا۔"], "Not now": ["Abhi nahi", "ابھی نہیں"],
+ "is part of full access": ["full access ka hissa hai", "مکمل رسائی کا حصہ ہے"], "Unlock every dua in the Library, all 10 Safar blocks and 80% of dua words.": ["Library ki har dua, Safar ke saare 10 block aur duaon ke 80% alfaaz kholiye.", "لائبریری کی ہر دعا، سفر کے تمام ۱۰ حصے اور دعاؤں کے ۸۰٪ الفاظ کھولیں۔"], "is waiting": ["intezaar kar rahi hai", "انتظار کر رہی ہے"],
  "Manzil complete": ["Manzil mukammal", "منزل مکمل"], "Level 1 complete. Alhamdulillah!": ["Level 1 mukammal. Alhamdulillah!", "لیول ۱ مکمل۔ الحمدللہ!"], "Finish the manzilein before this one first": ["Pehle is se pichhle manzilein poore karein", "پہلے اس سے پچھلی منزلیں مکمل کریں"], "Leave this manzil? Your progress in it will be lost.": ["Manzil chhodna hai? Is ki progress mit jaayegi.", "منزل چھوڑنا ہے؟ اس کی پیش رفت ضائع ہو جائے گی۔"], "Leave": ["Chhodein", "چھوڑیں"], "Top level": ["Sab se ooncha level", "سب سے اونچا لیول"], "Tap the chest": ["Sandooq tap karein", "صندوق دبائیں"],
  "XP earned": ["XP mila", "XP ملا"], "Streak": ["Streak", "تسلسل"], "Accuracy": ["Sahi jawab", "درستگی"],
  "Set as wallpaper": ["Wallpaper lagaayein", "وال پیپر لگائیں"], "Back to the map": ["Map par wapas", "نقشے پر واپس"],
@@ -3528,17 +3547,17 @@ function build(day) {
 window.__safarR = () => R;
 const PAYURL = "https://tagmango.com/web/checkout/6b26d83c863049fafe8fc0f0";
 const isTrial = () => !!(window.mjTrial && window.mjTrial());
-function payPop(day) {
- gpop(`<div style="text-align:center"><div style="font-size:44px;line-height:1">🔓</div><h2 class="gh1" style="font-size:28px;margin:8px 0 6px">Manzil ${day} is waiting</h2>
- <p class="gsub" style="font-size:15px;line-height:1.5;margin:0 0 14px"><span>MashaAllah, you've finished the free manzilein.</span> <span>Unlock all 10 blocks, 335 words and 80% of dua words.</span></p>
+function payPop(day, what) {
+ gpop(`<div style="text-align:center"><div style="font-size:44px;line-height:1">🔓</div><h2 class="gh1" style="font-size:28px;margin:8px 0 6px">${what ? `<span>${e(what)}</span> <span>is part of full access</span>` : `<span>Manzil</span> ${day} <span>is waiting</span>`}</h2>
+ <p class="gsub" style="font-size:15px;line-height:1.5;margin:0 0 14px">${what ? `<span>Unlock every dua in the Library, all 10 Safar blocks and 80% of dua words.</span>` : `<span>MashaAllah, you've finished the free manzilein.</span> <span>Unlock all 10 blocks, 335 words and 80% of dua words.</span>`}</p>
  <div style="font:800 34px Manrope,sans-serif;color:#f4d98b">₹299 <s style="font-size:16px;color:var(--mut);font-weight:700">₹499</s></div>
  <div style="color:#7fd6c9;font:800 13px Manrope,sans-serif;margin-top:2px"><span>Founding price · first 20 members only</span></div>
  <div class="gsub" style="margin:2px 0 16px"><span>Lifetime access if you get certified within 3 months</span></div>
  <a class="gbtn" href="${PAYURL}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">Unlock now for ₹299</a>
- <p class="gsub" style="font-size:13px;line-height:1.5;margin:12px 0 0"><span>Pay with the same email you signed in with. Safar opens here by itself once your payment is confirmed.</span></p>
+ <p class="gsub" style="font-size:13px;line-height:1.5;margin:12px 0 0"><span>Pay with the same email you signed in with. Everything opens here by itself once your payment is confirmed.</span></p>
  <button class="gbtn2" data-gpx="1" style="margin:10px auto 0;width:100%">Not now</button></div>`, "paypop");
  if (window.i18nApply) i18nApply(); }
-window.safarPay = () => payPop(3);
+window.safarPay = () => payPop(3); window.mjPay = what => payPop(0, what);
 function play(day) { if (day > 2 && !G().done[day] && isTrial()) return payPop(day); R = {day, steps: build(day), i: 0, xp: 0, right: 0, total: 0, practice: !!G().done[day]}; go("gplay", {day}); }
 function shell(title, sub, inner) {
  const p = $("gplay"); if (!p) return;

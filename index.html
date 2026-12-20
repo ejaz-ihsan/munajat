@@ -567,10 +567,12 @@ html.ui-ur body{font-family:var(--ui),"Noto Naskh Arabic","Noto Nastaliq Urdu",s
 .zkb{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:170px;padding:14px 30px;border-radius:999px;border:2.5px solid #ef5350;background:color-mix(in srgb,#ef5350 8%,var(--surface));color:#ef5350;font:inherit;font-size:24px;font-weight:800;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.zkb svg{width:24px;height:24px;fill:currentColor}.zkb.done{border-color:#22c55e;color:#22c55e;background:color-mix(in srgb,#22c55e 12%,var(--surface))}.zkb.done svg{fill:none}.zkb.bump{animation:zkbump .18s}@keyframes zkbump{50%{transform:scale(.94)}}
 .zkr{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;font-weight:700}.zkr svg{width:14px;height:14px}
 .newask{position:fixed;inset:0;z-index:9999;background:rgba(4,10,9,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}.newask-card{width:min(100%,360px);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 22px 20px;text-align:center;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.45)}.newask-ic{font-size:40px;line-height:1}.newask-card h2{margin:4px 0 0;font:600 26px var(--display);color:var(--fg)}.newask-card p{margin:0 0 8px;color:var(--muted);font-size:16px}.newask-card .primary{width:100%}.newask-no{border:1px solid var(--line)!important;padding:13px!important;width:100%;font-weight:700}
-.commitq{display:flex;flex-direction:column;gap:8px;margin:2px 0}.commitl{font-weight:700;font-size:15px;color:var(--fg)}.commitr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.commitb{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:800 17px var(--ui);cursor:pointer}.commitb.on{background:var(--accent);color:var(--accent-ink,#1a1406);border-color:var(--accent)}.commitk{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600}.cbadge{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--accent);font-size:11.5px;font-weight:800;vertical-align:middle}
+.commitq{display:flex;flex-direction:column;gap:8px;margin:2px 0}.commitl{font-weight:700;font-size:15px;color:var(--fg)}.commitr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.commitb{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:800 17px var(--ui);cursor:pointer}.commitb.on{background:var(--accent);color:var(--accent-ink,#1a1406);border-color:var(--accent)}.commitk{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600}.pbadge{color:var(--teal)!important}.cbadge{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--accent);font-size:11.5px;font-weight:800;vertical-align:middle}
+.instbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:340px;margin:14px auto 0;padding:13px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:800 15px var(--ui);cursor:pointer}.instlink{margin-top:4px;background:none;border:0;color:var(--teal);font:700 14px var(--ui);cursor:pointer;padding:6px}.inststeps{text-align:left;margin:0 0 6px;padding-left:22px;color:var(--fg);line-height:1.6;font-size:15px}.inststeps li{margin:4px 0}
 </style>
 
 <script src="i18n.js"></script>
+<script>window.__bip=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;var b=document.getElementById("instbtn");if(b)b.hidden=false;});window.addEventListener("appinstalled",function(){window.__bip=null;var b=document.getElementById("instbtn");if(b)b.hidden=true;});</script>
 <script>/* keep the installed app in portrait */try{if(matchMedia("(display-mode: standalone)").matches&&screen.orientation&&screen.orientation.lock)screen.orientation.lock("portrait").catch(()=>{})}catch(e){}</script>
 <style id="rotlock">#rotmsg{display:none}@media (orientation:landscape) and (max-height:520px){#rotmsg{display:flex;position:fixed;inset:0;z-index:2147483647;background:#0b1714;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:600 17px/1.4 system-ui,sans-serif;text-align:center;padding:24px}#rotmsg svg{width:64px;height:64px;animation:rotph 1.6s ease-in-out infinite}body>*:not(#rotmsg){visibility:hidden}}@keyframes rotph{0%,30%{transform:rotate(90deg)}70%,100%{transform:rotate(0)}}</style>
 </head>
@@ -1614,13 +1616,27 @@ function authShell(inner){ window.__locked = true; document.getElementById("tabb
   <img src="icon-192.png" alt="Munajat" width="92" height="92" style="width:92px;height:92px;border-radius:22px;border:1px solid rgba(227,183,104,.35);box-shadow:0 6px 20px rgba(0,0,0,.18)">
   <div><h1 class="big" style="margin:0">Munajat</h1><p style="margin:6px 0 0;font-family:'Shantell Sans',cursive;font-size:17px;font-weight:500;color:var(--accent)">A Private conversation with Allah</p></div>${inner}</div>`; icons(); }
 let authMode = "login";
+function isStandalone(){ try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch (_) { return false; } }
+function installHelp(){
+  const ua = navigator.userAgent || "", inApp = /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Line\//i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (!inApp && window.__bip) { const e = window.__bip; e.prompt(); (e.userChoice || Promise.resolve()).then(() => { window.__bip = null; }); return; }
+  const steps = inApp
+    ? [`Tap the <b>⋯</b> menu at the top right`, ios ? `Choose <b>Open in external browser</b> (Safari)` : `Choose <b>Open in Chrome</b> or <b>Open in browser</b>`, `Then tap <b>Install as app</b> again`]
+    : ios ? [`Open this page in <b>Safari</b>`, `Tap the <b>Share</b> button ⬆︎ at the bottom`, `Choose <b>Add to Home Screen</b>, then <b>Add</b>`]
+    : [`Tap the browser menu <b>⋮</b> at the top right`, `Choose <b>Install app</b> or <b>Add to Home screen</b>`, `Tap <b>Install</b>`];
+  const d = document.createElement("div"); d.className = "newask"; d.id = "insthelp";
+  d.innerHTML = `<div class="newask-card" role="dialog" aria-modal="true" aria-labelledby="insth"><div class="newask-ic">📲</div><h2 id="insth">Install Munajat</h2><p>${inApp ? "Instagram's browser can't install apps. Open this page in your phone's browser first:" : "Add Munajat to your home screen, like a normal app:"}</p><ol class="inststeps">${steps.map(s => `<li>${s}</li>`).join("")}</ol><button class="pill newask-no" data-insclose="1">OK</button></div>`;
+  document.body.appendChild(d);
+  d.addEventListener("click", e => { if (e.target === d || e.target.closest("[data-insclose]")) d.remove(); });
+  if (window.i18nApply) i18nApply();
+}
 function newUserAsk(){
   let done = false; try { done = localStorage.getItem("mj_newask") === "1"; } catch (_) {}
   if (done || document.getElementById("newask")) return;
   const d = document.createElement("div"); d.id = "newask"; d.className = "newask";
-  d.innerHTML = `<div class="newask-card" role="dialog" aria-modal="true" aria-labelledby="newaskt"><div class="newask-ic">🌙</div><h2 id="newaskt">Assalamu Alaikum!</h2><p>Are you new to Munajat?</p><button class="primary" data-newask="create">Yes, I'm new</button><button class="pill newask-no" data-newask="login">No, I have an account</button></div>`;
+  d.innerHTML = `<div class="newask-card" role="dialog" aria-modal="true" aria-labelledby="newaskt"><div class="newask-ic">🌙</div><h2 id="newaskt">Assalamu Alaikum!</h2><p>Are you new to Munajat?</p><button class="primary" data-newask="create">Yes, I'm new</button><button class="pill newask-no" data-newask="login">No, I have an account</button>${isStandalone() ? "" : `<button class="instlink" type="button" data-newinst="1">📲 Install as app</button>`}</div>`;
   document.body.appendChild(d);
-  d.addEventListener("click", e => { const b = e.target.closest("[data-newask]"); if (!b) return; try { localStorage.setItem("mj_newask", "1"); } catch (_) {} d.remove(); authMode = b.dataset.newask; showGate(); });
+  d.addEventListener("click", e => { if (e.target.closest("[data-newinst]")) return installHelp(); const b = e.target.closest("[data-newask]"); if (!b) return; try { localStorage.setItem("mj_newask", "1"); } catch (_) {} d.remove(); authMode = b.dataset.newask; showGate(); });
   if (window.i18nApply) i18nApply();
 }
 function showGate(msg){
@@ -1638,7 +1654,9 @@ function showGate(msg){
    ${m !== "login" ? `<button class="pill" style="border:0" data-auth="login">I have an account · Log in</button>` : ""}
    ${m !== "create" ? `<button class="pill" style="border:0" data-auth="create">New here? Create account</button>` : ""}
    ${m === "login" ? `<button class="pill" style="border:0;color:var(--muted)" data-auth="forgot">Forgot password?</button>` : ""}
-  </div>`);
+  </div>
+  ${!forgot && !isStandalone() ? `<button class="instbtn" id="instbtn" type="button" data-install="1"><span aria-hidden="true">📲</span> <span>Install as app</span></button>` : ""}`);
+  { const ib = document.getElementById("instbtn"); if (ib) ib.onclick = installHelp; }
   if (!msg) newUserAsk();
   let commitV = null;
   document.querySelectorAll(".commitb").forEach(b => b.onclick = () => { commitV = +b.dataset.commit; document.querySelectorAll(".commitb").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on ? "true" : "false"); }); const o = document.getElementById("gerr"); if (o && o.dataset.commit) { o.textContent = ""; delete o.dataset.commit; } });
@@ -1674,6 +1692,7 @@ function showNotBuyer(user){
 }
 /* Access is live: if the admin removes a buyer's email, that person is locked out at once (or the moment the app reconnects / is reopened). */
 let BUYER_UNSUB = null; let TRIAL = false; window.mjTrial = () => TRIAL;
+window.mjProgress = n => { try { if (!TRIAL || !USER || !USER.email) return; const em = lc(USER.email); n = Math.max(0, Math.min(100, n | 0)); db.collection("trials").doc(em).set({email: em, done: n, ts: firebase.firestore.FieldValue.serverTimestamp()}, {merge: true}).catch(() => {}); } catch (_) {} };
 function lockOut(user) { if (BUYER_UNSUB) { try { BUYER_UNSUB(); } catch (_) {} BUYER_UNSUB = null; }
   USER = null; clearTimeout(syncT); try { localStorage.removeItem("munajat-ok"); localStorage.removeItem("munajat-okt"); } catch (_) {}
   try { close(); } catch (_) {} stack = []; showNotBuyer(user); }
@@ -1686,7 +1705,7 @@ async function afterLogin(user){
   if (!user.emailVerified) return showVerify(user);
   const email = lc(user.email); IS_ADMIN = email === ADMIN_EMAIL;
   try {
-    TRIAL = false; if (!IS_ADMIN) { const b = await db.collection("buyers").doc(email).get(); if (!b.exists) { TRIAL = true; try { if (!user.displayName && S.name) { try { user.updateProfile({displayName: String(S.name).slice(0, 40)}).catch(() => {}); } catch (_) {} } const tnm = (user.displayName || S.name || "").trim().slice(0, 40), tref = db.collection("trials").doc(email), tts = firebase.firestore.FieldValue.serverTimestamp(); const trow = {email, ts: tts}; if (tnm) trow.name = tnm; if (Number.isInteger(S.commit) && S.commit >= 0 && S.commit <= 5) trow.commit = S.commit; tref.set(trow, {merge: true}).catch(() => tref.set({...trow, name: trow.name || ""}, {merge: true})).catch(() => {}); } catch (_) {} } }
+    TRIAL = false; if (!IS_ADMIN) { const b = await db.collection("buyers").doc(email).get(); if (!b.exists) { TRIAL = true; try { if (!user.displayName && S.name) { try { user.updateProfile({displayName: String(S.name).slice(0, 40)}).catch(() => {}); } catch (_) {} } const tnm = (user.displayName || S.name || "").trim().slice(0, 40), tref = db.collection("trials").doc(email), tts = firebase.firestore.FieldValue.serverTimestamp(); const trow = {email, ts: tts}; if (tnm) trow.name = tnm; try { const gd = (S.game && S.game.done) ? Object.keys(S.game.done).length : 0; trow.done = Math.min(100, gd); } catch (_) {} if (Number.isInteger(S.commit) && S.commit >= 0 && S.commit <= 5) trow.commit = S.commit; tref.set(trow, {merge: true}).catch(() => tref.set({...trow, name: trow.name || ""}, {merge: true})).catch(() => {}); } catch (_) {} } }
     USER = user;
     let snap = null; try { snap = await db.collection("users").doc(user.uid).get(); } catch (e) { if (!TRIAL) throw e; }
     if (snap && snap.exists && snap.data().state) { const nm = S.name; const lc = S.loc; S = Object.assign(structuredClone(DEF), JSON.parse(snap.data().state)); if (!S.name && nm) S.name = nm; if (lc) S.loc = lc; S.checks = S.checks || {}; S.learned = S.learned || []; _save(); }
@@ -2084,10 +2103,10 @@ V.leads = function(){ return `<div class="stack" style="gap:20px"><button class=
  <div class="card" id="llist" style="padding:4px 0"><p class="muted" style="padding:16px;margin:0">Loading…</p></div></div>`; };
 let PDFL = null, LSRC = "leads";
 async function loadLeads(force){ const box = document.getElementById("llist"); if (!box) return;
-  try { if (!PDFL || force) { const q = await db.collection(LSRC).orderBy("ts", "desc").limit(2000).get(); let paid = new Set(); if (LSRC === "trials") { try { paid = new Set((await db.collection("buyers").get()).docs.map(d => d.id)); } catch (_) {} } PDFL = q.docs.map(d => { const x = d.data(); return {name: x.name || "", email: x.email || d.id, t: x.ts && x.ts.toDate ? x.ts.toDate() : null, paid: paid.has(lc(x.email || d.id)), commit: Number.isInteger(x.commit) ? x.commit : null}; }); }
+  try { if (!PDFL || force) { const q = await db.collection(LSRC).orderBy("ts", "desc").limit(2000).get(); let paid = new Set(); if (LSRC === "trials") { try { paid = new Set((await db.collection("buyers").get()).docs.map(d => d.id)); } catch (_) {} } PDFL = q.docs.map(d => { const x = d.data(); return {name: x.name || "", email: x.email || d.id, t: x.ts && x.ts.toDate ? x.ts.toDate() : null, paid: paid.has(lc(x.email || d.id)), commit: Number.isInteger(x.commit) ? x.commit : null, done: Number.isInteger(x.done) ? x.done : null}; }); }
     const s = lc((document.getElementById("lsearch") || {}).value), list = s ? PDFL.filter(x => lc(x.name + " " + x.email).includes(s)) : PDFL;
     const uniq = new Set(PDFL.map(x => x.email)).size; document.getElementById("lcount").textContent = uniq + (uniq === 1 ? " person" : " people");
-    const bx = document.getElementById("llist"); if (!bx) return; bx.innerHTML = list.length ? list.map(x => `<div class="item"><div class="t" style="font-size:15px;word-break:break-all">${x.name ? esc(x.name) : `<span style="color:var(--muted);font-weight:600">No name given</span>`}${x.paid ? ` <span style="color:var(--teal);font-size:12px;font-weight:800">✓ Paid</span>` : ""}${x.commit !== null && x.commit !== undefined ? ` <span class="cbadge">Commitment ${x.commit}/5</span>` : ""}<small>${esc(x.email)}</small></div><span class="muted" style="font-size:12.5px;white-space:nowrap">${x.t ? x.t.toLocaleDateString("en-IN", {day: "numeric", month: "short"}) : ""}</span></div>`).join("") : `<p class="muted" style="padding:16px;margin:0">${s ? "No match." : "No signups yet."}</p>`;
+    const bx = document.getElementById("llist"); if (!bx) return; bx.innerHTML = list.length ? list.map(x => `<div class="item"><div class="t" style="font-size:15px;word-break:break-all">${x.name ? esc(x.name) : `<span style="color:var(--muted);font-weight:600">No name given</span>`}${x.paid ? ` <span style="color:var(--teal);font-size:12px;font-weight:800">✓ Paid</span>` : ""}${x.commit !== null && x.commit !== undefined ? ` <span class="cbadge">Commitment ${x.commit}/5</span>` : ""}${LSRC === "trials" ? ` <span class="cbadge pbadge">${x.done ? `Manzilein done: ${x.done}` : "Not played yet"}</span>` : ""}<small>${esc(x.email)}</small></div><span class="muted" style="font-size:12.5px;white-space:nowrap">${x.t ? x.t.toLocaleDateString("en-IN", {day: "numeric", month: "short"}) : ""}</span></div>`).join("") : `<p class="muted" style="padding:16px;margin:0">${s ? "No match." : "No signups yet."}</p>`;
   } catch (e) { const bx2 = document.getElementById("llist"); if (bx2) bx2.innerHTML = `<p style="padding:16px;margin:0;color:var(--danger)">Couldn't load signups. Publish the new Firestore rules and check your internet.</p>`; } }
 { const _r2 = render; render = function(){ _r2(); if (view.name !== "leads") return;
   loadLeads(); const msg = () => document.getElementById("lmsg");
@@ -2095,7 +2114,7 @@ async function loadLeads(force){ const box = document.getElementById("llist"); i
   document.querySelectorAll("[data-lsrc]").forEach(b => b.onclick = () => { if (LSRC === b.dataset.lsrc) return; LSRC = b.dataset.lsrc; PDFL = null; render(); });
   document.getElementById("lcopy").onclick = async () => { const em = [...new Set((PDFL || []).map(x => x.email))]; if (!em.length) return;
     try { await navigator.clipboard.writeText(em.join(", ")); msg().textContent = em.length + " emails copied."; } catch (e) { msg().textContent = "Couldn't copy. Use Download CSV."; } };
-  document.getElementById("lcsv").onclick = () => { const rows = LSRC === "trials" ? [["Name", "Email", "Commitment (0-5)", "Paid", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.commit === null || x.commit === undefined ? "" : x.commit, x.paid ? "Yes" : "No", x.t ? x.t.toISOString().slice(0, 10) : ""])] : [["Name", "Email", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.t ? x.t.toISOString().slice(0, 10) : ""])];
+  document.getElementById("lcsv").onclick = () => { const rows = LSRC === "trials" ? [["Name", "Email", "Commitment (0-5)", "Manzilein done", "Paid", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.commit === null || x.commit === undefined ? "" : x.commit, x.done || 0, x.paid ? "Yes" : "No", x.t ? x.t.toISOString().slice(0, 10) : ""])] : [["Name", "Email", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.t ? x.t.toISOString().slice(0, 10) : ""])];
     const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = (LSRC === "trials" ? "munajat-free-users.csv" : "munajat-lead-magnet.csv"); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 }; }
@@ -3371,7 +3390,7 @@ function lvl(xp) { let i = 0; while (i < LV.length - 1 && xp >= LV[i + 1][0]) i+
  return {i, name: LV[i][1], next: LV[i + 1] ? LV[i + 1][1] : "", need: b - xp, p: b > a ? Math.min(100, (xp - a) / (b - a) * 100) : 100}; }
 function nextDay() { const g = G(); let n = 1; while (g.done[n] && n < NT) n++; return g.done[n] ? NT + 1 : n; }
 window.safarStats = () => ({g: G(), nd: nextDay(), pct: DPCT, nt: NT, n1: N1});
-function canPlayNew() { return G().newDate !== today() || (() => { try { return IS_ADMIN; } catch (x) { return false; } })(); }
+function canPlayNew() { if (window.mjTrial && window.mjTrial()) return true; return G().newDate !== today() || (() => { try { return IS_ADMIN; } catch (x) { return false; } })(); }
 const ICO = {
  fire: '<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M8 0c1 4 7 6 7 11a7 7 0 0 1-14 0c0-3 2-4 3-6 1 2 1 3 2 3C6 5 6 2 8 0z" fill="#ffb03a"/><path d="M8 9c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z" fill="#ffe08a"/></svg>',
  heart: '<svg viewBox="0 0 16 15" aria-hidden="true"><path d="M8 15 1.5 8.3A4 4 0 0 1 8 3a4 4 0 0 1 6.5 5.3z" fill="#ff7a66"/></svg>',
@@ -3891,7 +3910,7 @@ function finish() {
   g.last = t; if (g.streak % 7 === 0) g.shields++; }
  let gained = 0;
  if (!R.practice) { gained = R.xp + Math.min(5 * g.streak, 50); g.xp += gained; g.log = g.log || {}; g.log[t] = (g.log[t] || 0) + gained; g.done[R.day] = {xp: gained, acc, date: t}; g.newDate = t; x.words.forEach(w => g.cards[w[0]] = 1); if (window.pushResched) setTimeout(window.pushResched, 500); }
- R.gained = gained; save(); }
+ R.gained = gained; save(); if (window.mjProgress) try { window.mjProgress(Object.keys(g.done).length); } catch (_) {} }
  const gained = R.gained, acc = R.acc;
  const p = $("gplay"); if (!p) return;
  const HL = ["Alhamdulillah, another step", "MashaAllah, well done", "Your heart is learning", "Small steps, loved by Allah", "Keep walking, keep growing"];

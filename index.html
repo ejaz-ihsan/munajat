@@ -1692,11 +1692,16 @@ function showNotBuyer(user){
 }
 /* Access is live: if the admin removes a buyer's email, that person is locked out at once (or the moment the app reconnects / is reopened). */
 let BUYER_UNSUB = null; let TRIAL = false; window.mjTrial = () => TRIAL;
+/* Bonus: these free users (stored only as SHA-256 hashes, no emails in code) get Safar Manzil 1-5 free instead of 1-2. */
+const FREE5 = new Set(["03c700f78060f94e3689227bc10714fc2134d8ec0f1055433675c361f4df4c62", "046ac61d4f7bb060b1281f681a1899a5f4be73d4b224beb21da3fb974241ddb6", "0b9e5f53f8a9df12829ff94322256d9721dbdb7b99708aa2f4d62fbcf279d500", "1a606a6ba48d2cb19323dd58ab630c04dea53a3b5c0482eef585d3e5c5527100", "20081ffcf0f9a8623dfbe4876adcb4f05a3345c7f8500cd0a5fdae4f487ccdce", "2aa6d5f7022417ca0906d673acdbb690de331d16976c66ebfab560f2c6300198", "3380caea054a95efc214b13efa884439ee6b1cd09f36d254ab5e5c2afbf2958c", "4e11fa3d45218fe2fffa1c31661801d1cd6f878efa390d88820ccd456c936df5", "59f2856b9b292b2f9041db10409b8a068d4d688677d5f654fcfa31e3d0268d6d", "606962679652ffc507d4f3d5bb670c45c086d6cb08b8fcc7c90c8ab390ece826", "60e1a24698ebf9ebfd494cd673f7dec37b5711f639795cb1fafa185a9ffdf30d", "63b12ad5eefa40b76c3b9d89669cdac0a206605cd1c50c404f49568be3fabe61", "7ae9fcc097a07a2f162a9c9fbd02f489f8fcfa6fd7bb3f942200b8692198590e", "7ee4a6a21a8c969d2f031478a66fdc1f2e566b2848ed79791d96308848a83a40", "81e691050055799468537d9c0ed08183d6971d4410d9004aae4f9a8d0d43b4a8", "84bfe6f77eb7aaa5bfa730fb306c45ecc0baf66deba506017fae11c8b9d84040", "998e9c93f98d9489b4fabb44c6ba6a43a3b4b88c64ce258a56334428994c7493", "9efa162446b52c49fdfd2ca839be25bba5c6ec7924e129ce4a80693f136fff74", "a1b0e1672039bf93f5760cba0868d93b8aa2da784a470cce596abc07bc4f68fc", "a803c29bd3b28bbbe92e2cf1a8be2764941a8ba67f7d86649d9f07621ce387b2", "a93052d6db55093b8e3fab4e7524788ac443824079742726688b43b814803754", "b822c6942a2431e0fbfc940dcb3dc204356ff71719959eaa55f2c7bce42e75c7", "b852a7071948733f8c8e522d8eb276863bd14256f3415a89aa8dcab5783b9596", "b8d9cede48b1f5313577188c499fd454d939d05058b06699cac33795888753fe", "cfdc5b8f2fa1f53240c28462d8b82f5cf6883c069735e044a0d47a64ffb386ae", "cfe5c1b6fec362037176492fdc9dfa4c99ed0a647e8dd21e3ba99e33eaab22a4", "d156f62483c3513b404b48c5fc59d55f67f482118e492fbb3c7220de8257a4db", "d6ebf6d93a6b01b03ebaac84cf1f65a863f8a2c6aedd848d8d139081a3813c19", "e7729f4693b3095d3cf814b24bab06ba230b216d85b8a5dc1120890246f78d83", "fc78a4b00ca0bde72a1d77c8c892bd997e12e92d102cbdb8f77b8e71d422facc", "fd1c1aa5038c74c9d7c1a71ac5de8891dcc8889b337be1e261510a6055311fdb"]);
+let FREEN = 2; window.mjFreeN = () => FREEN;
+async function setFreeN(email) { try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(lc(email))); const h = Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join(''); const n = FREE5.has(h) ? 5 : 2; if (n !== FREEN) { FREEN = n; try { render(); } catch (_) {} } } catch (_) {} }
+
 window.mjProgress = n => { try { if (!TRIAL || !USER || !USER.email) return; const em = lc(USER.email); n = Math.max(0, Math.min(100, n | 0)); db.collection("trials").doc(em).set({email: em, done: n, ts: firebase.firestore.FieldValue.serverTimestamp()}, {merge: true}).catch(() => {}); } catch (_) {} };
 function lockOut(user) { if (BUYER_UNSUB) { try { BUYER_UNSUB(); } catch (_) {} BUYER_UNSUB = null; }
   USER = null; clearTimeout(syncT); try { localStorage.removeItem("munajat-ok"); localStorage.removeItem("munajat-okt"); } catch (_) {}
   try { close(); } catch (_) {} stack = []; showNotBuyer(user); }
-function watchBuyer(user, email) { if (BUYER_UNSUB) { try { BUYER_UNSUB(); } catch (_) {} }
+function watchBuyer(user, email) { setFreeN(email); if (BUYER_UNSUB) { try { BUYER_UNSUB(); } catch (_) {} }
   BUYER_UNSUB = db.collection("buyers").doc(email).onSnapshot({includeMetadataChanges:false}, d => { if (d.metadata.fromCache) return; const was = TRIAL; TRIAL = !d.exists; if (was !== TRIAL) { if (!TRIAL) toast("Full access unlocked. JazakAllah khair!"); render(); } }, e => {}); }
 document.addEventListener("visibilitychange", async () => { if (document.visibilityState !== "visible" || !USER || IS_ADMIN) return; const u = USER;
   try { const d = await db.collection("buyers").doc(lc(u.email)).get({source:"server"}); const was = TRIAL; TRIAL = !d.exists; if (was !== TRIAL) render(); if (d.exists) try { localStorage.setItem("munajat-okt", String(Date.now())); } catch (_) {} }
@@ -3534,7 +3539,7 @@ V.game = function () {
   html += `<div class="gwk"><span>Block</span> ${bk + 1} · ${e(ds[0].w[li])}</div><div class="gpath">`;
   ds.forEach(x => { const d = +x.d, done = !!g.done[d], now = d === nd, lock = !done && !now, boss = isBoss(d);
    const cls = ["gnode", done ? "gdone" : "", now ? "gnow" : "", lock ? "glock" : "", boss ? "gboss" : ""].join(" ");
-   const mark = done ? "✓" : (d > 2 && isTrial()) ? "🔒" : boss ? "♛" : d;
+   const mark = done ? "✓" : (d > FREEN_G() && isTrial()) ? "🔒" : boss ? "♛" : d;
    const sub = done ? `${g.done[d].xp} XP · ${g.done[d].acc}%` : `${x.words.length} <span>new words</span>${boss ? " · <span>Block test</span>" : ""}`;
    html += `<button class="${cls}" data-g="${lock ? "locked" : "play"}" data-day="${d}"><span class="gdot">${mark}</span><span><span class="gnt" style="display:block"><span>Manzil</span> ${d}</span><span class="gns" style="display:block;color:#e8dcbc">${x.words.slice(0, 3).map(w => w[0]).join(" · ")}</span><span class="gns">${sub}</span></span></button>`;
   });
@@ -3581,7 +3586,7 @@ function build(day) {
 }
 window.__safarR = () => R;
 const PAYURL = "https://tagmango.com/web/checkout/6b26d83c863049fafe8fc0f0";
-const isTrial = () => !!(window.mjTrial && window.mjTrial());
+const isTrial = () => !!(window.mjTrial && window.mjTrial()); const FREEN_G = () => (window.mjFreeN ? window.mjFreeN() : 2);
 function payPop(day, what) {
  gpop(`<div style="text-align:center"><div style="font-size:44px;line-height:1">🔓</div><h2 class="gh1" style="font-size:28px;margin:8px 0 6px">${what ? `<span>${e(what)}</span> <span>is part of full access</span>` : `<span>Manzil</span> ${day} <span>is waiting</span>`}</h2>
  <p class="gsub" style="font-size:15px;line-height:1.5;margin:0 0 14px">${what ? `<span>Unlock every dua in the Library, all 10 Safar blocks and 80% of dua words.</span>` : `<span>MashaAllah, you've finished the free manzilein.</span> <span>Unlock all 10 blocks, 335 words and 80% of dua words.</span>`}</p>
@@ -3593,7 +3598,7 @@ function payPop(day, what) {
  <button class="gbtn2" data-gpx="1" style="margin:10px auto 0;width:100%">Not now</button></div>`, "paypop");
  if (window.i18nApply) i18nApply(); }
 window.safarPay = () => payPop(3); window.mjPay = what => payPop(0, what);
-function play(day) { if (day > 2 && !G().done[day] && isTrial()) return payPop(day); R = {day, steps: build(day), i: 0, xp: 0, right: 0, total: 0, practice: !!G().done[day]}; go("gplay", {day}); }
+function play(day) { if (day > FREEN_G() && !G().done[day] && isTrial()) return payPop(day); R = {day, steps: build(day), i: 0, xp: 0, right: 0, total: 0, practice: !!G().done[day]}; go("gplay", {day}); }
 function shell(title, sub, inner) {
  const p = $("gplay"); if (!p) return;
  p.innerHTML = `<div class="gtop"><button class="gx" data-g="quit" aria-label="Close">${ICO.close}</button><div class="gprog">${R.steps.map((s, i) => `<i class="${i < R.i ? "on" : ""}"></i>`).join("")}</div><span class="ghearts">${ICO.heart.replace("<svg", '<svg width="16" height="15"')}<span id="ghe">${R.hearts}</span></span></div>

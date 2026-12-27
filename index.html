@@ -569,6 +569,7 @@ html.ui-ur body{font-family:var(--ui),"Noto Naskh Arabic","Noto Nastaliq Urdu",s
 .newask{position:fixed;inset:0;z-index:9999;background:rgba(4,10,9,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}.newask-card{width:min(100%,360px);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 22px 20px;text-align:center;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.45)}.newask-ic{font-size:40px;line-height:1}.newask-card h2{margin:4px 0 0;font:600 26px var(--display);color:var(--fg)}.newask-card p{margin:0 0 8px;color:var(--muted);font-size:16px}.newask-card .primary{width:100%}.newask-no{border:1px solid var(--line)!important;padding:13px!important;width:100%;font-weight:700}
 .commitq{display:flex;flex-direction:column;gap:8px;margin:2px 0}.commitl{font-weight:700;font-size:15px;color:var(--fg)}.commitr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.commitb{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:800 17px var(--ui);cursor:pointer}.commitb.on{background:var(--accent);color:var(--accent-ink,#1a1406);border-color:var(--accent)}.commitk{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600}.pbadge{color:var(--teal)!important}.cbadge{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--accent);font-size:11.5px;font-weight:800;vertical-align:middle}
 .instbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:340px;margin:14px auto 0;padding:13px;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--accent);font:800 15px var(--ui);cursor:pointer}.instlink{margin-top:4px;background:none;border:0;color:var(--teal);font:700 14px var(--ui);cursor:pointer;padding:6px}.inststeps{text-align:left;margin:0 0 6px;padding-left:22px;color:var(--fg);line-height:1.6;font-size:15px}.inststeps li{margin:4px 0}
+.phrow{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px}.phrow .phcc{padding-left:10px;padding-right:6px}.waok{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--muted);font-weight:600;cursor:pointer}.waok input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal);flex:none}
 </style>
 
 <script src="i18n.js"></script>
@@ -1085,12 +1086,12 @@ account(){const sw=(k)=>`<button class="switch ${S[k]?"on":""}" data-switch="${k
 function catBtn(c){return `<button class="cat" data-cat="${c.id}">${lockMark(c.id)}<div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}</span>${ic("chevron-right","class='chev'")}</button>`}
 const PAGES = {
  help:["Help & Support",`<h3>Dashboard</h3><p>Shows your Safar progress (how much of the dua words you now understand, XP, streak, word cards and manzilein completed), the next prayer, <b>Describe it</b> to find duas for your situation, and your tools: Salah, Qur'an, Qibla, Tasbih, 99 Names, Zakat, Calendar, Challenges and Favorites.</p><h3>Library</h3><p>Pick a topic. Each topic has three tabs: <b>Allah's Names</b> to call on first, the <b>Duas</b> grouped by situation, and <b>Motivation</b> with ayahs and hadith. You can also search for any situation.</p><h3>Describe it</h3><p>On the Dashboard, write how you feel in your own words, in English or Hinglish, and Munajat finds the duas for it.</p><h3>Favorites</h3><p>Tap the heart on any dua to keep it in Favorites.</p><h3>Contact us</h3><p>Found a mistake in a dua, have an idea, or something isn't working? Send us a message below. We read every one and reply here in the app.</p>`],
- privacy:["Privacy Policy",`<p><b>Effective date:</b> 4 December 2026</p>
+ privacy:["Privacy Policy",`<p><b>Effective date:</b> 27 December 2026</p>
 <p>This Privacy Policy explains how Ejaz Ahamed, trading as <b>Islamic Ways / Munajat</b>, India (“<b>we</b>”, “<b>us</b>”, “<b>our</b>”), acting as the Data Fiduciary, collects, uses, stores, shares and protects personal data when you use the Munajat web application and its related pages (the “<b>App</b>”). It is issued in accordance with the Digital Personal Data Protection Act, 2023 (“<b>DPDP Act</b>”), the Information Technology Act, 2000 and the rules made under them. By using the App, you consent to the processing of your personal data as described here.</p>
 
 <h3>1. Personal data we collect</h3>
 <p><b>1.1 Account data.</b> Your email address and a password, which is handled by Google Firebase Authentication. We never see or store your password in readable form.</p>
-<p><b>1.2 Purchase data.</b> The email address you used to buy access, which we add to our list of authorised users. Your payment is processed by TagMango and its payment partners; we do not receive card, UPI or bank details.</p>
+<p><b>1.2 WhatsApp number and sign-up details.</b> Your WhatsApp mobile number with country code, which you enter when you create an account or later in the App, and whether you ticked the box agreeing to receive Arabic lessons and Munajat updates from us on WhatsApp. We also keep the Arabic learning commitment level (0 to 5) you choose at sign-up and how many Safar manzilein you have completed, so that we can support your learning.</p>
 <p><b>1.3 App data you create.</b> Your name (as you enter it), settings and preferences, saved and read duas, intentions, checklist ticks, Arabic words learnt, game progress, tasbih counts, Qur'an bookmarks and last-read position, and challenge records (daily ticks, points and streaks). If you join the Rijal al-Fajr family challenge, the first name, age and gender of each child you choose to add (up to eight), and which days each of them prayed Fajr.</p>
 <p><b>1.4 Leaderboard data.</b> If you join a challenge: your first name (unless you hide it), points, streaks and the time of the last update.</p>
 <p><b>1.5 Messages.</b> When you send us feedback, a correction or a personal problem: the message, the category you chose, your name and email address, and our replies.</p>
@@ -1099,23 +1100,23 @@ const PAGES = {
 <p><b>1.8 Data that stays on your device.</b> Text you write in “Describe it” is processed on your device and is not sent to us unless you choose to send it as a message. Wallpapers are generated on your device and are not uploaded. Reminders are scheduled locally on your device.</p>
 
 <h3>2. Purposes and legal basis</h3>
-<p>We process personal data, on the basis of your consent and for the legitimate uses permitted by the DPDP Act, only to: (a) verify that you have purchased access and let you sign in; (b) save and sync your progress across your devices; (c) show prayer times, Qibla and nearby masjids; (d) run challenges and the leaderboard you choose to join; (e) reply to your messages and improve the App's content; (f) keep the App secure and prevent misuse; and (g) comply with legal obligations.</p>
-<p>We do <b>not</b> sell your personal data, show advertising, or use your data for profiling, tracking or marketing by third parties.</p>
+<p>We process personal data, on the basis of your consent and for the legitimate uses permitted by the DPDP Act, only to: (a) create your account and let you sign in; (b) save and sync your progress across your devices; (c) show prayer times, Qibla and nearby masjids; (d) run challenges and the leaderboard you choose to join; (e) reply to your messages and improve the App's content; (f) keep the App secure and prevent misuse; (g) send you Arabic lessons, reminders and Munajat updates on WhatsApp or by email, only where you have agreed to receive them; and (h) comply with legal obligations. You may withdraw your consent to WhatsApp messages at any time by replying STOP or writing to us, and we will stop sending them.</p>
+<p>We do <b>not</b> sell your personal data, show advertising, share your WhatsApp number with other users, or use your data for profiling, tracking or marketing by third parties.</p>
 
 <h3>3. Sharing with service providers</h3>
 <p>We share personal data only with the following processors, to the extent necessary for the purposes above:</p>
-<p>• <b>Google Firebase</b> (Google LLC) — sign-in and secure cloud storage of your account and app data;<br>• <b>TagMango</b> — sales and payment processing;<br>• <b>FormSubmit</b> — delivering your Help &amp; Support message to us by email, only if the App cannot save it in Google Firebase;<br>• <b>GitHub Pages</b> (GitHub, Inc.) — hosting of the App;<br>• <b>Islamic Network / EveryAyah</b> — streaming of Qur'an audio;<br>• <b>OpenStreetMap</b> (Overpass and Nominatim services) — nearby masjid search using your coordinates;<br>• <b>Google Fonts</b> and public content delivery networks — fonts and code libraries.</p>
+<p>• <b>Google Firebase</b> (Google LLC) — sign-in and secure cloud storage of your account and app data;<br>• <b>WhatsApp</b> (Meta Platforms) — sending you messages you agreed to receive, and our WhatsApp channel, which you may choose to follow;<br>• <b>FormSubmit</b> — delivering your Help &amp; Support message to us by email, only if the App cannot save it in Google Firebase;<br>• <b>GitHub Pages</b> (GitHub, Inc.) — hosting of the App;<br>• <b>Islamic Network / EveryAyah</b> — streaming of Qur'an audio;<br>• <b>OpenStreetMap</b> (Overpass and Nominatim services) — nearby masjid search using your coordinates;<br>• <b>Google Fonts</b> and public content delivery networks — fonts and code libraries.</p>
 <p>Some of these providers process data outside India. Such transfers are made in accordance with the DPDP Act and any restrictions notified by the Government of India. We may also disclose personal data where required by law, court order or a lawful request of a government authority.</p>
 
 <h3>4. Storage and retention</h3>
-<p>4.1 Account and app data are stored in Google Firebase for as long as your account exists. Leaderboard entries are kept while you take part in a challenge. Messages are kept for up to twenty-four (24) months after the last reply, unless you ask us to delete them sooner.</p>
+<p>4.1 Account and app data are stored in Google Firebase for as long as your account exists. Leaderboard entries are kept while you take part in a challenge. Messages are kept for up to twenty-four (24) months after the last reply, unless you ask us to delete them sooner. Your WhatsApp number is kept while your account exists, or until you ask us to remove it.</p>
 <p>4.2 When you ask us to delete your account, we will erase your personal data within thirty (30) days, except where we must retain it to comply with law or to resolve a dispute. Data held only on your device (for example, location and reminders) can be removed by using “Reset All Data” in the App or clearing your browser data.</p>
 
 <h3>5. Security</h3>
 <p>We use reasonable security safeguards, including encrypted connections (HTTPS), Google Firebase authentication and database rules that allow each user to access only their own data. No method of transmission or storage is completely secure; we cannot guarantee absolute security. If a personal data breach occurs that affects you, we will notify you and the Data Protection Board of India as required by law.</p>
 
 <h3>6. Your rights</h3>
-<p>Subject to the DPDP Act, you have the right to: (a) obtain a summary of your personal data and how it is processed; (b) correct, complete or update your personal data; (c) erase your personal data and withdraw consent (this will end your use of features that need it, such as syncing); (d) have a grievance redressed; and (e) nominate another person to exercise your rights in the event of your death or incapacity. To exercise any right, write to the Grievance contact below from your registered email address.</p>
+<p>Subject to the DPDP Act, you have the right to: (a) obtain a summary of your personal data and how it is processed; (b) correct, complete or update your personal data; (c) erase your personal data and withdraw consent, including consent to WhatsApp messages (withdrawing consent may end your use of features that need it, such as syncing); (d) have a grievance redressed; and (e) nominate another person to exercise your rights in the event of your death or incapacity. To exercise any right, write to the Grievance contact below from your registered email address.</p>
 
 <h3>7. Children</h3>
 <p>The App is not intended for use by children under 18 without the involvement of a parent or lawful guardian. Where a child uses the App, the parent or guardian holds the account and gives consent on the child's behalf. We do not knowingly track, profile or direct advertising at children. Details of children that a parent adds to the Rijal al-Fajr challenge are entered by the parent, are visible only in that parent's account, are never shown on the leaderboard or shared with other users, and can be edited or removed by the parent at any time from the challenge card.</p>
@@ -1129,27 +1130,27 @@ const PAGES = {
 <h3>10. Grievance Officer and contact</h3>
 <p><b>Grievance Officer:</b> Ejaz Ahamed, Munajat<br>Email: <a href="mailto:ejaz.peace@gmail.com">ejaz.peace@gmail.com</a><br>We will acknowledge your request within 48 hours and resolve it within 30 days. If you are not satisfied with our response, you may approach the Data Protection Board of India in accordance with the DPDP Act.</p>
 `],
- terms:["Terms of Use",`<p><b>Effective date:</b> 4 December 2026</p>
-<p>These Terms of Use (“<b>Terms</b>”) form a legally binding agreement between you (“<b>you</b>”, “<b>User</b>”) and Ejaz Ahamed, trading as <b>Islamic Ways / Munajat</b>, India (“<b>we</b>”, “<b>us</b>”, “<b>our</b>”), governing your access to and use of the Munajat web application, its related pages (including the Qur'an reader pages) and all content, features and services offered through it (together, the “<b>App</b>”). By creating an account, purchasing access, or using the App, you confirm that you have read, understood and agree to be bound by these Terms and by our Privacy Policy, which forms part of these Terms. If you do not agree, you must not use the App.</p>
+ terms:["Terms of Use",`<p><b>Effective date:</b> 27 December 2026</p>
+<p>These Terms of Use (“<b>Terms</b>”) form a legally binding agreement between you (“<b>you</b>”, “<b>User</b>”) and Ejaz Ahamed, trading as <b>Islamic Ways / Munajat</b>, India (“<b>we</b>”, “<b>us</b>”, “<b>our</b>”), governing your access to and use of the Munajat web application, its related pages (including the Qur'an reader pages) and all content, features and services offered through it (together, the “<b>App</b>”). By creating an account or using the App, you confirm that you have read, understood and agree to be bound by these Terms and by our Privacy Policy, which forms part of these Terms. If you do not agree, you must not use the App.</p>
 
 <h3>1. Eligibility</h3>
-<p>1.1 You must be at least 18 years of age, or the age of majority in your place of residence, to purchase access or create an account. A person under 18 may use the App only through an account held by, and under the supervision of, a parent or lawful guardian who accepts these Terms on their behalf.</p>
+<p>1.1 You must be at least 18 years of age, or the age of majority in your place of residence, to create an account. A person under 18 may use the App only through an account held by, and under the supervision of, a parent or lawful guardian who accepts these Terms on their behalf.</p>
 <p>1.2 By using the App you represent that you have the legal capacity to enter into this agreement and that your use complies with all laws applicable to you.</p>
 
 <h3>2. Account and access</h3>
-<p>2.1 Access to the App is limited to persons who have purchased access through our authorised sales channel (currently TagMango) and whose email address has been added to our list of authorised users. You must sign in using the same email address used for purchase.</p>
-<p>2.2 Your access is personal, non-exclusive, non-transferable and non-sublicensable. You must not share your login credentials, allow any other person to use your account, or resell, rent or otherwise make the App available to any third party.</p>
+<p>2.1 The App is free to use. To use it you need an account created with a valid email address, a password and your WhatsApp mobile number, and you must confirm your email address.</p>
+<p>2.2 Your account is personal, non-exclusive, non-transferable and non-sublicensable. You must not share your login credentials, allow any other person to use your account, or resell, rent or otherwise make the App available to any third party.</p>
 <p>2.3 You are responsible for keeping your password confidential and for all activity that occurs under your account. Notify us immediately at the contact address below if you suspect unauthorised use.</p>
-<p>2.4 We may suspend or terminate access, without refund, where we reasonably believe that an account has been shared, used fraudulently, or used in breach of these Terms.</p>
+<p>2.4 We may suspend or terminate access where we reasonably believe that an account has been shared, used fraudulently, or used in breach of these Terms.</p>
 
-<h3>3. Purchase, price, access period and refunds</h3>
-<p>3.1 The price, the access period (for example, lifetime access or a fixed period) and any courses or features included are as stated on the sales page at the time of your purchase. That description forms part of your contract with us.</p>
-<p>3.2 Payments are collected and processed by TagMango and its payment partners. We do not receive or store your card, UPI or bank details. Payment disputes relating to the transaction itself are also subject to the terms of the payment platform.</p>
-<p>3.3 Because the App is digital content made available immediately after purchase, refunds are provided only as stated on the sales page at the time of purchase, or where required by applicable law, including the Consumer Protection Act, 2019. Requests should be sent to the contact address below with your order details.</p>
-<p>3.4 We may change prices for future purchases at any time. Any change will not affect the price or access period you have already paid for.</p>
+<h3>3. Price</h3>
+<p>3.1 The App is currently offered free of charge.</p>
+<p>3.2 We may in future offer paid courses or features. If we do, the price and what is included will be shown clearly before you pay, payments will be processed by a third-party payment provider, and refunds will follow what is stated at the time of purchase and applicable law, including the Consumer Protection Act, 2019. Features you already use for free will not be withdrawn without reasonable notice.</p>
+
+
 
 <h3>4. Licence to use the App</h3>
-<p>4.1 Subject to these Terms and to payment, we grant you a limited, revocable licence to access and use the App for your personal, non-commercial, devotional and educational use.</p>
+<p>4.1 Subject to these Terms, we grant you a limited, revocable licence to access and use the App for your personal, non-commercial, devotional and educational use.</p>
 <p>4.2 You may create wallpapers and share them for personal and non-commercial purposes, including on social media, provided that the Munajat name, logo and watermark are not removed or altered.</p>
 <p>4.3 You must not: (a) copy, scrape, download in bulk, reproduce, translate, adapt or redistribute the App's content, design, compilation, translations, explanations or code, except as expressly permitted; (b) reverse-engineer, decompile or attempt to extract the source code, except as permitted by law; (c) use the App to build a competing product; (d) interfere with the security or operation of the App, its servers or the services it relies on; (e) use automated means to access the App; or (f) use the App for any unlawful, abusive, defamatory or hateful purpose.</p>
 
@@ -1173,18 +1174,18 @@ const PAGES = {
 <p>8.2 If you join a challenge, your first name (unless you choose to hide it), points and streaks will be visible to other users on the leaderboard. We may reset, correct or remove points or ranks at our discretion, including where we suspect misuse.</p>
 
 <h3>9. Third-party services</h3>
-<p>The App relies on third-party services such as Google Firebase (sign-in and data storage), GitHub Pages (hosting), TagMango (sales and payments), Islamic Network / EveryAyah (Qur'an audio), OpenStreetMap (masjid data) and Google Maps (directions links). Your use of those services may be subject to their own terms and privacy policies. We are not responsible for their availability, content or practices.</p>
+<p>The App relies on third-party services such as Google Firebase (sign-in and data storage), GitHub Pages (hosting), WhatsApp (messages and our channel), Islamic Network / EveryAyah (Qur'an audio), OpenStreetMap (masjid data) and Google Maps (directions links). Your use of those services may be subject to their own terms and privacy policies. We are not responsible for their availability, content or practices.</p>
 
 <h3>10. Availability and changes</h3>
 <p>10.1 We aim to keep the App available but do not guarantee uninterrupted or error-free operation. Features that depend on internet connectivity or third-party services may be unavailable at times.</p>
-<p>10.2 We may add, change or remove content and features, including to correct errors, improve accuracy or comply with law. We will not materially reduce the core features you paid for during your access period without reasonable notice.</p>
+<p>10.2 We may add, change or remove content and features, including to correct errors, improve accuracy or comply with law. We will give reasonable notice before materially reducing the core features of the App.</p>
 
 <h3>11. Disclaimer of warranties</h3>
 <p>To the fullest extent permitted by law, the App is provided “as is” and “as available”, without warranties of any kind, whether express or implied, including warranties of merchantability, fitness for a particular purpose, accuracy, and non-infringement. Nothing in these Terms excludes any right you have as a consumer that cannot lawfully be excluded.</p>
 
 <h3>12. Limitation of liability</h3>
 <p>12.1 To the fullest extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential or punitive loss or damage, or for any loss of data, goodwill or opportunity, arising out of or in connection with the App.</p>
-<p>12.2 Our total aggregate liability to you for all claims arising out of or relating to the App or these Terms shall not exceed the amount you paid us for access to the App in the twelve (12) months preceding the event giving rise to the claim.</p>
+<p>12.2 Our total aggregate liability to you for all claims arising out of or relating to the App or these Terms shall not exceed the amount, if any, that you paid us in the twelve (12) months preceding the event giving rise to the claim.</p>
 <p>12.3 Nothing in these Terms limits liability for fraud, or for any liability that cannot be limited under applicable law.</p>
 
 <h3>13. Indemnity</h3>
@@ -1639,12 +1640,38 @@ function newUserAsk(){
   d.addEventListener("click", e => { if (e.target.closest("[data-newinst]")) return installHelp(); const b = e.target.closest("[data-newask]"); if (!b) return; try { localStorage.setItem("mj_newask", "1"); } catch (_) {} d.remove(); authMode = b.dataset.newask; showGate(); });
   if (window.i18nApply) i18nApply();
 }
+const WA_CC = [["+91","India"],["+971","UAE"],["+966","Saudi"],["+974","Qatar"],["+965","Kuwait"],["+968","Oman"],["+973","Bahrain"],["+92","Pakistan"],["+880","Bangladesh"],["+44","UK"],["+1","USA / Canada"],["+61","Australia"]];
+function phoneFields(pre) { const hit = S.phone ? WA_CC.find(c => S.phone.startsWith(c[0])) : null, cc0 = hit ? hit[0] : "+91";
+  return `<div class="phrow"><select class="field phcc" id="${pre}cc" aria-label="Country code">${WA_CC.map(c => `<option value="${c[0]}"${c[0] === cc0 ? " selected" : ""}>${c[0]} ${c[1]}</option>`).join("")}</select><input class="field" id="${pre}ph" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="15" placeholder="WhatsApp no." aria-label="WhatsApp number"></div>
+   <label class="waok"><input type="checkbox" id="${pre}wa"> <span>Send me daily Arabic words and Munajat updates on WhatsApp</span></label>`; }
+function readPhone(pre) { const cc = (document.getElementById(pre + "cc") || {}).value || "+91"; const raw = ((document.getElementById(pre + "ph") || {}).value || "").replace(/[^0-9]/g, "").replace(/^0+/, ""); const ok = raw.length >= 7 && raw.length <= 13; return {ok, phone: ok ? cc + raw : "", wa: !!(document.getElementById(pre + "wa") || {}).checked}; }
+function savePhoneRow() { try { if (!USER || !USER.email || IS_ADMIN || !S.phone) return; const em = lc(USER.email); const nm = (USER.displayName || S.name || "").trim().slice(0, 40); db.collection("trials").doc(em).set({email: em, name: nm, phone: S.phone, wa: !!S.wa, ts: firebase.firestore.FieldValue.serverTimestamp()}, {merge: true}).catch(() => {}); } catch (_) {} }
+function phonePop() {
+  try {
+    if (!USER || IS_ADMIN || S.phone || document.getElementById("phpop")) return false;
+    const td = new Date().toISOString().slice(0, 10); if (S.phAsk === td) return false; S.phAsk = td; _save();
+    const d = document.createElement("div"); d.id = "phpop"; d.className = "newask";
+    d.innerHTML = `<div class="newask-card" role="dialog" aria-modal="true" aria-labelledby="phpopt"><div class="newask-ic">💬</div><h2 id="phpopt">Join the Munajat family</h2><p>Add your WhatsApp number to get daily Arabic words and Munajat updates.</p><div style="text-align:left;display:grid;gap:10px;margin:4px 0 12px">${phoneFields("p")}</div><p id="phperr" style="margin:-4px 0 8px;min-height:18px;color:var(--danger);font-weight:600;font-size:13.5px"></p><button class="primary" data-phsave="1">Save</button><button class="pill newask-no" data-phx="1">Later</button></div>`;
+    document.body.appendChild(d);
+    d.addEventListener("click", e => {
+      if (e.target.closest("[data-phx]")) return d.remove();
+      if (e.target.closest("[data-phsave]")) { const r = readPhone("p"); if (!r.ok) { document.getElementById("phperr").textContent = "Please enter a valid WhatsApp number."; return; }
+        S.phone = r.phone; S.wa = r.wa; _save(); savePhoneRow(); d.remove(); waJoinPop(); }
+    });
+    if (window.i18nApply) i18nApply(); return true;
+  } catch (_) { return false; }
+}
+function waJoinPop() { if (!WA_COMMUNITY) { toast("JazakAllah khair! Your number is saved."); return; } S.chShown = 1; _save();
+  const d = document.createElement("div"); d.id = "wajoin"; d.className = "newask";
+  d.innerHTML = `<div class="newask-card" role="dialog" aria-modal="true" aria-labelledby="wajoint"><div class="newask-ic">🤝</div><h2 id="wajoint">JazakAllah khair!</h2><p>Follow the Munajat WhatsApp channel for daily Arabic words and updates.</p><a class="primary" style="display:block;text-decoration:none;text-align:center" href="${WA_COMMUNITY}" target="_blank" rel="noopener" data-wjx="1">Follow WhatsApp channel</a><button class="pill newask-no" data-wjx="1">Later</button></div>`;
+  document.body.appendChild(d); d.addEventListener("click", e => { if (e.target.closest("[data-wjx]")) setTimeout(() => d.remove(), 50); }); if (window.i18nApply) i18nApply(); }
 function showGate(msg){
   const m = authMode, create = m === "create", forgot = m === "forgot";
-  authShell(`<p class="muted" style="margin:-8px 0 0;line-height:1.5;max-width:340px">${create ? "Create your free account. Safar Manzil 1 and 2 are free; unlock the rest anytime." : forgot ? "Enter your email and we'll send you a link to reset your password." : "Log in with your email."}</p>
+  authShell(`<p class="muted" style="margin:-8px 0 0;line-height:1.5;max-width:340px">${create ? "Create your free account. Everything in Munajat is free." : forgot ? "Enter your email and we'll send you a link to reset your password." : "Log in with your email."}</p>
   <form id="gate" class="stack" style="gap:12px;width:100%;max-width:340px;text-align:left">
    ${create ? `<input class="field" id="bname" autocomplete="given-name" maxlength="30" placeholder="Your name" aria-label="Your name">` : ""}
    <input class="field" id="em" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+   ${create ? phoneFields("") : ""}
    ${forgot ? "" : `<input class="field" id="pw" type="password" autocomplete="${create ? "new-password" : "current-password"}" placeholder="Password${create ? " (6+ characters)" : ""}" aria-label="Password" required minlength="6">`}
    ${create ? `<div class="commitq"><div class="commitl">How committed are you to learning Arabic?</div><div class="commitr" role="radiogroup" aria-label="Arabic learning commitment">${[0, 1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="false" class="commitb" data-commit="${n}">${n}</button>`).join("")}</div><div class="commitk"><span>0 · Not at all</span><span>5 · Fully committed</span></div></div>` : ""}
    <button class="primary" type="submit">${create ? "Create account" : forgot ? "Send reset link" : "Log in"}</button>
@@ -1667,7 +1694,7 @@ function showGate(msg){
     try {
       if (forgot) { await auth.sendPasswordResetEmail(email); authMode = "login"; return showGate({ ok: 1, text: "Reset link sent. Check your inbox (and spam), then log in with your new password." }); }
       const pw = document.getElementById("pw").value;
-      if (create) { if (commitV === null) { btn.disabled = false; out.dataset.commit = "1"; out.textContent = "Please choose how committed you are (0 to 5)."; return; } S.commit = commitV; const nm = document.getElementById("bname").value.trim(); if (nm) { S.name = nm; } _save();
+      if (create) { const ph = readPhone(""); if (!ph.ok) { btn.disabled = false; out.textContent = "Please enter a valid WhatsApp number."; return; } if (commitV === null) { btn.disabled = false; out.dataset.commit = "1"; out.textContent = "Please choose how committed you are (0 to 5)."; return; } S.commit = commitV; S.phone = ph.phone; S.wa = ph.wa; const nm = document.getElementById("bname").value.trim(); if (nm) { S.name = nm; } _save();
         const cred = await auth.createUserWithEmailAndPassword(email, pw); if (nm) { try { await cred.user.updateProfile({displayName: nm.slice(0, 40)}); } catch (_) {} } await cred.user.sendEmailVerification(); }
       else await auth.signInWithEmailAndPassword(email, pw);
     } catch (err) { out.textContent = errMsg(err); btn.disabled = false; }
@@ -1691,7 +1718,11 @@ function showNotBuyer(user){
   document.getElementById("nbretry").onclick = () => afterLogin(user);
 }
 /* Access is live: if the admin removes a buyer's email, that person is locked out at once (or the moment the app reconnects / is reopened). */
-let BUYER_UNSUB = null; let TRIAL = false; window.mjTrial = () => TRIAL;
+let BUYER_UNSUB = null; let TRIAL = false;
+/* FREE_ALL: the whole app is free for everyone (no payment popups, no locks). Set to false to bring the paywall back. */
+const FREE_ALL = true; window.mjTrial = () => TRIAL && !FREE_ALL;
+/* Your WhatsApp channel link. Leave empty to hide the "Follow" button. */
+const WA_COMMUNITY = "https://whatsapp.com/channel/0029VbEGte6BvvsmWa7SHh2K";
 /* Bonus: these free users (stored only as SHA-256 hashes, no emails in code) get Safar Manzil 1-5 free instead of 1-2. */
 const FREE5 = new Set(["03c700f78060f94e3689227bc10714fc2134d8ec0f1055433675c361f4df4c62", "046ac61d4f7bb060b1281f681a1899a5f4be73d4b224beb21da3fb974241ddb6", "0b9e5f53f8a9df12829ff94322256d9721dbdb7b99708aa2f4d62fbcf279d500", "1a606a6ba48d2cb19323dd58ab630c04dea53a3b5c0482eef585d3e5c5527100", "20081ffcf0f9a8623dfbe4876adcb4f05a3345c7f8500cd0a5fdae4f487ccdce", "2aa6d5f7022417ca0906d673acdbb690de331d16976c66ebfab560f2c6300198", "3380caea054a95efc214b13efa884439ee6b1cd09f36d254ab5e5c2afbf2958c", "4e11fa3d45218fe2fffa1c31661801d1cd6f878efa390d88820ccd456c936df5", "59f2856b9b292b2f9041db10409b8a068d4d688677d5f654fcfa31e3d0268d6d", "606962679652ffc507d4f3d5bb670c45c086d6cb08b8fcc7c90c8ab390ece826", "60e1a24698ebf9ebfd494cd673f7dec37b5711f639795cb1fafa185a9ffdf30d", "63b12ad5eefa40b76c3b9d89669cdac0a206605cd1c50c404f49568be3fabe61", "7ae9fcc097a07a2f162a9c9fbd02f489f8fcfa6fd7bb3f942200b8692198590e", "7ee4a6a21a8c969d2f031478a66fdc1f2e566b2848ed79791d96308848a83a40", "81e691050055799468537d9c0ed08183d6971d4410d9004aae4f9a8d0d43b4a8", "84bfe6f77eb7aaa5bfa730fb306c45ecc0baf66deba506017fae11c8b9d84040", "998e9c93f98d9489b4fabb44c6ba6a43a3b4b88c64ce258a56334428994c7493", "9efa162446b52c49fdfd2ca839be25bba5c6ec7924e129ce4a80693f136fff74", "a1b0e1672039bf93f5760cba0868d93b8aa2da784a470cce596abc07bc4f68fc", "a803c29bd3b28bbbe92e2cf1a8be2764941a8ba67f7d86649d9f07621ce387b2", "a93052d6db55093b8e3fab4e7524788ac443824079742726688b43b814803754", "b822c6942a2431e0fbfc940dcb3dc204356ff71719959eaa55f2c7bce42e75c7", "b852a7071948733f8c8e522d8eb276863bd14256f3415a89aa8dcab5783b9596", "b8d9cede48b1f5313577188c499fd454d939d05058b06699cac33795888753fe", "cfdc5b8f2fa1f53240c28462d8b82f5cf6883c069735e044a0d47a64ffb386ae", "cfe5c1b6fec362037176492fdc9dfa4c99ed0a647e8dd21e3ba99e33eaab22a4", "d156f62483c3513b404b48c5fc59d55f67f482118e492fbb3c7220de8257a4db", "d6ebf6d93a6b01b03ebaac84cf1f65a863f8a2c6aedd848d8d139081a3813c19", "e7729f4693b3095d3cf814b24bab06ba230b216d85b8a5dc1120890246f78d83", "fc78a4b00ca0bde72a1d77c8c892bd997e12e92d102cbdb8f77b8e71d422facc", "fd1c1aa5038c74c9d7c1a71ac5de8891dcc8889b337be1e261510a6055311fdb"]);
 let FREEN = 2; window.mjFreeN = () => FREEN;
@@ -1710,7 +1741,7 @@ async function afterLogin(user){
   if (!user.emailVerified) return showVerify(user);
   const email = lc(user.email); IS_ADMIN = email === ADMIN_EMAIL;
   try {
-    TRIAL = false; if (!IS_ADMIN) { const b = await db.collection("buyers").doc(email).get(); if (!b.exists) { TRIAL = true; try { if (!user.displayName && S.name) { try { user.updateProfile({displayName: String(S.name).slice(0, 40)}).catch(() => {}); } catch (_) {} } const tnm = (user.displayName || S.name || "").trim().slice(0, 40), tref = db.collection("trials").doc(email), tts = firebase.firestore.FieldValue.serverTimestamp(); const trow = {email, ts: tts}; if (tnm) trow.name = tnm; try { const gd = (S.game && S.game.done) ? Object.keys(S.game.done).length : 0; trow.done = Math.min(100, gd); } catch (_) {} if (Number.isInteger(S.commit) && S.commit >= 0 && S.commit <= 5) trow.commit = S.commit; tref.set(trow, {merge: true}).catch(() => tref.set({...trow, name: trow.name || ""}, {merge: true})).catch(() => {}); } catch (_) {} } }
+    TRIAL = false; if (!IS_ADMIN) { const b = await db.collection("buyers").doc(email).get(); if (!b.exists) { TRIAL = true; try { if (!user.displayName && S.name) { try { user.updateProfile({displayName: String(S.name).slice(0, 40)}).catch(() => {}); } catch (_) {} } const tnm = (user.displayName || S.name || "").trim().slice(0, 40), tref = db.collection("trials").doc(email), tts = firebase.firestore.FieldValue.serverTimestamp(); const trow = {email, ts: tts}; if (tnm) trow.name = tnm; try { const gd = (S.game && S.game.done) ? Object.keys(S.game.done).length : 0; trow.done = Math.min(100, gd); } catch (_) {} if (Number.isInteger(S.commit) && S.commit >= 0 && S.commit <= 5) trow.commit = S.commit; if (S.phone) { trow.phone = S.phone; trow.wa = !!S.wa; } tref.set(trow, {merge: true}).catch(() => tref.set({...trow, name: trow.name || ""}, {merge: true})).catch(() => {}); } catch (_) {} } }
     USER = user;
     let snap = null; try { snap = await db.collection("users").doc(user.uid).get(); } catch (e) { if (!TRIAL) throw e; }
     if (snap && snap.exists && snap.data().state) { const nm = S.name; const lc = S.loc; S = Object.assign(structuredClone(DEF), JSON.parse(snap.data().state)); if (!S.name && nm) S.name = nm; if (lc) S.loc = lc; S.checks = S.checks || {}; S.learned = S.learned || []; _save(); }
@@ -1725,7 +1756,7 @@ async function afterLogin(user){
     if (net && ok === user.uid && Date.now() - okt < 7 * 864e5) { USER = user; return start(); }
     authShell(`<p class="muted" style="max-width:340px;line-height:1.5">${net ? "Couldn't reach your account. Check your internet connection, then tap Try again." : "We couldn't confirm your access right now. Please tap Try again in a minute. If it keeps happening, message us on Instagram @ejaz_ahamed7."}</p><button class="primary" style="max-width:340px" id="retry">Try again</button><button class="ghost" style="max-width:340px" data-auth="logout">Log out</button>`); document.getElementById("retry").onclick = () => afterLogin(user); return; }
   start();
-  setTimeout(safarInvite, 1200);
+  setTimeout(() => { if (S.phone) savePhoneRow(); if (phonePop()) return; if (S.phone && !S.chShown && WA_COMMUNITY) return waJoinPop(); safarInvite(); }, 1200);
 }
 function safarInvite(){
   try {
@@ -2113,7 +2144,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-auth
   authMode = a; showGate(); });
 
 V.leads = function(){ return `<div class="stack" style="gap:20px"><button class="iconbtn" data-act="back" aria-label="Back" style="color:var(--fg)">${ic("chevron-left")}</button>
- <div><h1 class="big">Lead Magnet</h1><p class="muted" style="margin:6px 0 0;line-height:1.5">${LSRC === "trials" ? "People who made a free account in the app. Paid shows who later bought." : "People who entered their name and email on the landing page to get your lead magnet."} Newest first.</p></div>
+ <div><h1 class="big">Lead Magnet</h1><p class="muted" style="margin:6px 0 0;line-height:1.5">${LSRC === "trials" ? "People who made an account in the app, with their WhatsApp number when given. Tap a number to open WhatsApp." : "People who entered their name and email on the landing page to get your lead magnet."} Newest first.</p></div>
  <div class="row" style="gap:8px"><button class="pill ${LSRC === "leads" ? "on" : ""}" data-lsrc="leads">Free PDF</button><button class="pill ${LSRC === "trials" ? "on" : ""}" data-lsrc="trials">Free app users</button></div>
  <div class="row" style="gap:10px;flex-wrap:wrap"><button class="primary" id="lcopy" style="flex:1">${ic("copy")} Copy all emails</button><button class="pill" id="lcsv">${ic("download")} Download CSV</button></div>
  <p id="lmsg" class="muted" style="margin:0;min-height:20px;font-weight:600"></p>
@@ -2122,10 +2153,10 @@ V.leads = function(){ return `<div class="stack" style="gap:20px"><button class=
  <div class="card" id="llist" style="padding:4px 0"><p class="muted" style="padding:16px;margin:0">Loading…</p></div></div>`; };
 let PDFL = null, LSRC = "leads";
 async function loadLeads(force){ const box = document.getElementById("llist"); if (!box) return;
-  try { if (!PDFL || force) { const q = await db.collection(LSRC).orderBy("ts", "desc").limit(2000).get(); let paid = new Set(); if (LSRC === "trials") { try { paid = new Set((await db.collection("buyers").get()).docs.map(d => d.id)); } catch (_) {} } PDFL = q.docs.map(d => { const x = d.data(); return {name: x.name || "", email: x.email || d.id, t: x.ts && x.ts.toDate ? x.ts.toDate() : null, paid: paid.has(lc(x.email || d.id)), commit: Number.isInteger(x.commit) ? x.commit : null, done: Number.isInteger(x.done) ? x.done : null}; }); }
+  try { if (!PDFL || force) { const q = await db.collection(LSRC).orderBy("ts", "desc").limit(2000).get(); let paid = new Set(); if (LSRC === "trials") { try { paid = new Set((await db.collection("buyers").get()).docs.map(d => d.id)); } catch (_) {} } PDFL = q.docs.map(d => { const x = d.data(); return {name: x.name || "", email: x.email || d.id, t: x.ts && x.ts.toDate ? x.ts.toDate() : null, paid: paid.has(lc(x.email || d.id)), commit: Number.isInteger(x.commit) ? x.commit : null, done: Number.isInteger(x.done) ? x.done : null, phone: x.phone || "", wa: !!x.wa}; }); }
     const s = lc((document.getElementById("lsearch") || {}).value), list = s ? PDFL.filter(x => lc(x.name + " " + x.email).includes(s)) : PDFL;
     const uniq = new Set(PDFL.map(x => x.email)).size; document.getElementById("lcount").textContent = uniq + (uniq === 1 ? " person" : " people");
-    const bx = document.getElementById("llist"); if (!bx) return; bx.innerHTML = list.length ? list.map(x => `<div class="item"><div class="t" style="font-size:15px;word-break:break-all">${x.name ? esc(x.name) : `<span style="color:var(--muted);font-weight:600">No name given</span>`}${x.paid ? ` <span style="color:var(--teal);font-size:12px;font-weight:800">✓ Paid</span>` : ""}${x.commit !== null && x.commit !== undefined ? ` <span class="cbadge">Commitment ${x.commit}/5</span>` : ""}${LSRC === "trials" ? (x.done === null || x.done === undefined ? ` <span class="cbadge" style="color:var(--muted)!important">No data yet</span>` : ` <span class="cbadge pbadge">${x.done ? `Manzilein done: ${x.done}` : "Not played yet"}</span>`) : ""}<small>${esc(x.email)}</small></div><span class="muted" style="font-size:12.5px;white-space:nowrap">${x.t ? x.t.toLocaleDateString("en-IN", {day: "numeric", month: "short"}) : ""}</span></div>`).join("") : `<p class="muted" style="padding:16px;margin:0">${s ? "No match." : "No signups yet."}</p>`;
+    const bx = document.getElementById("llist"); if (!bx) return; bx.innerHTML = list.length ? list.map(x => `<div class="item"><div class="t" style="font-size:15px;word-break:break-all">${x.name ? esc(x.name) : `<span style="color:var(--muted);font-weight:600">No name given</span>`}${x.paid ? ` <span style="color:var(--teal);font-size:12px;font-weight:800">✓ Paid</span>` : ""}${x.commit !== null && x.commit !== undefined ? ` <span class="cbadge">Commitment ${x.commit}/5</span>` : ""}${LSRC === "trials" ? (x.done === null || x.done === undefined ? ` <span class="cbadge" style="color:var(--muted)!important">No data yet</span>` : ` <span class="cbadge pbadge">${x.done ? `Manzilein done: ${x.done}` : "Not played yet"}</span>`) : ""}<small>${esc(x.email)}${x.phone ? ` · <a href="https://wa.me/${esc(x.phone.replace(/[^0-9]/g, ""))}" target="_blank" rel="noopener" style="color:var(--teal)">${esc(x.phone)}</a>${x.wa ? " ✓ WhatsApp OK" : ""}` : ""}</small></div><span class="muted" style="font-size:12.5px;white-space:nowrap">${x.t ? x.t.toLocaleDateString("en-IN", {day: "numeric", month: "short"}) : ""}</span></div>`).join("") : `<p class="muted" style="padding:16px;margin:0">${s ? "No match." : "No signups yet."}</p>`;
   } catch (e) { const bx2 = document.getElementById("llist"); if (bx2) bx2.innerHTML = `<p style="padding:16px;margin:0;color:var(--danger)">Couldn't load signups. Publish the new Firestore rules and check your internet.</p>`; } }
 { const _r2 = render; render = function(){ _r2(); if (view.name !== "leads") return;
   loadLeads(); const msg = () => document.getElementById("lmsg");
@@ -2133,7 +2164,7 @@ async function loadLeads(force){ const box = document.getElementById("llist"); i
   document.querySelectorAll("[data-lsrc]").forEach(b => b.onclick = () => { if (LSRC === b.dataset.lsrc) return; LSRC = b.dataset.lsrc; PDFL = null; render(); });
   document.getElementById("lcopy").onclick = async () => { const em = [...new Set((PDFL || []).map(x => x.email))]; if (!em.length) return;
     try { await navigator.clipboard.writeText(em.join(", ")); msg().textContent = em.length + " emails copied."; } catch (e) { msg().textContent = "Couldn't copy. Use Download CSV."; } };
-  document.getElementById("lcsv").onclick = () => { const rows = LSRC === "trials" ? [["Name", "Email", "Commitment (0-5)", "Manzilein done", "Paid", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.commit === null || x.commit === undefined ? "" : x.commit, x.done === null || x.done === undefined ? "No data yet" : x.done, x.paid ? "Yes" : "No", x.t ? x.t.toISOString().slice(0, 10) : ""])] : [["Name", "Email", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.t ? x.t.toISOString().slice(0, 10) : ""])];
+  document.getElementById("lcsv").onclick = () => { const rows = LSRC === "trials" ? [["Name", "Email", "WhatsApp number", "Agreed to WhatsApp updates", "Commitment (0-5)", "Manzilein done", "Paid", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.phone || "", x.phone ? (x.wa ? "Yes" : "No") : "", x.commit === null || x.commit === undefined ? "" : x.commit, x.done === null || x.done === undefined ? "No data yet" : x.done, x.paid ? "Yes" : "No", x.t ? x.t.toISOString().slice(0, 10) : ""])] : [["Name", "Email", "Date"], ...(PDFL || []).map(x => [x.name, x.email, x.t ? x.t.toISOString().slice(0, 10) : ""])];
     const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"})); a.download = (LSRC === "trials" ? "munajat-free-users.csv" : "munajat-lead-magnet.csv"); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
 }; }
@@ -3586,7 +3617,11 @@ function build(day) {
 }
 window.__safarR = () => R;
 const PAYURL = "https://tagmango.com/web/checkout/6b26d83c863049fafe8fc0f0";
-const isTrial = () => !!(window.mjTrial && window.mjTrial()); const FREEN_G = () => (window.mjFreeN ? window.mjFreeN() : 2);
+const isTrial = () => !!(window.mjTrial && window.mjTrial()); const FREEN_G = () => Math.max(window.mjFreeN ? window.mjFreeN() : 2, (G().done || {})[2] ? 5 : 2);
+function giftPop() { gpop(`<div style="text-align:center"><div style="font-size:48px;line-height:1">🎁</div><h2 class="gh1" style="font-size:27px;margin:8px 0 6px"><span>A gift for you</span></h2>
+ <p class="gsub" style="font-size:15px;line-height:1.55;margin:0 0 14px"><span>MashaAllah, you finished Manzil 2!</span> <span>Your free trial is now extended till Manzil 5.</span></p>
+ <div style="font:800 15px Manrope,sans-serif;color:#f4d98b;margin:0 0 16px"><span>Manzil 3, 4 and 5 are unlocked</span> 🔓</div>
+ <button class="gbtn" data-gpx="1" style="width:100%">Bismillah, continue</button></div>`, "giftpop"); if (window.i18nApply) i18nApply(); }
 function payPop(day, what) {
  gpop(`<div style="text-align:center"><div style="font-size:44px;line-height:1">🔓</div><h2 class="gh1" style="font-size:28px;margin:8px 0 6px">${what ? `<span>${e(what)}</span> <span>is part of full access</span>` : `<span>Manzil</span> ${day} <span>is waiting</span>`}</h2>
  <p class="gsub" style="font-size:15px;line-height:1.5;margin:0 0 14px">${what ? `<span>Unlock every dua in the Library, all 10 Safar blocks and 80% of dua words.</span>` : `<span>MashaAllah, you've finished the free manzilein.</span> <span>Unlock all 10 blocks, 335 words and 80% of dua words.</span>`}</p>
@@ -3931,7 +3966,7 @@ function finish() {
   g.last = t; if (g.streak % 7 === 0) g.shields++; }
  let gained = 0;
  if (!R.practice) { gained = R.xp + Math.min(5 * g.streak, 50); g.xp += gained; g.log = g.log || {}; g.log[t] = (g.log[t] || 0) + gained; g.done[R.day] = {xp: gained, acc, date: t}; g.newDate = t; x.words.forEach(w => g.cards[w[0]] = 1); if (window.pushResched) setTimeout(window.pushResched, 500); }
- R.gained = gained; save(); if (window.mjProgress) try { window.mjProgress(Object.keys(g.done).length); } catch (_) {} }
+ R.gained = gained; save(); if (window.mjProgress) try { window.mjProgress(Object.keys(g.done).length); } catch (_) {} if (R.day === 2 && !R.practice && isTrial()) setTimeout(() => { try { giftPop(); } catch (_) {} }, 1200); }
  const gained = R.gained, acc = R.acc;
  const p = $("gplay"); if (!p) return;
  const HL = ["Alhamdulillah, another step", "MashaAllah, well done", "Your heart is learning", "Small steps, loved by Allah", "Keep walking, keep growing"];

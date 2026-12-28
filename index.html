@@ -1091,7 +1091,7 @@ const PAGES = {
 
 <h3>1. Personal data we collect</h3>
 <p><b>1.1 Account data.</b> Your email address and a password, which is handled by Google Firebase Authentication. We never see or store your password in readable form.</p>
-<p><b>1.2 WhatsApp number and sign-up details.</b> Your WhatsApp mobile number with country code, which you enter when you create an account or later in the App, and whether you ticked the box agreeing to receive Arabic lessons and Munajat updates from us on WhatsApp. We also keep the Arabic learning commitment level (0 to 5) you choose at sign-up and how many Safar manzilein you have completed, so that we can support your learning.</p>
+<p><b>1.2 Sign-up details.</b> If you gave us your WhatsApp mobile number in an earlier version of the App, we keep it with your choice about receiving Arabic lessons and Munajat updates on WhatsApp; the App no longer asks for it. Following our WhatsApp or Instagram channel is your own choice inside those apps, and we cannot see your number when you follow. We also keep the Arabic learning commitment level (0 to 5) you choose at sign-up and how many Safar manzilein you have completed, so that we can support your learning.</p>
 <p><b>1.3 App data you create.</b> Your name (as you enter it), settings and preferences, saved and read duas, intentions, checklist ticks, Arabic words learnt, game progress, tasbih counts, Qur'an bookmarks and last-read position, and challenge records (daily ticks, points and streaks). If you join the Rijal al-Fajr family challenge, the first name, age and gender of each child you choose to add (up to eight), and which days each of them prayed Fajr.</p>
 <p><b>1.4 Leaderboard data.</b> If you join a challenge: your first name (unless you hide it), points, streaks and the time of the last update.</p>
 <p><b>1.5 Messages.</b> When you send us feedback, a correction or a personal problem: the message, the category you chose, your name and email address, and our replies.</p>
@@ -1138,7 +1138,7 @@ const PAGES = {
 <p>1.2 By using the App you represent that you have the legal capacity to enter into this agreement and that your use complies with all laws applicable to you.</p>
 
 <h3>2. Account and access</h3>
-<p>2.1 The App is free to use. To use it you need an account created with a valid email address, a password and your WhatsApp mobile number, and you must confirm your email address.</p>
+<p>2.1 The App is free to use. To use it you need an account created with a valid email address and a password, and you must confirm your email address.</p>
 <p>2.2 Your account is personal, non-exclusive, non-transferable and non-sublicensable. You must not share your login credentials, allow any other person to use your account, or resell, rent or otherwise make the App available to any third party.</p>
 <p>2.3 You are responsible for keeping your password confidential and for all activity that occurs under your account. Notify us immediately at the contact address below if you suspect unauthorised use.</p>
 <p>2.4 We may suspend or terminate access where we reasonably believe that an account has been shared, used fraudulently, or used in breach of these Terms.</p>
@@ -1661,9 +1661,9 @@ function phonePop() {
     if (window.i18nApply) i18nApply(); return true;
   } catch (_) { return false; }
 }
-function waJoinPop() { if (!WA_COMMUNITY) { toast("JazakAllah khair! Your number is saved."); return; } S.chShown = 1; _save();
+function waJoinPop() { if (!WA_COMMUNITY) return; S.chShown = 1; _save();
   const d = document.createElement("div"); d.id = "wajoin"; d.className = "newask";
-  d.innerHTML = `<div class="newask-card" role="dialog" aria-modal="true" aria-labelledby="wajoint"><div class="newask-ic">🤝</div><h2 id="wajoint">JazakAllah khair!</h2><p>Follow the Munajat WhatsApp channel for daily Arabic words and updates.</p><a class="primary" style="display:block;text-decoration:none;text-align:center" href="${WA_COMMUNITY}" target="_blank" rel="noopener" data-wjx="1">Follow WhatsApp channel</a><button class="pill newask-no" data-wjx="1">Later</button></div>`;
+  d.innerHTML = `<div class="newask-card" role="dialog" aria-modal="true" aria-labelledby="wajoint"><div class="newask-ic">💬</div><h2 id="wajoint">Stay connected</h2><p>Follow Munajat for daily Arabic words and updates.</p><a class="primary" style="display:block;text-decoration:none;text-align:center" href="${WA_COMMUNITY}" target="_blank" rel="noopener" data-wjx="1">Follow WhatsApp channel</a>${IG_CHANNEL ? `<a class="ghost" style="display:block;text-decoration:none;text-align:center;margin-top:10px" href="${IG_CHANNEL}" target="_blank" rel="noopener" data-wjx="1">Join Instagram channel</a>` : ""}<button class="pill newask-no" data-wjx="1">Later</button></div>`;
   document.body.appendChild(d); d.addEventListener("click", e => { if (e.target.closest("[data-wjx]")) setTimeout(() => d.remove(), 50); }); if (window.i18nApply) i18nApply(); }
 function showGate(msg){
   const m = authMode, create = m === "create", forgot = m === "forgot";
@@ -1671,7 +1671,7 @@ function showGate(msg){
   <form id="gate" class="stack" style="gap:12px;width:100%;max-width:340px;text-align:left">
    ${create ? `<input class="field" id="bname" autocomplete="given-name" maxlength="30" placeholder="Your name" aria-label="Your name">` : ""}
    <input class="field" id="em" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
-   ${create ? phoneFields("") : ""}
+   
    ${forgot ? "" : `<input class="field" id="pw" type="password" autocomplete="${create ? "new-password" : "current-password"}" placeholder="Password${create ? " (6+ characters)" : ""}" aria-label="Password" required minlength="6">`}
    ${create ? `<div class="commitq"><div class="commitl">How committed are you to learning Arabic?</div><div class="commitr" role="radiogroup" aria-label="Arabic learning commitment">${[0, 1, 2, 3, 4, 5].map(n => `<button type="button" role="radio" aria-checked="false" class="commitb" data-commit="${n}">${n}</button>`).join("")}</div><div class="commitk"><span>0 · Not at all</span><span>5 · Fully committed</span></div></div>` : ""}
    <button class="primary" type="submit">${create ? "Create account" : forgot ? "Send reset link" : "Log in"}</button>
@@ -1694,7 +1694,7 @@ function showGate(msg){
     try {
       if (forgot) { await auth.sendPasswordResetEmail(email); authMode = "login"; return showGate({ ok: 1, text: "Reset link sent. Check your inbox (and spam), then log in with your new password." }); }
       const pw = document.getElementById("pw").value;
-      if (create) { const ph = readPhone(""); if (!ph.ok) { btn.disabled = false; out.textContent = "Please enter a valid WhatsApp number."; return; } if (commitV === null) { btn.disabled = false; out.dataset.commit = "1"; out.textContent = "Please choose how committed you are (0 to 5)."; return; } S.commit = commitV; S.phone = ph.phone; S.wa = ph.wa; const nm = document.getElementById("bname").value.trim(); if (nm) { S.name = nm; } _save();
+      if (create) {  if (commitV === null) { btn.disabled = false; out.dataset.commit = "1"; out.textContent = "Please choose how committed you are (0 to 5)."; return; } S.commit = commitV;  const nm = document.getElementById("bname").value.trim(); if (nm) { S.name = nm; } _save();
         const cred = await auth.createUserWithEmailAndPassword(email, pw); if (nm) { try { await cred.user.updateProfile({displayName: nm.slice(0, 40)}); } catch (_) {} } await cred.user.sendEmailVerification(); }
       else await auth.signInWithEmailAndPassword(email, pw);
     } catch (err) { out.textContent = errMsg(err); btn.disabled = false; }
@@ -1723,6 +1723,8 @@ let BUYER_UNSUB = null; let TRIAL = false;
 const FREE_ALL = true; window.mjTrial = () => TRIAL && !FREE_ALL;
 /* Your WhatsApp channel link. Leave empty to hide the "Follow" button. */
 const WA_COMMUNITY = "https://whatsapp.com/channel/0029VbEGte6BvvsmWa7SHh2K";
+/* Your Instagram broadcast channel. Leave empty to hide its button. */
+const IG_CHANNEL = "https://www.instagram.com/channel/5kjX0R4SEF5i7eQ7/";
 /* Bonus: these free users (stored only as SHA-256 hashes, no emails in code) get Safar Manzil 1-5 free instead of 1-2. */
 const FREE5 = new Set(["03c700f78060f94e3689227bc10714fc2134d8ec0f1055433675c361f4df4c62", "046ac61d4f7bb060b1281f681a1899a5f4be73d4b224beb21da3fb974241ddb6", "0b9e5f53f8a9df12829ff94322256d9721dbdb7b99708aa2f4d62fbcf279d500", "1a606a6ba48d2cb19323dd58ab630c04dea53a3b5c0482eef585d3e5c5527100", "20081ffcf0f9a8623dfbe4876adcb4f05a3345c7f8500cd0a5fdae4f487ccdce", "2aa6d5f7022417ca0906d673acdbb690de331d16976c66ebfab560f2c6300198", "3380caea054a95efc214b13efa884439ee6b1cd09f36d254ab5e5c2afbf2958c", "4e11fa3d45218fe2fffa1c31661801d1cd6f878efa390d88820ccd456c936df5", "59f2856b9b292b2f9041db10409b8a068d4d688677d5f654fcfa31e3d0268d6d", "606962679652ffc507d4f3d5bb670c45c086d6cb08b8fcc7c90c8ab390ece826", "60e1a24698ebf9ebfd494cd673f7dec37b5711f639795cb1fafa185a9ffdf30d", "63b12ad5eefa40b76c3b9d89669cdac0a206605cd1c50c404f49568be3fabe61", "7ae9fcc097a07a2f162a9c9fbd02f489f8fcfa6fd7bb3f942200b8692198590e", "7ee4a6a21a8c969d2f031478a66fdc1f2e566b2848ed79791d96308848a83a40", "81e691050055799468537d9c0ed08183d6971d4410d9004aae4f9a8d0d43b4a8", "84bfe6f77eb7aaa5bfa730fb306c45ecc0baf66deba506017fae11c8b9d84040", "998e9c93f98d9489b4fabb44c6ba6a43a3b4b88c64ce258a56334428994c7493", "9efa162446b52c49fdfd2ca839be25bba5c6ec7924e129ce4a80693f136fff74", "a1b0e1672039bf93f5760cba0868d93b8aa2da784a470cce596abc07bc4f68fc", "a803c29bd3b28bbbe92e2cf1a8be2764941a8ba67f7d86649d9f07621ce387b2", "a93052d6db55093b8e3fab4e7524788ac443824079742726688b43b814803754", "b822c6942a2431e0fbfc940dcb3dc204356ff71719959eaa55f2c7bce42e75c7", "b852a7071948733f8c8e522d8eb276863bd14256f3415a89aa8dcab5783b9596", "b8d9cede48b1f5313577188c499fd454d939d05058b06699cac33795888753fe", "cfdc5b8f2fa1f53240c28462d8b82f5cf6883c069735e044a0d47a64ffb386ae", "cfe5c1b6fec362037176492fdc9dfa4c99ed0a647e8dd21e3ba99e33eaab22a4", "d156f62483c3513b404b48c5fc59d55f67f482118e492fbb3c7220de8257a4db", "d6ebf6d93a6b01b03ebaac84cf1f65a863f8a2c6aedd848d8d139081a3813c19", "e7729f4693b3095d3cf814b24bab06ba230b216d85b8a5dc1120890246f78d83", "fc78a4b00ca0bde72a1d77c8c892bd997e12e92d102cbdb8f77b8e71d422facc", "fd1c1aa5038c74c9d7c1a71ac5de8891dcc8889b337be1e261510a6055311fdb"]);
 let FREEN = 2; window.mjFreeN = () => FREEN;
@@ -1756,7 +1758,7 @@ async function afterLogin(user){
     if (net && ok === user.uid && Date.now() - okt < 7 * 864e5) { USER = user; return start(); }
     authShell(`<p class="muted" style="max-width:340px;line-height:1.5">${net ? "Couldn't reach your account. Check your internet connection, then tap Try again." : "We couldn't confirm your access right now. Please tap Try again in a minute. If it keeps happening, message us on Instagram @ejaz_ahamed7."}</p><button class="primary" style="max-width:340px" id="retry">Try again</button><button class="ghost" style="max-width:340px" data-auth="logout">Log out</button>`); document.getElementById("retry").onclick = () => afterLogin(user); return; }
   start();
-  setTimeout(() => { if (S.phone) savePhoneRow(); if (phonePop()) return; if (S.phone && !S.chShown && WA_COMMUNITY) return waJoinPop(); safarInvite(); }, 1200);
+  setTimeout(() => { if (!S.chShown && WA_COMMUNITY) return waJoinPop(); safarInvite(); }, 1200);
 }
 function safarInvite(){
   try {
